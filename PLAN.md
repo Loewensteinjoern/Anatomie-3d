@@ -38,6 +38,7 @@ Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem M
     - [x] Aufnahme ins Blut: bei Durchsicht nach dem Essen Teilchen in Darmvenen und Lymphgefäße (Lendenzisterne, Milchbrustgang), Stuhl am After hinaus, Schema mit Blut und Lymphe, vierter Weg (Texte `docs/freigaben/darm-aufnahme-texte.md`)
     - [x] C2a Darm und Zotte: sechs Krankheitsbilder, fünf Medikamente, Wahl bleibt beim Zoomen Darm ↔ Zotte erhalten (Texte `docs/freigaben/darm-c2-texte.md`)
     - [ ] C2b Darm und Zotte: Lupen (Analkanal, Saumzelle), Export, AR (Übergabe `pr-c.md`)
+- [ ] AR auf Pico-Brillen: kleiner Test, sobald die Brillen da sind (frühestens Januar 2027), voller Ausbau und APK erst nach den Organen (`docs/plan-pico-ar.md`)
 - [ ] Gehirn mit Neuron und Synapse – Gehirn fertig nach Jörns eigenem 3D-Modell (Dezember 2026; Einzelheiten `docs/dateien.md`), Neuron und Synapse offen. Weitere Organe ersetzt Jörn nach und nach durch solche genaueren Modelle.
 - [ ] Muskel mit Sarkomer, Skelett und Gelenk
 - [ ] Auge, Ohr, Haut, Hormondrüsen
