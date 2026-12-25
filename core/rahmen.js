@@ -32,6 +32,7 @@ var Kern = window.Kern = window.Kern || {};
     darm: { titel: 'Darm', seitentitel: 'Darm \u2013 D\u00fcnndarm, Dickdarm und Mastdarm', skript: 'organe/verdauung/darm.js', css: 'organe/verdauung/darm.css' },
     zotte: { titel: 'D\u00fcnndarmzotte', seitentitel: 'D\u00fcnndarmzotte \u2013 Saumzellen, Kapillaren und Lymphgef\u00e4\u00df', skript: 'organe/verdauung/zotte.js', css: 'organe/verdauung/zotte.css', adresse: 'darm/zotte' },
     laeppchen: { titel: 'Leberl\u00e4ppchen', seitentitel: 'Leberl\u00e4ppchen \u2013 Sinusoide, Leberzellen und Galle', skript: 'organe/leber/laeppchen.js', css: 'organe/leber/laeppchen.css', adresse: 'leber/laeppchen' },
+    gehirn: { titel: 'Gehirn', seitentitel: 'Gehirn \u2013 Aufbau, Blutversorgung und Schlaganfall', skript: 'organe/gehirn/gehirn.js', css: 'organe/gehirn/gehirn.css' },
     koerper: { titel: 'K\u00f6rper', seitentitel: 'K\u00f6rper \u2013 Organe und Organsysteme', skript: 'organe/koerper/koerper.js', css: 'organe/koerper/koerper.css' }
   };
 
@@ -80,7 +81,9 @@ var Kern = window.Kern = window.Kern || {};
     niere: { titel: 'Niere', form: 'organe/niere/niere-form.js' },
     lunge: { titel: 'Lunge', form: 'organe/lunge/lunge-form.js' },
     leber: { titel: 'Leber', form: 'organe/leber/leber-form.js' },
-    verdauung: { titel: 'Verdauung', form: 'organe/verdauung/verdauung-form.js' }
+    verdauung: { titel: 'Verdauung', form: 'organe/verdauung/verdauung-form.js' },
+    gehirn: { titel: 'Gehirn', form: 'organe/gehirn/gehirn-form.js' },
+    gehirndaten: { titel: 'Gehirn (Modelldaten)', form: 'organe/gehirn/gehirn-daten.js' }   /* gross: erst beim Oeffnen des Gehirns */
   };
 
   /* Formbaustein anmelden (die Form-Datei ruft das beim Laden auf; def: Funktionen und Daten der Form, je Organ eigen) */

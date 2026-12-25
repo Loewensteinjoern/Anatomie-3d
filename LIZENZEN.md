@@ -39,7 +39,13 @@ Diese Teile sind eigener Code nach allgemein bekannten Verfahren; Verfahren selb
 - **Weiches Minimum „smin“** (runde Übergänge zwischen Formen): bekannte Formel, verbreitet durch Inigo Quilez.
 - **CRC32** (Prüfsumme im ZIP-Format für STL-Export und USDZ; `core/export.js`, `core/ar.js`): Standardverfahren des ZIP-Formats.
 
+## Gehirn-Modell (`organe/gehirn/`)
+
+Übernommen aus der Datei `gehirn-3d.html` (Version 3.0) von Jörn Löwenstein. Die Datei nennt keine Quelle für die anatomischen Modelldaten (Oberfläche, Volumen). **Offen: Herkunft und Lizenz dieser Daten vor der Weitergabe klären und hier eintragen.**
+
 ## Nur in den Prüfwerkzeugen (nicht Teil der App)
+
+`tools/gehirn/erzeugen.js` benutzt zum Entpacken der Gehirn-Datei das npm-Paket `meshoptimizer` 0.22.0 (MIT, https://github.com/zeux/meshoptimizer); es liegt nicht im Repository und nicht in der App.
 
 `tools/vergleich.js`, `tools/nachweis.js`, `tools/live.js` und `tools/symbole.js` nutzen Playwright (Microsoft, Apache-2.0) und Chromium (Chromium-Projekt, BSD-Lizenz). Beide werden nur in der Arbeitsumgebung installiert und weder im Repository noch mit der App verteilt.
 

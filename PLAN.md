@@ -15,6 +15,7 @@ Erledigtes, Bauplan-Tabelle, Ebenen und Architektur: `docs/plan-archiv.md` (nur 
 | Leber mit Leberläppchen | `#leber`, `#leber/laeppchen` | Bauplan komplett |
 | Magen | `#magen` | PR A fertig (#45); PR C1: Krankheitsbilder, Medikamente, Lupe, Export, AR |
 | Darm mit Dünndarmzotte | `#darm`, `#darm/zotte` | PR B fertig (#46); Aufnahme ins Blut fertig; C2a Krankheitsbilder und Medikamente fertig; Lupen, Export, AR folgen in C2b |
+| Gehirn | `#gehirn` | Modell von Jörn übernommen (Schlaganfall, Symptome, Therapie, Aufgaben, Blutfluss), auch im Körper; Export, AR, Schema offen; Herkunft der Modelldaten klären |
 
 Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem Merge nach `docs/plan-archiv.md`.
 
@@ -37,7 +38,7 @@ Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem M
     - [x] Aufnahme ins Blut: bei Durchsicht nach dem Essen Teilchen in Darmvenen und Lymphgefäße (Lendenzisterne, Milchbrustgang), Stuhl am After hinaus, Schema mit Blut und Lymphe, vierter Weg (Texte `docs/freigaben/darm-aufnahme-texte.md`)
     - [x] C2a Darm und Zotte: sechs Krankheitsbilder, fünf Medikamente, Wahl bleibt beim Zoomen Darm ↔ Zotte erhalten (Texte `docs/freigaben/darm-c2-texte.md`)
     - [ ] C2b Darm und Zotte: Lupen (Analkanal, Saumzelle), Export, AR (Übergabe `pr-c.md`)
-- [ ] Gehirn mit Neuron und Synapse
+- [ ] Gehirn mit Neuron und Synapse – Gehirn fertig nach Jörns eigenem 3D-Modell (Dezember 2026; Einzelheiten `docs/dateien.md`), Neuron und Synapse offen. Weitere Organe ersetzt Jörn nach und nach durch solche genaueren Modelle.
 - [ ] Muskel mit Sarkomer, Skelett und Gelenk
 - [ ] Auge, Ohr, Haut, Hormondrüsen
 
