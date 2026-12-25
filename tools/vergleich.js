@@ -1425,7 +1425,7 @@ const MODELLE = {
         t.erg.betroffen = await t.js(() => window.GehirnApp.betroffen());
         await reiter('tabTh'); for (const id of ['#thCT', '#thLyse', '#thTE']) await t.klick(id);
         await t.js(() => window.GehirnApp.zeitSchritt(90)); await t.weiter(900); await t.bild('behandelt');
-        await t.klick('#reset'); await reiter('tabAufg'); await t.weiter(900); await t.bild('aufgaben'); await reiter('tabHilfe'); await t.weiter(300); await t.bild('hilfe');
+        await reiter('tabAnsicht'); await t.klick('#reset'); await reiter('tabAufg'); await t.weiter(900); await t.bild('aufgaben'); await reiter('tabHilfe'); await t.weiter(300); await t.bild('hilfe');
       } },
       handy: { opt: HANDY, timeout: 120000, async ablauf(t) {
         await t.weiter(1500); await t.bild('uebersicht');

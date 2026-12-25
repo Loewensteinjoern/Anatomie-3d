@@ -2141,8 +2141,10 @@ var App = window.GehirnApp = { ready: false, aufbauMs: 0, dreiecke: tris, gehe: 
   strom: function () { return { uhr: uhr, teilchen: blutNetz.count, strecken: STR.length, spielt: spielt, tempo: tempo }; },
   stand: function (t) { spielt = false; uhr = t; stromNeu = true; }, ereignis: function () { return d; }, zeit: zeit, meta: function () { return META; },
   pruefeAufgabe: function (nr) { return AUFGABEN[nr].check(pruefWerte()); }, aufgaben: AUFGABEN, symptome: SYMPTOME };
+var bereitMerker = false;
 function loop(now) {
   var dt = Math.min(0.25, (now - last) / 1000); last = now;
+  if (bereitMerker) { bereitMerker = false; bereit = true; uhr = 0; dt = 0; App.aufbauMs = Math.round(performance.now() - t0); App.ready = true; stromNeu = true; lv++; }   /* die Uhr beginnt in diesem Bild bei 0, unabhaengig von der Ladezeit */
   if (bereit) {
     if (spielt) uhr += Math.min(dt, 0.05) * tempo;
     if (U.uLyse.value > 0.5) U.uFlowT.value += dt;
@@ -2159,7 +2161,7 @@ function loop(now) {
 organ.bild = loop; organ.groesse = groesse;
 canvas.addEventListener('click', canvasKlick);
 organ.abbauen = function () {
-  abgebaut = true; bereit = false; clearTimeout(Kern.toast._t);
+  abgebaut = true; bereit = false; bereitMerker = false; clearTimeout(Kern.toast._t);
   canvas.removeEventListener('click', canvasKlick); ZEIGER.forEach(function (z) { canvas.removeEventListener(z[0], z[1]); }); canvas.style.cursor = '';
   orbit.loesen(); if (wzBeob) wzBeob.disconnect(); wzLoeschen();
   scene.children.filter(function (o) { return !o.isLight; }).forEach(function (o) { Kern.entsorgen(o, envTex); });
@@ -2174,7 +2176,7 @@ organ.abbauen = function () {
 };
 return bauen().then(function () {
   if (abgebaut) return;
-  bereit = true; App.aufbauMs = Math.round(performance.now() - t0); App.ready = true; stromNeu = true; lv++;
+  bereitMerker = true;
 }).catch(function (e) { if (abgebaut) return; console.error(e); $('bootSt').textContent = 'Fehler beim Aufbau: ' + e.message; });
 }
 Kern.organ('gehirn', organ);

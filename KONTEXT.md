@@ -32,7 +32,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/gehirn/gehirn.css (93 Zeilen)
 
-## organe/gehirn/gehirn.js (2182 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
+## organe/gehirn/gehirn.js (2184 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
 - 13: 1. Texte (von Jörn, unverändert aus dem Gehirn-Modell; Änderungen nur mit ihm)
 - 932: 2. Lage, Startansicht, Bedienelemente
 - 963: 3. Shader: Zustand des Gewebes (Infarkt, Blutung) auf Oberflaeche und Schnittflaeche
