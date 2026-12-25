@@ -10,7 +10,7 @@
         in s), anteil (optional: vorhandenes Objekt), beimWechsel(id),
         beimEinklappen(), ausTitel (Titel des Ausschalt-Knopfs).
    Daten je Organ: Kern.Szenarien.daten.atmung (Lunge, Alveole), Kern.Szenarien.daten.leber (Leber, Leberlaeppchen),
-   Kern.Szenarien.daten.darm (Darm, Zotte). Kern.Szenarien.wahl: Merker der Auswahl ueber einen Wechsel der Zoomstufe (Schluessel 'darm').
+   Kern.Szenarien.daten.darm (Darm, Zotte), Kern.Szenarien.daten.neuron (Neuron). Kern.Szenarien.wahl: Merker der Auswahl ueber einen Wechsel der Zoomstufe (Schluessel 'darm').
    ========================================================================== */
 var Kern = window.Kern = window.Kern || {};
 (function (K) {
@@ -318,6 +318,34 @@ var Kern = window.Kern = window.Kern || {};
       after: [['Achtung', 'Nach Plan ausschleichen, nicht plötzlich absetzen. Den Schaum vor der Nacht geben, er soll möglichst lange im Darm bleiben.'], ['Pflege beobachtet', 'Zahl der Stühle und Blut darin, Infektzeichen, Hautschutz am After; Anwendung des Schaums anleiten (Linksseitenlage, Intimsphäre wahren).']],
       hinweis: { darm: 'Wirkt bei Colitis ulcerosa. Die Schleimhaut von Mastdarm und Sigma ist weniger gerötet, die Geschwüre werden kleiner, der Stuhl weniger blutig.', zotte: 'Wirkt bei Colitis ulcerosa im Dickdarm – die Zotte zeigt keine Veränderung.' },
       datei: 'budesonid-colitis', modell: { colitis: 1, daempf: 0.7 } }
+  ];
+  /* Daten fuer das Neuron (Reiter Krankheitsbilder und Medikamente): Kern.Szenarien.daten.neuron. Felder wie oben; die Wirkung in 3D steckt in organe/gehirn/neuron.js
+     (nach der id). Texte freigegeben: docs/freigaben/neuron-1-texte.md (E und F). Kern.Szenarien.wahl.neuron = { zustand, betroffen } ist die Uebergabe aus dem Gehirn. */
+  K.Szenarien.daten.neuron = [
+    { id: 'ms', kind: 'disease', name: 'Multiple Sklerose (MS)', short: 'Entzündungsherde zerstören die Myelinscheiden, das Signal kommt spät oder gar nicht an', kicker: 'Autoimmunerkrankung · Gehirn und Rückenmark',
+      lead: 'Autoimmunerkrankung: Das eigene Immunsystem greift die Myelinscheiden in Gehirn und Rückenmark an. Es entstehen Entzündungsherde, das Myelin geht verloren (Entmarkung). Mögliche Beschwerden: Sehstörungen, Kribbeln und Taubheit, Lähmungen, Gang- und Gleichgewichtsstörungen, Blasenstörungen, starke Erschöpfung (Fatigue).',
+      values: [['Beginn', 'meist zwischen 20 und 40 Jahren'], ['Häufiger betroffen', 'Frauen'], ['Verlauf', 'meist in Schüben, seltener von Anfang an fortschreitend'], ['Untersuchung', 'MRT, Nervenwasser, Messung der Nervenleitung (evozierte Potenziale)']],
+      steps: [['Abwehrzellen dringen ein.', 'Sie überwinden die Blut-Hirn-Schranke und lösen eine Entzündung aus.'], ['Das Myelin geht verloren.', 'Es entstehen Entmarkungsherde.'], ['Das Signal stockt.', 'Es kommt verspätet an oder fällt aus.'], ['Axone gehen unter.', 'Ein Teil der Hülle kann sich erneuern. Geht das Axon selbst verloren, bleiben Ausfälle.']],
+      after: [['Behandlung', 'im Schub hoch dosiertes Cortison; dauerhaft eine Immuntherapie, die neue Schübe verhindern soll; dazu Physiotherapie, Ergotherapie, Logopädie und Behandlung der Beschwerden. Heilbar ist MS bisher nicht.'], ['Pflege beobachtet', 'neue oder stärkere Ausfälle sofort melden; Gangsicherheit und Sturzgefahr; Blase (Restharn, Harnwegsinfekt), Darm, Haut, Schlucken; Fatigue ernst nehmen, Pausen einplanen. Wärme und Fieber können Beschwerden vorübergehend verstärken (Uhthoff-Phänomen).']],
+      note: 'Die Stufen leicht, mittel und schwer stellst du im Reiter „Myelin & MS“ ein. Im Modell fallen Signale nach einem festen Muster aus.' },
+    { id: 'schlaganfall', kind: 'disease', name: 'Schlaganfall (Hirninfarkt)', short: 'Ohne Blut verstummt die Nervenzelle zuerst, dann stirbt sie ab', kicker: 'Durchblutungsstörung · Notfall',
+      lead: 'Die Nervenzelle hat kaum Vorräte. Fehlen Sauerstoff und Glukose, fehlt ihr ATP. Zuerst stellt sie das Senden ein, lebt aber noch. Kommt das Blut rechtzeitig zurück, kann sie sich erholen. Sonst versagen die Ionenpumpen, die Zelle schwillt an und stirbt.',
+      values: [['Gesund', 'Zelle sendet, Pumpe arbeitet'], ['Bedroht', 'Zelle schweigt, lebt noch, ist rettbar'], ['Abgestorben', 'Zelle geschwollen, dann zerfallen, nicht mehr rettbar'], ['Entscheidend', 'Zeit und verbliebene Durchblutung']],
+      steps: [['Das Blut fehlt.', 'In der Kapillare stockt der Nachschub an Sauerstoff und Glukose.'], ['Die Zelle verstummt.', 'Sie spart Energie und sendet keine Signale mehr.'], ['Die Pumpen versagen.', 'Natrium und Wasser strömen ein, die Zelle schwillt an. Glutamat tritt aus und schädigt die Nachbarzellen.'], ['Die Zelle stirbt.', 'Ihr Axon geht danach ebenfalls unter.']],
+      after: [['Behandlung', 'Notruf 112, Stroke Unit. Lyse und Thrombektomie öffnen das Gefäß, um bedrohte Zellen zu retten. Einzelheiten stehen im Gehirn im Reiter „Therapie“.'], ['Pflege beobachtet', 'Bewusstsein, Lähmungen, Sprache, Pupillen; Blutdruck, Puls, Sauerstoffsättigung, Temperatur, Blutzucker nach Anordnung; nichts zu essen oder zu trinken geben, bis das Schlucken geprüft ist.']],
+      note: 'Hast du im Gehirn einen Schlaganfall ausgelöst, zeigt das Neuron den Zustand der primär-motorischen Rinde zu diesem Zeitpunkt.' },
+    { id: 'methylpred', kind: 'drug', name: 'Methylprednisolon im MS-Schub (z. B. Urbason®)', short: 'hoch dosiertes Cortison bremst die Entzündung', kicker: 'Glukokortikoid · Behandlung des Schubs',
+      lead: 'Es dämpft die Entzündung im Herd und dichtet die Blut-Hirn-Schranke wieder ab. Beschwerden bilden sich dadurch schneller zurück. Den langfristigen Verlauf beeinflusst es nach heutigem Wissen kaum.',
+      values: [['Gabe', 'hoch dosiert über wenige Tage, meist als Infusion'], ['Tageszeit', 'morgens'], ['Nebenwirkungen', 'Schlafstörung, Unruhe, Stimmungsschwankung, hoher Blutzucker, hoher Blutdruck'], ['Vorsicht', 'Infekt, Diabetes, Magengeschwür, Psychose in der Vorgeschichte']],
+      steps: [],
+      after: [['Pflege beobachtet', 'Blutzucker, Blutdruck, Temperatur, Schlaf und Stimmung; Zeichen einer Infektion.']],
+      note: 'Der Herd schwillt ab, das Signal kommt häufiger an. Das verlorene Myelin kehrt durch das Medikament nicht zurück.' },
+    { id: 'ocrelizumab', kind: 'drug', name: 'Ocrelizumab bei MS (z. B. Ocrevus®)', short: 'Antikörper gegen B-Zellen, soll neue Entzündungsherde verhindern', kicker: 'Immuntherapie · vorbeugende Dauerbehandlung',
+      lead: 'Der Antikörper bindet an das Merkmal CD20 auf B-Zellen, einer Gruppe von Abwehrzellen, und entfernt sie aus dem Blut. So entstehen weniger neue Herde. Bestehende Schäden heilt er nicht.',
+      values: [['Gabe', 'alle 6 Monate, als Infusion oder Injektion unter die Haut'], ['Vorher', 'Mittel gegen Unverträglichkeitsreaktionen'], ['Nebenwirkungen', 'Reaktion auf die Infusion, häufiger Infekte'], ['Nicht bei', 'aktiver Infektion']],
+      steps: [],
+      after: [['Pflege beobachtet', 'während der Infusion und mindestens eine Stunde danach auf Juckreiz, Ausschlag, Atemnot, Blutdruckabfall und Fieber achten; Reaktion: Infusion stoppen und sofort ärztlich melden; nach Infekten fragen.']],
+      note: 'Es kommen keine neuen Herde hinzu, vorhandene bleiben.' }
   ];
   /* Merker der Auswahl ueber einen Wechsel der Zoomstufe (Darm <-> Zotte), Schluessel 'darm'. */
   K.Szenarien.wahl = K.Szenarien.wahl || {};

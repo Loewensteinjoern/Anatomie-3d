@@ -33,6 +33,7 @@ var Kern = window.Kern = window.Kern || {};
     zotte: { titel: 'D\u00fcnndarmzotte', seitentitel: 'D\u00fcnndarmzotte \u2013 Saumzellen, Kapillaren und Lymphgef\u00e4\u00df', skript: 'organe/verdauung/zotte.js', css: 'organe/verdauung/zotte.css', adresse: 'darm/zotte' },
     laeppchen: { titel: 'Leberl\u00e4ppchen', seitentitel: 'Leberl\u00e4ppchen \u2013 Sinusoide, Leberzellen und Galle', skript: 'organe/leber/laeppchen.js', css: 'organe/leber/laeppchen.css', adresse: 'leber/laeppchen' },
     gehirn: { titel: 'Gehirn', seitentitel: 'Gehirn \u2013 Aufbau, Blutversorgung und Schlaganfall', skript: 'organe/gehirn/gehirn.js', css: 'organe/gehirn/gehirn.css' },
+    neuron: { titel: 'Neuron', seitentitel: 'Neuron \u2013 Nervenzelle und Erregungsleitung', skript: 'organe/gehirn/neuron.js', css: 'organe/gehirn/neuron.css', adresse: 'gehirn/neuron' },
     koerper: { titel: 'K\u00f6rper', seitentitel: 'K\u00f6rper \u2013 Organe und Organsysteme', skript: 'organe/koerper/koerper.js', css: 'organe/koerper/koerper.css' }
   };
 

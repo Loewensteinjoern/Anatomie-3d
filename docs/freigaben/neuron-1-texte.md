@@ -1,6 +1,6 @@
-# Neuron, PR 1 – Texte (ENTWURF vom 25. Dezember 2026, noch nicht freigegeben)
+# Neuron, PR 1 – Texte (von Jörn freigegeben, 25. Dezember 2026)
 
-Kennzeichnung: **[J]** = wörtlich aus Jörns Datei `neuron-reizleitung.html` (Version 1.0), **[neu]** = Entwurf von Claude.
+Kennzeichnung: **[J]** = wörtlich aus Jörns Datei `neuron-reizleitung.html` (Version 1.0), **[neu]** = Entwurf von Claude, von Jörn freigegeben.
 Lupe, Reiter „Ionen“ und „Stoffe“, Wettlauf und „Verstanden?“ folgen wörtlich in PR 2.
 
 ## A. Kopf und Einstieg [neu]
