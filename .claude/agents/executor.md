@@ -38,6 +38,7 @@ Inhalt und Abschnitte jeder Datei: `KONTEXT.md` (erzeugt, mit Zeilennummern) und
 | `organe/verdauung/magen.js`, `organe/verdauung/magen.css` | hier findet die eigentliche Arbeit statt |
 | `organe/verdauung/darm.js`, `organe/verdauung/darm.css` | hier findet die eigentliche Arbeit statt |
 | `organe/verdauung/zotte.js`, `organe/verdauung/zotte.css` | hier findet die eigentliche Arbeit statt |
+| `organe/gehirn/gehirn.js`, `gehirn.css`, `gehirn-form.js` | darf geändert werden; `gehirn-daten.js` nie lesen oder ändern (erzeugt) |
 | `organe/leber/leber-form.js` | darf geändert werden (der Körper ändert sich mit) |
 | `organe/leber/leber.js`, `organe/leber/leber.css` | hier findet die eigentliche Arbeit statt |
 | `organe/leber/laeppchen.js`, `organe/leber/laeppchen.css` | hier findet die eigentliche Arbeit statt |
