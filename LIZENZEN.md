@@ -41,7 +41,7 @@ Diese Teile sind eigener Code nach allgemein bekannten Verfahren; Verfahren selb
 
 ## Gehirn-Modell (`organe/gehirn/`)
 
-Übernommen aus der Datei `gehirn-3d.html` (Version 3.0) von Jörn Löwenstein. Die Datei nennt keine Quelle für die anatomischen Modelldaten (Oberfläche, Volumen). **Offen: Herkunft und Lizenz dieser Daten vor der Weitergabe klären und hier eintragen.**
+Übernommen aus der Datei `gehirn-3d.html` (Version 3.0) von Jörn Löwenstein. Nach Angabe von Jörn (Dezember 2026) wurde das Modell mit Claude in Blender selbst gebaut. Die Datei selbst nennt keine Quelle. **Noch zu bestätigen: ob beim Bau ein fremder Datensatz (z. B. ein MRT-Atlas) als Grundlage diente; falls ja, Name und Lizenz hier eintragen.**
 
 ## Nur in den Prüfwerkzeugen (nicht Teil der App)
 

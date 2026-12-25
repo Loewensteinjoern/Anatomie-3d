@@ -15,7 +15,7 @@ Erledigtes, Bauplan-Tabelle, Ebenen und Architektur: `docs/plan-archiv.md` (nur 
 | Leber mit Leberläppchen | `#leber`, `#leber/laeppchen` | Bauplan komplett |
 | Magen | `#magen` | PR A fertig (#45); PR C1: Krankheitsbilder, Medikamente, Lupe, Export, AR |
 | Darm mit Dünndarmzotte | `#darm`, `#darm/zotte` | PR B fertig (#46); Aufnahme ins Blut fertig; C2a Krankheitsbilder und Medikamente fertig; Lupen, Export, AR folgen in C2b |
-| Gehirn | `#gehirn` | Modell von Jörn übernommen (Schlaganfall, Symptome, Therapie, Aufgaben, Blutfluss), auch im Körper; Export, AR, Schema offen; Herkunft der Modelldaten klären |
+| Gehirn | `#gehirn` | Modell von Jörn übernommen (Schlaganfall, Symptome, Therapie, Aufgaben, Blutfluss), auch im Körper; Export, AR, Schema offen; Grundlage der Modelldaten bestätigen (`LIZENZEN.md`) |
 
 Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem Merge nach `docs/plan-archiv.md`.
 
