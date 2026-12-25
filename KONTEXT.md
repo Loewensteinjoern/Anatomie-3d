@@ -4,7 +4,7 @@ Erzeugt mit `node tools/kontext.js` – nicht von Hand ändern. Abschnitte je Da
 Gebrauch: `grep -n -A40 "^## organe/leber/leber.js" KONTEXT.md`, dann im Code nur den Abschnitt lesen (`Read` mit `offset`/`limit`, ca. 100–200 Zeilen).
 Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `grep`).
 
-## sw.js (64 Zeilen) – Gemeinsamer Kern - Service Worker: Offline-Speicher der App
+## sw.js (65 Zeilen) – Gemeinsamer Kern - Service Worker: Offline-Speicher der App
 
 ## core/ar.js (224 Zeilen) – Gemeinsamer Kern - AR: WebXR-Sitzung (Android), USDZ-Erzeugung und AR Quick Look (iPhone/iPad)
 
@@ -20,11 +20,33 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## core/offline.js (83 Zeilen) – Gemeinsamer Kern - Offline: meldet den Service Worker (sw.js) an
 
-## core/rahmen.js (256 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
+## core/rahmen.js (259 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
 
 ## core/sdf.js (188 Zeilen) – Gemeinsamer Kern - SDF: Gitter, Auswertung und Surface Nets fuer
 
 ## core/szenarien.js (325 Zeilen) – Gemeinsamer Kern - Krankheitsbilder und Medikamente (Reiter + Erklaerkarte)
+
+## organe/gehirn/gehirn-daten.js (4 Zeilen)
+
+## organe/gehirn/gehirn-form.js (113 Zeilen) – Gehirn - Form: leichte Fassung der Hirnoberflaeche und der Arterien fuer den
+
+## organe/gehirn/gehirn.css (93 Zeilen)
+
+## organe/gehirn/gehirn.js (2184 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
+- 13: 1. Texte (von Jörn, unverändert aus dem Gehirn-Modell; Änderungen nur mit ihm)
+- 932: 2. Lage, Startansicht, Bedienelemente
+- 963: 3. Shader: Zustand des Gewebes (Infarkt, Blutung) auf Oberflaeche und Schnittflaeche
+- 1126: 4. Modell: Teile, Schnittflaechen, innere Strukturen, Arterien
+- 1257: 5. Darstellung: Farben, Lage der Teile, Schnitt, Durchsicht
+- 1344: 6. Gefaessnetz: Wege des Blutes, stroemende Teilchen
+- 1439: 7. Schlaganfall: Verschluss oder Blutung, Zeitraffer, betroffene Gebiete
+- 1656: 8. Therapie: Massnahmen, Lyse und Katheter im Bild
+- 1781: 9. Symptome (Vorfuehrung) und Aufgaben
+- 1810: 10. Auswahl: Antippen, Infokarte, Liste der Strukturen
+- 1930: 11. Kamera, freier Bildbereich
+- 1994: 12. Beschriftung: Namen mit Fuehrungslinien zu sichtbaren Stellen
+- 2085: 13. Leiste: Reiter und Knoepfe
+- 2134: 14. Renderschleife, Aufbau, Abbau
 
 ## organe/herz/herz.css (147 Zeilen)
 
@@ -56,19 +78,19 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/koerper/koerper.css (50 Zeilen)
 
-## organe/koerper/koerper.js (1357 Zeilen) – Koerper - stilisiertes Lehrmodell eines ganzen Menschen
+## organe/koerper/koerper.js (1391 Zeilen) – Koerper - stilisiertes Lehrmodell eines ganzen Menschen
 - 10: Inhalte (Daten, getrennt vom Code)
 - 154: 1. Systeme, Materialien, Steuerung
 - 219: 2. Geometrie-Bausteine (three.js-Koerper)
 - 280: 3. Koerperhuelle (Abstandsfeld)
 - 322: 4. Skelett
 - 426: 5. Organe
-- 746: 6. Aufbau
-- 788: 6b. Bedienung: Leiste (Organsysteme, Strukturen), Auswahl, Infokarte
-- 932: 7. Kamera: Ausschnitte, freier Bildbereich, Renderschleife
-- 998: 8. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt,
-- 1099: 9. Kamerafahrt zum Organ (Knopf der Infokarte): alles ausser dem Organ blendet aus,
-- 1243: 9b. AR - WebXR im Browser (Android, Chrome mit ARCore) ueber Kern.AR.xr.
+- 770: 6. Aufbau
+- 815: 6b. Bedienung: Leiste (Organsysteme, Strukturen), Auswahl, Infokarte
+- 960: 7. Kamera: Ausschnitte, freier Bildbereich, Renderschleife
+- 1026: 8. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt,
+- 1127: 9. Kamerafahrt zum Organ (Knopf der Infokarte): alles ausser dem Organ blendet aus,
+- 1277: 9b. AR - WebXR im Browser (Android, Chrome mit ARCore) ueber Kern.AR.xr.
 
 ## organe/leber/laeppchen.css (133 Zeilen)
 
@@ -263,6 +285,8 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/duenndarm-knaeuel/weg.js (68 Zeilen)
 
+## tools/gehirn/erzeugen.js (128 Zeilen) – Gehirn: Modelldaten aus Jörns Gehirn-Datei (gehirn-3d.html, Version 3.0) erzeugen
+
 ## tools/kontext.js (141 Zeilen) – Kontext-Karte und Doku-Budget
 
 ## tools/live.js (188 Zeilen) – Prüfung der veröffentlichten Seite (GitHub Pages) gegen den lokalen Stand
@@ -272,11 +296,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2206 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+## tools/vergleich.js (2251 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
 - 170: 1. Im Browser (vor allen Skripten der Seite)
 - 364: 2. Abläufe je Modell
-- 1844: 3. Aufnehmen
-- 2028: 4. Vergleichen
-- 2190: 5. Aufruf
+- 1889: 3. Aufnehmen
+- 2073: 4. Vergleichen
+- 2235: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)

@@ -1,0 +1,92 @@
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#rail [hidden],#befund[hidden],#zeit[hidden]{display:none!important}
+
+.lbl{position:absolute;transform:translateY(-50%);white-space:nowrap;line-height:1.15;transition:opacity .18s}
+#labels.kurz .lbl i{display:none}                 /* neben dem Befund ist wenig Platz: nur die deutschen Namen */
+.lbl b,.lbl i{text-shadow:0 0 4px #0B171C,0 0 4px #0B171C}
+
+#title .sub{margin-top:3px;font-size:12px;color:var(--ink-dim);max-width:46ch}
+.cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);padding:0 6px 0 7px;min-width:72px}
+
+/* Leiste mit Reitern; Breite wie RAIL_W in gehirn.js */
+#rail{top:124px;left:22px;width:290px;max-height:calc(100vh - 152px);overflow-y:auto;padding:12px 4px 12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#rail .tabs{flex-wrap:wrap;gap:3px;padding:0 6px 10px}
+#rail .tab{flex:1 1 calc(25% - 3px);font-size:10px;padding:7px 0}
+#rail details.grp>summary{padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+#rail details.grp>summary:hover{background:var(--panel-hi)}
+#rail details.grp>summary:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+
+/* Inhalte der Reiter und Befund */
+.gpane:not(#tabStrukturen){padding:0 12px}
+.gpane p,#befund p,#befund li{margin:0 0 7px;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
+.gpane p.s,.gpane .s,.gpane p.muted,#befund p.muted,#befund p.s{font-size:11.5px;color:var(--ink-dim)}
+.gpane p b,#befund b{color:var(--ink);font-weight:600}
+.gpane h4,#befund h4{margin:14px 0 5px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.gpane .blk{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.gpane .blk:last-child{border-bottom:0;margin-bottom:0}
+.gpane .blk h4{margin-top:0}
+.gpane button{border:1px solid var(--line);min-height:34px;padding:7px 11px}
+.gpane button:hover{border-color:var(--brass-dim)}
+.gpane button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#14222A;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.rng{display:flex;align-items:center;gap:10px}
+.rng input{flex:1;min-width:0;accent-color:var(--brass);height:26px}
+.rng output{font-family:var(--mono);font-size:11px;color:var(--brass);min-width:42px;text-align:right}
+.leg{display:flex;gap:9px;align-items:flex-start;margin:0 0 5px;font-size:12px;line-height:1.4;color:var(--ink-dim)}
+.leg .sw{margin-top:3px}
+.clock{font-family:var(--mono);font-size:22px;color:var(--brass);margin:4px 0 8px}
+.liste{display:flex;flex-direction:column;gap:5px}
+.liste button{text-align:left}
+.kasten,.task{padding:10px 12px;margin:0 0 10px;border:1px solid rgba(224,169,74,.34);background:rgba(224,169,74,.07);border-radius:2px}
+.kasten>b{display:block;margin:0 0 4px;font-size:13.5px}
+.kasten p:last-child,.task p:last-child{margin-bottom:0}
+.gpane p.erg{margin-top:8px}
+.gpane p.erg.ok{color:#7CD69B}
+.gpane p.erg.bad{color:#F08A7E}
+#thErkl:not(:empty){padding:9px 11px;margin:0 0 10px;border-left:2px solid var(--brass);background:rgba(224,169,74,.08);font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* Befund: rechts unter der Werkzeugleiste (Breite 330 mit Abstand, BEFUND_W in gehirn.js; oberer Rand wird gemessen), am Handy im Reiter Befund */
+#befund.panel{right:22px;top:145px;width:316px;max-height:calc(100vh - 175px);overflow-y:auto;padding:14px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#befund h3{margin:0 0 5px;font-size:16px;font-weight:600;line-height:1.3}
+#befund ul{margin:0 0 8px;padding-left:17px}
+#befund li{margin-bottom:4px}
+#befund h4.g1{color:#C09BF2}
+#befund h4.g2{color:#F08A7E}
+#befund h4.g3{color:#7CD69B}
+#befund p.warn{padding:8px 10px;border-left:2px solid #F0A640;background:rgba(240,166,64,.1);color:var(--ink)}
+#befund .log{list-style:none;padding:0}
+#befund .log li{padding:0 0 0 9px;border-left:2px solid var(--line);margin-bottom:6px}
+#befund .log li.ok{border-color:#7CD69B}
+#befund .log li.warn{border-color:#F0A640}
+#befund .log li.bad{border-color:#F08A7E}
+
+#info{bottom:22px;left:334px;width:326px;max-height:calc(100vh - 170px);overflow-y:auto;padding:16px 18px 13px;display:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#info h3{padding-right:28px}
+#info p{margin:0 0 7px}
+#info p b{color:var(--ink);font-weight:600}
+
+/* Uhr des Zeitraffers am Handy (am Rechner steht sie im Befund) */
+#zeit{top:46px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:4px 5px 4px 12px}
+#zeit b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brass);white-space:nowrap}
+#zeit button{padding:6px 11px}
+
+@media (max-width:1000px){
+  #tools .cap{display:none}
+  #tools .gh{padding:6px 6px;font-size:10.5px}
+  .trow{gap:3px}
+  #title .kicker,#title .sub{display:none}
+  #title h1{font-size:18px}
+  .lbl b{font-size:11px}
+  .lbl i{display:none}
+  #wm{bottom:auto;top:36px;white-space:normal;text-align:center;width:92vw;font-size:9.5px}
+  #zeit{top:56px}
+  #rail{top:auto;bottom:0;left:0;right:0;width:100%;max-height:34vh;height:34vh;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding-top:0}
+  #rail .tabs{position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 6px 7px;margin-bottom:8px}
+  #rail .tab{flex:1 1 calc(25% - 3px);padding:7px 0}
+  #befund.panel{position:static;width:auto;max-height:none;overflow:visible;padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #info{left:12px;right:12px;width:auto;bottom:calc(34vh + var(--wz,100px) + 14px);max-height:calc(66vh - var(--wz,100px) - 270px)}
+  #toast{bottom:calc(34vh + var(--wz,100px) + 16px)}
+}
+@media (max-width:1000px){
+  body:has(#info.show) #atlasZurueck{display:none}   /* offene Karte reicht bis unter den Zurueck-Knopf des Atlas: solange ausgeblendet */
+}

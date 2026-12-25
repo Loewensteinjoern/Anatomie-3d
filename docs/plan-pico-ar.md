@@ -35,10 +35,10 @@ Aus einer Internetsuche (Dezember 2026), nicht auf einem Gerät geprüft:
 ## Grenzen
 
 - Organe am Körper: von Hand platzieren, die Person steht still. Automatisches Mitgehen mit der Person ist schwierig und ungewiss, nicht Teil des Tests.
-- Die Organe sind stilisiert: Lage und Größenverhältnisse, nicht die genaue Anatomie der Person.
+- Die Organe sind stilisiert (das Gehirn nach Jörns eigenem 3D-Modell genauer): Lage und Größenverhältnisse, nicht die genaue Anatomie der Person.
 
 ## Offene Fragen an Jörn
 
 1. Welches Pico-Modell genau?
 2. Beamer: zeigt er das Bild der Brille (Annahme), oder soll er die Organe direkt auf den Körper strahlen? Das Zweite ginge ohne Brille und wäre ein eigener Weg.
-3. Zeitpunkt: vor oder nach dem Gehirn (Empfehlung: nach C2b, vor dem Gehirn, sobald die Brillen da sind)?
+3. Zeitpunkt: vor oder nach dem nächsten Organ (Empfehlung: nach C2b, sobald die Brillen da sind)?

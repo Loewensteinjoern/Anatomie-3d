@@ -40,7 +40,7 @@ var STRUKTUREN = [
     text: 'Schlüsselbein und Schulterblatt bilden den Schultergürtel, daran schließen Oberarmknochen, Elle und Speiche sowie die Handknochen an. Sie machen den Arm beweglich; das Schultergelenk ist das beweglichste Gelenk des Körpers.' },
   { id: 'beinknochen', de: 'Bein- und Fußknochen', lat: 'Ossa membri inferioris', system: 'skelett', detail: false,
     text: 'Oberschenkelknochen (der längste und stärkste Knochen), Kniescheibe, Schien- und Wadenbein sowie die Fußknochen. Sie tragen das Körpergewicht und ermöglichen Stehen, Gehen und Laufen.' },
-  { id: 'gehirn', de: 'Gehirn', lat: 'Encephalon', system: 'nerven', detail: false,
+  { id: 'gehirn', de: 'Gehirn', lat: 'Encephalon', system: 'nerven', oeffnen: '#gehirn', knopf: 'Gehirn öffnen',
     text: 'Das Gehirn liegt geschützt in der Schädelhöhle und besteht aus Großhirn, Kleinhirn und Hirnstamm. Es steuert Bewusstsein, Wahrnehmung, Denken und Bewegung sowie lebenswichtige Funktionen wie Atmung und Kreislauf.' },
   { id: 'rueckenmark', de: 'Rückenmark', lat: 'Medulla spinalis', system: 'nerven', detail: false,
     text: 'Das Rückenmark verläuft im Wirbelkanal vom Hinterhauptsloch bis etwa zum ersten bis zweiten Lendenwirbel. Es leitet Signale zwischen Gehirn und Körper und steuert einfache Reflexe; zwischen den Wirbeln treten paarig die Spinalnerven aus.' },
@@ -453,7 +453,7 @@ function sdfMagen(x, y, z) {
 }
 /* Nieren aus dem Form-Baustein der Niere (organe/niere/niere-form.js; er wird mit dem Niere-Modul nachgeladen): Promise der Form, Wert null = einfacher Ersatz.
    Die Form liegt in anatomischen Achsen um die Mitte der linken Niere; die rechte Niere ist die gespiegelte linke (x -> -x), damit der Hilus zur Mitte zeigt. */
-var nierenP = null, lungenP = null, leberP = null, verdauungP = null;
+var nierenP = null, lungenP = null, leberP = null, verdauungP = null, gehirnP = null;
 /* Mitte der Niere s (1 = links, -1 = rechts) */
 function nierenMitte(s) { return [s * 7.5, s > 0 ? 105 : 102.5, -6.2]; }
 function sdfNiere(s, form) {
@@ -476,6 +476,23 @@ function sdfHirn(x, y, z) {
   d = smin(d, ell(sx, y, z, 0, 159.6, -6.4, 3.8, 2.3, 2.8), 1.2);
   d = smin(d, kap(sx, y, z, 0, 160.5, -3.6, 0, 152, -4.2, 1.3, 1.0), 1.5);
   return d + 0.2 * Math.sin(2.6 * x + 0.7) * Math.sin(2.5 * y) * Math.sin(2.7 * z + 1.3);
+}
+/* Gehirn aus dem Gehirn-Modell (leichte Fassung der Form): Oberflaeche in Naturfarben, Arterien im Kreislauf;
+   dazu die Halsschlagadern und Wirbelarterien bis zu den Anfaengen der Hirnarterien */
+function gehirnBauen(form, L) {
+  var m = new THREE.Mesh(form.leichtGeo(L), mat('nerven', 0xD6CFC6, { vc: true, rough: 0.6, env: 0.3 })); m.userData.hell = true;
+  form.gruppeStellen(m); m.position.set(form.MITTE[0], form.MITTE[1], form.MITTE[2]);
+  dazu('nerven', m);
+  var rot = mat('kreislauf', 0xC9483A, { rough: 0.45, coat: 0.5 });
+  var a = new THREE.Mesh(form.rohre(L.arterien, 5), rot);
+  form.gruppeStellen(a); a.position.copy(m.position);
+  dazu('kreislauf', a);
+  als('aorta');
+  [-1, 1].forEach(function (s) {
+    var anfang = function (id) { return form.punkt(L.arterien.filter(function (x) { return x.id === id + (s > 0 ? '_L' : '_R'); })[0].pts[0]); };
+    rohr('kreislauf', rot, [[s * 3.0, 151.8, -1.8], [s * 2.9, 156, -1.5], [s * 2.1, 160.5, -0.3], anfang('A. carotis interna')], 0.24, 20);   // innere Halsschlagader
+    rohr('kreislauf', rot, [[s * 5, 131.6, -0.6], [s * 2.6, 139, -2.6], [s * 1.9, 145, zst(145)], [s * 1.7, 153, zst(150)], anfang('A. vertebralis')], 0.17, 30);   // Wirbelarterie
+  });
 }
 /* Zwerchfell: dünne Kuppelfläche (eine Kuppel, rechts höher, Rand an den unteren Rippen) */
 function zwerchfellGeo() {
@@ -542,11 +559,18 @@ async function organe() {
   var weiter = function (t) { return setLoad(0.58 + 0.42 * (++n) / N, t); };
   var h = 0.6;
   /* Nerven */
+  var gform = await gehirnP, gleicht = null;   // null: Form des Gehirns nicht geladen, dann der Platzhalter
+  if (gform) {
+    try { gleicht = await gform.leicht(); } catch (e) { console.warn('Gehirn-Modell konnte nicht eingebaut werden, einfaches Gehirn als Ersatz:', e); }
+  }
+  if (abgebaut) return;
   als('gehirn');
-  await sdfMesh('nerven', mat('nerven', 0xE2C25A, { rough: 0.55, coat: 0.3 }), sdfHirn, b(-8.5, 149, -10.5, 8.5, 176, 9), 0.5);
+  if (gleicht) gehirnBauen(gform, gleicht);
+  else await sdfMesh('nerven', mat('nerven', 0xE2C25A, { rough: 0.55, coat: 0.3 }), sdfHirn, b(-8.5, 149, -10.5, 8.5, 176, 9), 0.5);
   if (abgebaut) return; await weiter('Gehirn');
   als('rueckenmark');
   var zrd = [];
+  if (gleicht) zrd.push(gform.punkt([0, -26.4, -83]), [0, 155, -2.6]);   /* beginnt am unteren Ende des Hirnstamms */
   for (var y = 150; y >= 100; y -= 7) zrd.push([0, y, zst(y) - interp(RWT, y) - 1.0]);
   rohr('nerven', mat('nerven', 0xE2C25A, { rough: 0.5 }), zrd, 0.5, 40);
   /* Sinne */
@@ -762,6 +786,9 @@ async function bauen() {
   leberP = lungenP.then(function () { return Kern.formLaden('leber'); }).then(null, function (e) { console.warn(e && e.message || e); return null; });
   /* Form der Verdauung (Speiseroehre, Magen, Duenndarm, Dickdarm): nicht zwingend, ohne sie gelten die Platzhalter; sie greift erst beim Auswerten auf die Kuppel der Lungenform zu */
   verdauungP = leberP.then(function () { return Kern.formLaden('verdauung'); }).then(null, function (e) { console.warn(e && e.message || e); return null; });
+  /* Form des Gehirns (leichte Oberflaeche und Arterien): nicht zwingend, ohne sie gilt der Platzhalter; das Gehirn-Modell danach nur als Skript (fuer die Kamerafahrt: organ.start), ohne seine grossen Modelldaten */
+  gehirnP = Kern.formLaden('gehirn').then(null, function (e) { console.warn(e && e.message || e); return null; });
+  gehirnP.then(function (gf) { return gf ? Kern.organLaden('gehirn', { ohneCss: true }) : null; }).catch(function (e) { console.warn(e && e.message || e); });
   /* Lungen-Modell danach nur als Skript nachladen (ohne Gestaltung; fuer die Kamerafahrt: organ.start); ein Fehler hier laesst den Koerper unberuehrt, die Fahrt nimmt dann den Ersatz */
   lungenP.then(function () { return Kern.organLaden('lunge', { ohneCss: true }); }).catch(function (e) { console.warn(e && e.message || e); });
   /* Leber-Modell danach nur als Skript nachladen (ohne Gestaltung; fuer die Kamerafahrt: organ.start und organ.mitte); nur wenn die Form der Leber da ist; ein Fehler hier laesst den Koerper unberuehrt, die Fahrt nimmt dann den Ersatz */
@@ -791,6 +818,7 @@ async function bauen() {
 var gewaehlt = null, rows = {}, sysRows = {}, hl = [], lv = 0;   /* lv: Version fuer die Beschriftung (Auswahl, Systemmodus, Schalter) */
 var hlMat = new THREE.MeshBasicMaterial({ color: 0xE0A94A, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending,
   depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+var hlHell = new THREE.MeshBasicMaterial({ color: 0xC98A1E, transparent: true, opacity: 0.42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });   /* fuer helle Oberflaechen (Gehirn): deckt, statt aufzuhellen */
 function hex6(c) { return '#' + c.toString(16).padStart(6, '0'); }
 var MODI = [['an', 'an', 'sichtbar'], ['glas', 'glas', 'durchsichtig'], ['aus', 'aus', 'ausgeblendet']];
 
@@ -800,7 +828,7 @@ function hervorheben(id) {
   hl = [];
   if (!id) return;
   STR[id].meshes.forEach(function (m) {
-    var o = new THREE.Mesh(m.geometry, hlMat);
+    var o = new THREE.Mesh(m.geometry, m.userData.hell ? hlHell : hlMat);
     o.raycast = function () {}; o.userData.hl = true; o.renderOrder = 30;
     m.add(o); hl.push(o);
   });
@@ -1120,6 +1148,7 @@ ZIELE.magen = { theta: -0.3, phi: 1.75, ext: [24, 26], target: [3, 106, 1], mit:
 var DARM_MIT = ['duenndarm', 'dickdarm'];
 ZIELE.darm = { theta: 0, phi: PI / 2, ext: [32, 33], target: [0, 91.5, 3], mit: DARM_MIT };   /* Ersatz, wenn das Darm-Modul fehlt (Ganzansicht des Darms von vorn) */
 ZIELE.duenndarm = ZIELE.dickdarm = ZIELE.darm;   /* gleiches Ziel: das Darm-Modell */
+ZIELE.gehirn = { theta: -1.83, phi: 1.43, ext: [17, 15], target: [0, 166, 0] };   /* Ersatz, wenn das Gehirn-Modul fehlt (Ansicht von rechts) */
 var fz = null;   /* laufende Fahrt */
 function zielFuer(id, w, h) {
   var z = ZIELE[id], r = bereich(w, h), versatz = [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2];
@@ -1148,12 +1177,17 @@ function zielFuer(id, w, h) {
     var sd = da.start(w, h), dm = da.mitte;
     return { theta: sd.theta, phi: sd.phi, dist: sd.dist, target: V(sd.target[0] + dm[0], sd.target[1] + dm[1], sd.target[2] + dm[2]), versatz: sd.versatz };
   }
+  var ge = Kern.Organe && Kern.Organe.gehirn;
+  if (id === 'gehirn' && ge && ge.start) {   /* Startansicht des Gehirns, um seine Lage im Koerper verschoben */
+    var sg = ge.start(w, h), gm = Kern.Formen.gehirn.MITTE;
+    return { theta: sg.theta, phi: sg.phi, dist: sg.dist, target: V(sg.target[0] + gm[0], sg.target[1] + gm[1], sg.target[2] + gm[2]), versatz: sg.versatz };
+  }
   var nf = Kern.Formen && Kern.Formen.niere;
   if (id === 'nieren') return { theta: (nf ? nf.LAGE.dreh : 25) * PI / 180, phi: z.phi, dist: distFuer(z, w, h), target: V(z.target[0], z.target[1], z.target[2]), versatz: versatz };
   return { theta: z.theta, phi: z.phi, dist: z.dist || distFuer(z, w, h), target: V(z.target[0], z.target[1], z.target[2]), versatz: versatz };
 }
 /* Vorheriges Detailmodell (umg.von) -> Struktur, in deren Nahbild der Koerper beim Zurueckkommen startet */
-var VON = { herz: 'herz', niere: 'nieren', nephron: 'nieren', lunge: 'lunge', alveole: 'lunge', leber: 'leber', laeppchen: 'leber', magen: 'magen', darm: 'duenndarm' };
+var VON = { herz: 'herz', niere: 'nieren', nephron: 'nieren', lunge: 'lunge', alveole: 'lunge', leber: 'leber', laeppchen: 'leber', magen: 'magen', darm: 'duenndarm', gehirn: 'gehirn' };
 /* Alles ausser der Zielstruktur zum Ausblenden vorbereiten (Hin- und Rueckfahrt); merkt die Ursprungswerte */
 function ausblendVorbereiten(id) {
   /* Material der Zielstruktur (samt Kindern) bleibt; alles andere blendet aus (Materialien sind zwischen Strukturen geteilt) */
@@ -1332,7 +1366,7 @@ organ.abbauen = function () {
   orbit.loesen();
   canvas.removeEventListener('click', canvasKlick);
   document.removeEventListener('keydown', taste);
-  hlMat.dispose();
+  hlMat.dispose(); hlHell.dispose();
   /* three.js: alles bis auf die Lichter des Rahmens freigeben */
   scene.children.filter(function (o) { return !o.isLight; }).forEach(function (o) { Kern.entsorgen(o, envTex); });
   camera.clearViewOffset();

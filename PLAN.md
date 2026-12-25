@@ -15,6 +15,7 @@ Erledigtes, Bauplan-Tabelle, Ebenen und Architektur: `docs/plan-archiv.md` (nur 
 | Leber mit Leberläppchen | `#leber`, `#leber/laeppchen` | Bauplan komplett |
 | Magen | `#magen` | PR A fertig (#45); PR C1: Krankheitsbilder, Medikamente, Lupe, Export, AR |
 | Darm mit Dünndarmzotte | `#darm`, `#darm/zotte` | PR B fertig (#46); Aufnahme ins Blut fertig; C2a Krankheitsbilder und Medikamente fertig; Lupen, Export, AR folgen in C2b |
+| Gehirn | `#gehirn` | Modell von Jörn übernommen (Schlaganfall, Symptome, Therapie, Aufgaben, Blutfluss), auch im Körper; Export, AR, Schema offen |
 
 Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem Merge nach `docs/plan-archiv.md`.
 
@@ -38,7 +39,7 @@ Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem M
     - [x] C2a Darm und Zotte: sechs Krankheitsbilder, fünf Medikamente, Wahl bleibt beim Zoomen Darm ↔ Zotte erhalten (Texte `docs/freigaben/darm-c2-texte.md`)
     - [ ] C2b Darm und Zotte: Lupen (Analkanal, Saumzelle), Export, AR (Übergabe `pr-c.md`)
 - [ ] AR auf Pico-Brillen: kleiner Test, sobald die Brillen da sind (frühestens Januar 2027), voller Ausbau und APK erst nach den Organen (`docs/plan-pico-ar.md`)
-- [ ] Gehirn mit Neuron und Synapse
+- [ ] Gehirn mit Neuron und Synapse – Gehirn fertig nach Jörns eigenem 3D-Modell (Dezember 2026; Einzelheiten `docs/dateien.md`), Neuron und Synapse offen. Weitere Organe ersetzt Jörn nach und nach durch solche genaueren Modelle.
 - [ ] Muskel mit Sarkomer, Skelett und Gelenk
 - [ ] Auge, Ohr, Haut, Hormondrüsen
 
@@ -88,4 +89,4 @@ Die Kollegen bekommen die App erst als fertige Version 1.0 und testen sie dann j
 - Planung und Prüfung im Hauptgespräch; Umsetzung einzelner Schritte durch den Executor-Subagenten (`.claude/agents/executor.md`, Sonnet). Commit und Push nur durch den Aufrufer. Der Executor ändert `executor.md` und `PLAN.md` nicht selbst, sondern schlägt Doku-Änderungen vor; der Aufrufer übernimmt sie und führt `PLAN.md`.
 - Änderungen über Pull Requests nach `main`; veröffentlicht über GitHub Pages.
 - Prüfen mit `tools/vergleich.js`: Umfang nach `node tools/betroffen.js` – betroffene Modelle und Atlas-Kontexte voll, alle übrigen mit dem Schnelltest `<modell>:kurz`, jeweils gegen die Referenz von `main`. Voller Lauf, wenn gemeinsamer Code geändert ist (`core/`, `index.html`, `sw.js` außer `DATEIEN`/`VERSION`, gemeinsamer Werkzeugcode in `tools/vergleich.js`), vor Version 1.0 und spätestens nach fünf PRs mit Auswahl. Ausnahme: reine Doku-Änderungen – `node tools/kontext.js --doku-pr` endet mit 0 (nur `*.md` im Hauptordner, `docs/`, `.claude/`, `tools/kontext.js` geändert) und `node tools/version.js --pruefen` ebenso; dann entfällt der Vergleichslauf, im PR-Text die Ausgabe beider Befehle nennen. Abweichungen werden mit dem gemeldeten Bereich (umschließendes Rechteck der geänderten Pixel) eingeordnet. Vergleichsläufe und andere Browserprüfungen nie gleichzeitig laufen lassen. Nach einem Neustart der Umgebung die Referenz neu aufnehmen; beim Warten `pgrep -f "^node tools/(vergleich|nachweis)"`.
-- Letzter voller Vergleichslauf: PR C2a Darm und Zotte (16. November 2026, gemeinsamer Code `core/szenarien.js`, `tools/vergleich.js`). PRs mit Auswahl seitdem: 0 – bei jedem PR mit Auswahl um 1 erhöhen, beim fünften voll prüfen.
+- Letzter voller Vergleichslauf: Gehirn (25. Dezember 2026, gemeinsamer Code `core/rahmen.js`, `tools/vergleich.js`). PRs mit Auswahl seitdem: 0 – bei jedem PR mit Auswahl um 1 erhöhen, beim fünften voll prüfen.
