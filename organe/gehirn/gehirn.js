@@ -954,6 +954,7 @@ function werkzeugRand(w, h) {
   return { oben: 18, unten: 18 + WERKZEUG_H.desktop };
 }
 var organ = { renderer: {}, aufbauen: aufbauen };
+var neMerker = null;   /* Stand des Gehirns vor der Fahrt zum Neuron (reine Daten, ueberdauert den Abbau; Abschnitt 13b) */
 /* Startansicht bei Fenstergroesse w x h: Kamera (Blickpunkt relativ zur Mitte des Gehirns) und View-Offset (Pixel); auch fuer die Fahrt aus dem Koerper */
 organ.start = function (w, h) {
   var t = werkzeugRand(w, h), r = bereichFuer(w, h, t.oben, t.unten, false);
@@ -1083,6 +1084,7 @@ var MARKUP = `<div id="title">
     <button id="camoben" class="gh">Oben</button>
     <button id="camunten" class="gh" title="Hirnbasis mit dem Gefäßring (Circulus arteriosus Willisii)">Unten</button>
     <button id="caminnen" class="gh" title="Innenfläche der rechten Hälfte, die linke ist ausgeblendet">Innen</button>
+    <button id="bNeuron" class="gh" title="Zur Nervenzelle – ein winziges Stück der primär-motorischen Rinde, stark vergrößert">Neuron</button>
   </div>
   <div class="trow">
     <span class="cap">Ansicht</span>
@@ -1108,7 +1110,7 @@ var MARKUP = `<div id="title">
 
 <div class="panel" id="befund" hidden aria-label="Befund"></div>
 <div class="panel" id="zeit" hidden><b id="uhr2"></b><button id="startStop2" class="gh">Start</button></div>
-<div class="panel" id="info" aria-live="polite"><button class="cls" id="bCls" aria-label="Schließen">&times;</button><h3 id="iDe"></h3><div id="iZeilen"></div></div>`;
+<div class="panel" id="info" aria-live="polite"><button class="cls" id="bCls" aria-label="Schließen">&times;</button><h3 id="iDe"></h3><div id="iZeilen"></div><button class="gh" id="iOpen" style="display:none" title="Zur Nervenzelle – ein winziges Stück der primär-motorischen Rinde, stark vergrößert">Neuron</button></div>`;
 function aufbauen(umg) {
 var canvas = umg.canvas, renderer = umg.renderer, scene = umg.szene, camera = umg.kamera, envTex = umg.envTex;
 umg.bereich.innerHTML = MARKUP.replace('@@REITER@@', function () { return REITER; });
@@ -1130,7 +1132,7 @@ var schmal = function () { return window.innerWidth <= 1000; };
 var I = { farbe: 'natur', zerlegt: 0, deckend: 1, innen: false, arterien: true, schnitt: 'aus', lage: 0.45, L: true, R: true, werkzeug: null, kollat: 'gut', antikoag: false };
 /* gemeinsame Uniforms aller Materialien */
 var U = { uBr: { value: null }, uSimT: { value: 0 }, uColF: { value: 1.3 }, uCareF: { value: 1 }, uBleed: { value: new THREE.Vector4(0, 0, 0, -1) }, uSab: { value: new THREE.Vector4(0, 0, 0, -1) },
-  uFlowT: { value: 0 }, uHideL: { value: 0 }, uHideR: { value: 0 }, uLyse: { value: 0 } };
+  uFlowT: { value: 0 }, uHideL: { value: 0 }, uHideR: { value: 0 }, uLyse: { value: 0 }, uSicht: { value: 1 } };   /* uSicht: Ausblenden bei der Fahrt zum Neuron (die Grenzlinie setzt sonst die Deckkraft) */
 var clipVorher = renderer.localClippingEnabled; renderer.localClippingEnabled = true;
 var root = FORM.gruppeStellen(new THREE.Group()); root.name = 'Gehirn'; scene.add(root);
 /* Kopflicht: folgt der Kamera, damit Hirnbasis und Innenflaeche nicht im Dunkeln liegen */
@@ -1158,7 +1160,8 @@ function hirnMaterial() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aTerr; attribute float aDq; varying vec3 vSt; varying float vBl; varying float vIs; varying vec3 vPos;\n' + GLSL_ZUSTAND)
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSt = ischState(aTerr, aDq); vBl = bloodAt(transformed); vIs = step(0.001, vSt.x + vSt.y); vPos = transformed;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSt; varying float vBl; varying float vIs; varying vec3 vPos;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\n' + glslFarbe('diffuseColor.rgb', 'vSt', 'vBl') + GLSL_GRENZE);
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + glslFarbe('diffuseColor.rgb', 'vSt', 'vBl') + GLSL_GRENZE + '\ndiffuseColor.a *= uSicht;');
+    sh.fragmentShader = 'uniform float uSicht;\n' + sh.fragmentShader;
   };
   return m;
 }
@@ -1239,7 +1242,9 @@ if((vSd > 0.5 && vSd < 1.5 && uHideL > 0.5) || (vSd > 1.5 && uHideR > 0.5)) disc
 if(vS < 0.0){ diffuseColor = vec4(0.012, 0.01, 0.01, 1.0); }
 if(vPa > 0.5 && uLyse > 0.5 && vS >= 0.0){ float ph2 = fract(vS/10.0 - uFlowT*1.6); float q2 = smoothstep(0.0, 0.15, ph2)*(1.0 - smoothstep(0.15, 0.55, ph2));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.70, 0.02), 0.45 + 0.5*q2); diffuseColor.a = 0.92; }
-if(vWa > 0.5){ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.55, 0.08), 0.8); diffuseColor.a = max(diffuseColor.a, 0.85); }`);
+if(vWa > 0.5){ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.55, 0.08), 0.8); diffuseColor.a = max(diffuseColor.a, 0.85); }
+diffuseColor.a *= uSicht;`);
+    sh.fragmentShader = 'uniform float uSicht;\n' + sh.fragmentShader;
   };
   gefaesse = new THREE.Mesh(g, m); gefaesse.userData.knoten = Uint16Array.from(knoten); root.add(gefaesse);
 }
@@ -1813,6 +1818,7 @@ function einer(box, b) { Array.prototype.forEach.call(box.querySelectorAll('butt
 function waehle(w, zeilen, titel) {
   wahl = w;
   $('info').classList.toggle('show', !!(w || zeilen));
+  $('iOpen').style.display = w && w.art === 'feld' && w.w === NE_FELD ? '' : 'none';
   if (w || zeilen) {
     $('iDe').textContent = titel; leeren($('iZeilen'));
     zeilen.forEach(function (z) { if (!z[1]) return; var p = el('p'); p.appendChild(el('b', null, z[0] + ': ')); p.appendChild(document.createTextNode(z[1])); $('iZeilen').appendChild(p); });
@@ -2132,10 +2138,271 @@ function reiter(id) {
 })();
 
 /* =====================================================================
+   13b. Kamerafahrt zum Neuron (Knopf "Neuron", Infokarte "Primär-motorische Rinde"): Die Kamera fährt auf eine Stelle der motorischen Rinde zu, das Gehirn dreht sich dabei mit
+   der Stelle zum Betrachter und blendet in der zweiten Hälfte aus; dort wächst die Nervenzelle aus der Form des Neuron-Moduls (organ.form) ein, stark vergrößert (NE_S). Ende =
+   Startansicht des Neurons (organ.start, umgerechnet), dann die Adresse. Beim Zurückkommen (umg.von === 'neuron') erst das Nahbild, nach 450 ms die Fahrt zur Startansicht; ein
+   laufendes Ereignis ist wieder da (Merker neMerker, nur im Speicher der Seite). Vorbild: darm.js 7b. Neue three.js-Objekte entstehen erst bei der Fahrt.
+   ===================================================================== */
+var NE_FELD = 'Primär-motorische Rinde';
+var NE_S = 0.05;                                           /* cm im Gehirn je Einheit des Neuron-Modells */
+var NE_START = { theta: 0, phi: 1.5, dist: 30, target: [0, 0, 0] };   /* Ersatz, falls das Skript des Neurons fehlt */
+var fz = null, neGruppe = null, neM = [], neP = null, neWartet = false, neFehl = false, NE = null;
+var neStep = function (a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function neModul() { return Kern.Organe && Kern.Organe.neuron; }
+/* Zustand einer Stelle der Oberfläche: 0 = nicht betroffen, 1 bedroht, 2 abgestorben, 3 gerettet */
+function neZustand(T, j) {
+  if (!d) return 0;
+  if (d.typ === 'isch') return d.isch.has(T.terr[j]) ? zustand(T.terr[j], T.dq[j]) : 0;
+  if (d.art === 'sab' || !d.m) return 0;
+  var p = T.geo.attributes.position.array, x = p[j * 3] - d.m.x, y = p[j * 3 + 1] - d.m.y, z = p[j * 3 + 2] - d.m.z, r = d.r + 1;
+  return x * x + y * y + z * z < r * r ? 2 : 0;
+}
+/* betroffene Seiten des Feldes (aus betroffen(), also wie im Befund) */
+function neFeld() {
+  var seiten = {};
+  if (d) betroffen().felder.forEach(function (x) { if (x.name === NE_FELD) seiten[x.s] = x.e; });
+  return seiten;
+}
+function neSeite() {
+  var f = neFeld(), s = f.L && f.R ? 'R' : f.L ? 'L' : f.R ? 'R' : d ? d.seite : 'R';
+  if (!I[s]) s = s === 'L' ? 'R' : 'L';
+  return s;
+}
+/* Stelle auf einer Windung (Normale zeigt nach außen, von dort frei zu sehen): bei einem Ereignis eine mit dem überwiegenden Zustand des Feldes, die der Mitte dieser Stellen am
+   nächsten liegt; sonst die nächst der Feldmitte */
+function neStelle() {
+  var nr = META.areas.indexOf(NE_FELD), seite = neSeite(), f = neFeld()[seite], soll = f ? (d.typ === 'blut' ? 2 : ueberwiegt(f)) : 0, K = [], n = V(0, 0, 0);
+  root.updateMatrixWorld(true);
+  var nm = new THREE.Matrix3().getNormalMatrix(root.matrixWorld);
+  TEIL.forEach(function (T, ti) {
+    if (T.seite !== seite) return;
+    var p = T.geo.attributes.position.array, no = T.geo.attributes.normal;
+    for (var j = 0; j < T.n; j++) {
+      if (T.feld[j] !== nr || T.art[j] & 3) continue;
+      var w = V(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]).applyMatrix4(root.matrixWorld);
+      n.set(no.getX(j), no.getY(j), no.getZ(j)).applyMatrix3(nm).normalize();
+      K.push({ t: ti, j: j, p: w, n: n.clone(), aussen: n.dot(w) / w.length(), tief: T.tiefe[j], z: neZustand(T, j) });
+    }
+  });
+  var L = soll ? K.filter(function (k) { return k.z === soll; }) : K;
+  if (!L.length) L = K;
+  var mitte = V(0, 0, 0); L.forEach(function (k) { mitte.add(k.p); }); mitte.divideScalar(L.length);
+  L.sort(function (a, b) { return a.p.distanceToSquared(mitte) - b.p.distanceToSquared(mitte); });
+  var gut = L.filter(function (k) { return k.aussen > 0.6 && k.tief < 70; }), i;
+  for (i = 0; i < gut.length && i < 60; i++) if (freiVon(gut[i].p, gut[i].n, 0.08, null)) return gut[i];
+  return gut[0] || L[0];
+}
+/* Lage der Fahrt: Fußpunkt p und Normale n (Welt, ungedreht), Drehung q, die die Normale zum Betrachter des Neurons dreht */
+function neLage(k) {
+  var zm = neModul(), st = zm && zm.start ? zm.start(window.innerWidth, window.innerHeight) : NE_START;
+  var sp = Math.sin(st.phi), blick = V(sp * Math.sin(st.theta), Math.cos(st.phi), sp * Math.cos(st.theta));
+  return { p: k.p.clone(), q: new THREE.Quaternion().setFromUnitVectors(k.n, blick), pos0: root.position.clone(), q0: root.quaternion.clone() };
+}
+function neZiel(w, h) {
+  var zm = neModul(), r = bereich(w, h), st = zm && zm.start ? zm.start(w, h) : null;
+  if (!st) st = Object.assign({ versatz: [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2] }, NE_START);
+  return { theta: st.theta, phi: st.phi, dist: NE_S * st.dist, target: NE.p.clone().addScaledVector(V(st.target[0], st.target[1], st.target[2]), NE_S), versatz: st.versatz };
+}
+function neDrehung(f) {   /* Gehirn um den Fußpunkt drehen: f = 0 ohne Drehung, 1 Normale zum Betrachter */
+  var q = new THREE.Quaternion().slerp(NE.q, f);
+  root.quaternion.copy(q).multiply(NE.q0);
+  root.position.copy(NE.pos0).sub(NE.p).applyQuaternion(q).add(NE.p);
+}
+function neBauen() {
+  neGruppe = new THREE.Group(); neGruppe.name = 'Nervenzelle'; neGruppe.visible = false;
+  neGruppe.position.copy(NE.p); neGruppe.scale.setScalar(NE_S); scene.add(neGruppe);
+  neM = [];
+  var zm = neModul(); if (!zm || !zm.form) return;
+  var def = zm.form.matDef();
+  var dazu = function (dd, mesh) {
+    var o = {}, k, mt, op;
+    for (k in dd[1]) o[k] = dd[1][k];
+    mt = Kern.mat(dd[0], o, envTex); op = o.opacity === undefined ? 1 : o.opacity;
+    mt.transparent = true; mt.opacity = 0; mt.depthWrite = op >= 1;
+    neM.push({ m: mt, op: op });
+    neGruppe.add(mesh(mt));
+  };
+  zm.form.teile().forEach(function (t) {
+    var dd = def[t.mat];
+    if (t.mat === 'axon' || t.mat === 'schnuerring') dd = [zm.form.ruhe, dd[1], dd[2]];   /* Ruhefarbe wie die Shader des Neurons */
+    dazu(dd, function (mt) { return zm.form.teilMesh(t, mt, dd[2] + 10); });
+  });
+  zm.form.zusatz().forEach(function (t) {   /* zuführende Synapsen und Blutkörperchen wie im ersten Bild des Neurons */
+    var dd = [t.farbe, t.opt, t.order];
+    dazu(dd, function (mt) { if (t.glut) mt.emissive.copy(Kern.srgb(t.farbe)).multiplyScalar(t.glut); return t.mesh(mt); });
+  });
+}
+function neDeckkraft(f) { neM.forEach(function (e) { e.m.opacity = e.op * f; }); neGruppe.visible = f > 0.002; }
+function neAbbau() {   /* Neuron entsorgen, Gehirn in die Ausgangslage */
+  if (neGruppe) { scene.remove(neGruppe); Kern.entsorgen(neGruppe, envTex); }
+  neGruppe = null; neM = [];
+  if (NE) { root.quaternion.copy(NE.q0); root.position.copy(NE.pos0); }
+}
+/* Alles außer dem Neuron zum Ausblenden vorbereiten (Hin- und Rückfahrt); merkt die Ursprungswerte */
+function neAusblenden() {
+  var mats = new Map(), altT = new Map(), altD = new Map(), obj = [];
+  root.traverse(function (o) {
+    if (!o.material || !o.visible) return;
+    obj.push(o);
+    [].concat(o.material).forEach(function (x) {
+      if (!mats.has(x)) { mats.set(x, x.opacity); altT.set(x, x.transparent); altD.set(x, x.depthWrite); }
+    });
+  });
+  var ui = Array.prototype.slice.call(umg.bereich.children);
+  var altUi = ui.map(function (e) { return { op: e.style.opacity, pe: e.style.pointerEvents }; });
+  ui.forEach(function (e) { e.style.pointerEvents = 'none'; });
+  canvas.style.pointerEvents = 'none';
+  labelBox.style.display = 'none'; leaderSvg.style.display = 'none';
+  return { mats: mats, altT: altT, altD: altD, obj: obj, ui: ui, altUi: altUi, licht: lampe.intensity, fertig: false };
+}
+/* solange das Gehirn voll sichtbar ist, bleiben seine Materialien wie sie sind; beim Ausblenden durchscheinend, den Tiefenpuffer beschreiben sie bis 40 % Deckkraft (sonst sähe man
+   durch das fast volle Gehirn hinein) */
+function neMaterial(f, aus) {
+  f.mats.forEach(function (op, x) {
+    var t = aus < 0.999 ? true : f.altT.get(x), dw = aus < 0.4 ? false : f.altD.get(x);
+    if (x.transparent !== t || x.depthWrite !== dw) { x.transparent = t; x.depthWrite = dw; x.needsUpdate = true; }
+    x.opacity = op * aus;
+  });
+}
+/* Merker: reine Daten des Ereignisses, damit es nach dem Ausflug wieder da ist */
+var NE_FELDER = ['ct', 'tr', 'offen', 'log', 'lyse', 'te', 'rr', 'rev', 'op', 'coil', 'nimo', 'ml', 'lyBild', 'teBild'];
+function neKopie(x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
+function neMerken() {
+  var m = { kollat: I.kollat, antikoag: I.antikoag, pflege: Array.from(pflege), deckend: I.deckend, arterien: I.arterien, innen: I.innen, farbe: I.farbe, ereignis: null };
+  if (d) {
+    var f = {}; NE_FELDER.forEach(function (k) { if (d[k] !== undefined) f[k] = neKopie(d[k]); });
+    m.ereignis = { typ: d.typ, knoten: d.knoten, t: zeit.t, felder: f, br: new Float32Array(brDaten) };
+  }
+  return m;
+}
+/* Schlaganfall mitnehmen: betrifft er die gezeigte Stelle? (gleiche Rechnung wie im Befund) */
+function neWahl() {
+  if (!d) return null;
+  var e = neFeld()[neSeite()];
+  if (!e) return { zustand: 0, betroffen: false };
+  var z = d.typ === 'blut' ? 2 : ueberwiegt(e);
+  return { zustand: z === 3 ? 0 : z, betroffen: true };
+}
+function neWiederherstellen(m) {
+  var knopf = function (box, v) { var b = $(box).querySelector('[data-v="' + v + '"]'); if (b) b.click(); };
+  if (I.farbe !== m.farbe) knopf('farbe', m.farbe);
+  if (I.kollat !== m.kollat) knopf('kollat', m.kollat);
+  if (I.antikoag !== m.antikoag) $('antikoag').click();
+  PFLEGE.forEach(function (p, i) { if (m.pflege.indexOf(p.id) >= 0) $('pflege').children[i].click(); });
+  var E = m.ereignis;
+  if (E) {
+    ausloesen(E.typ, E.knoten);
+    clearTimeout(Kern.toast._t); $('toast').classList.remove('show');
+    Object.keys(E.felder).forEach(function (k) { d[k] = E.felder[k]; });
+    brDaten.set(E.br); brTex.needsUpdate = true;
+    zeit.t = E.t; U.uSimT.value = E.t;
+    if (d.typ === 'isch') { if (d.offen) stromSetzen(wege(true)); }
+    else if (d.art === 'sab') U.uSab.value.w = E.t > 0 ? 4 + 46 * (1 - Math.exp(-E.t / 6)) : 4;
+    else haematomSetzen();
+    if (d.lyBild || d.teBild) wegZeigen();
+    therapieBild();
+  }
+  deckendSetzen(m.deckend);
+  I.arterien = m.arterien; druck('art', m.arterien); I.innen = m.innen; druck('innen', m.innen);
+  laufen(false); uhrZeigen(); befund(); platz(); stellen(); bannerZeigen(); stromNeu = true;
+}
+/* Fahrt zum Neuron; wartet, falls das Modul noch im Hintergrund geladen wird */
+function neOeffnen() {
+  if (fz || abgebaut || neWartet || !App.ready) return;
+  if (neP && !neModul() && !neFehl) { neWartet = true; neP.then(function () { neWartet = false; if (!abgebaut) neOeffnen(); }); return; }
+  laufen(false); werkzeug(null); waehle(null);
+  delete lauf.zerlegen; delete lauf.teil;
+  if (I.zerlegt > 0) { I.zerlegt = 0; TEIL.forEach(function (T) { T.zurueck = 1; }); $('expl').value = '0'; $('explWert').textContent = '0 %'; }
+  schnittAus();
+  neMerker = neMerken();
+  Kern.Szenarien.wahl.neuron = neWahl();
+  stellen();
+  var k = neStelle();
+  neMerker.stelle = { t: k.t, j: k.j };
+  NE = neLage(k);
+  var w = window.innerWidth, h = window.innerHeight, ziel = neZiel(w, h), r = bereich(w, h);
+  var dth = ziel.theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI; ziel.theta = view.theta + dth;
+  neBauen();
+  var f = neAusblenden();
+  orbit.anim = Kern.fahrt(view, { theta: ziel.theta, phi: ziel.phi, dist: ziel.dist, target: ziel.target }, 1200);
+  f.hin = true; f.adresse = Kern.organAdresse('neuron'); f.a = orbit.anim;
+  f.von = [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2]; f.nach = ziel.versatz;
+  fz = f;
+}
+$('bNeuron').onclick = neOeffnen;
+$('iOpen').onclick = neOeffnen;
+/* Rückkehr aus dem Neuron: Nahbild an der Stelle, alles andere ausgeblendet; die Fahrt zur Startansicht beginnt nach 450 ms */
+function neRueckkehr() {
+  var m = neMerker; neMerker = null;
+  if (m) neWiederherstellen(m);
+  var k = null;
+  if (m && m.stelle) {
+    var T = TEIL[m.stelle.t], j = m.stelle.j, p = T.geo.attributes.position.array, no = T.geo.attributes.normal;
+    root.updateMatrixWorld(true);
+    k = { p: V(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]).applyMatrix4(root.matrixWorld), n: V(no.getX(j), no.getY(j), no.getZ(j)).applyMatrix3(new THREE.Matrix3().getNormalMatrix(root.matrixWorld)).normalize() };
+  }
+  NE = neLage(k || neStelle());
+  var w = window.innerWidth, h = window.innerHeight, ziel = neZiel(w, h), r = bereich(w, h);
+  neBauen();
+  var f = neAusblenden();
+  neMaterial(f, 0);
+  f.ui.forEach(function (e) { e.style.opacity = '0'; });
+  f.obj.forEach(function (o) { o.visible = false; });
+  neDrehung(1); neDeckkraft(1); lampe.intensity = 0;
+  view.theta = ziel.theta; view.phi = ziel.phi; view.dist = ziel.dist; view.target.copy(ziel.target);
+  orbit.anim = null;
+  f.hin = false; f.a = null; f.warte = performance.now() + 450;
+  f.von = ziel.versatz; f.nach = [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2];
+  camera.setViewOffset(w, h, f.von[0], f.von[1], w, h);
+  camera.updateProjectionMatrix();
+  fz = f;
+}
+function neRueckZiel() {
+  var w = window.innerWidth, h = window.innerHeight;
+  return { theta: VON_RECHTS, phi: SEITLICH, dist: abstandFuer(EXT, bereich(w, h), camera.fov, h), target: V(ZIEL[0], ZIEL[1], ZIEL[2]) };
+}
+function neRueckEnde() {   /* Ursprungszustand wie nach einem normalen Aufbau */
+  var w = window.innerWidth, h = window.innerHeight, z = neRueckZiel();
+  neMaterial(fz, 1);
+  fz.obj.forEach(function (o) { o.visible = true; });
+  fz.ui.forEach(function (e, i) { e.style.opacity = fz.altUi[i].op; e.style.pointerEvents = fz.altUi[i].pe; });
+  canvas.style.pointerEvents = '';
+  labelBox.style.display = ''; leaderSvg.style.display = '';
+  lampe.intensity = fz.licht; U.uSicht.value = 1;
+  neAbbau();
+  view.theta = z.theta; view.phi = z.phi; view.dist = z.dist; view.target.copy(z.target);
+  orbit.anim = null; fitDist = z.dist;
+  fz = null;
+  stellen(); groesse(w, h, true); lv++;
+}
+/* je Bild während der Fahrt: Bildbereich, Deckkraft und Drehung mit derselben Glättung wie die Kamera; u: 0 = Startansicht, 1 = Nahbild */
+function neFahrtBild(now) {
+  if (!fz.a && now >= fz.warte) {   /* Rückfahrt beginnt: zur Startansicht, kürzester Weg beim Drehen */
+    var z = neRueckZiel(), dth = z.theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI; z.theta = view.theta + dth;
+    orbit.anim = fz.a = Kern.fahrt(view, z, 1200);
+    fz.obj.forEach(function (o) { o.visible = true; });
+  }
+  var t = fz.a ? Math.min(1, Math.max(0, (now - fz.a.t0) / fz.a.d)) : 0, s = t * t * (3 - 2 * t), u = fz.hin ? s : 1 - s;
+  var w = window.innerWidth, h = window.innerHeight, aus = 1 - neStep(0.5, 0.95, u);
+  camera.setViewOffset(w, h, fz.von[0] + (fz.nach[0] - fz.von[0]) * s, fz.von[1] + (fz.nach[1] - fz.von[1]) * s, w, h);
+  camera.updateProjectionMatrix();
+  U.uSicht.value = aus;
+  neMaterial(fz, aus);
+  lampe.intensity = fz.licht * aus;
+  fz.ui.forEach(function (e) { e.style.opacity = String(1 - u); });
+  if (!fz.hin && t >= 1) { neRueckEnde(); return false; }
+  neDrehung(u);
+  neDeckkraft(neStep(0.5, 1, u));                                    /* wächst in der zweiten Hälfte der Hinfahrt ein, geht in der ersten der Rückfahrt */
+  if (!fz.hin) return false;
+  if (t >= 1 && !fz.fertig) { fz.fertig = true; fz.obj.forEach(function (o) { o.visible = false; }); return false; }
+  return fz.fertig;   /* true erst ab dem Bild nach dem Endbild */
+}
+
+/* =====================================================================
    14. Renderschleife, Aufbau, Abbau
    ===================================================================== */
 var t0 = performance.now(), last = t0, letzterBefund = 0, kamAlt = { near: camera.near, far: camera.far };
-var App = window.GehirnApp = { ready: false, aufbauMs: 0, dreiecke: tris, gehe: gehe, treffer: trefferAn, knoten: knotenAn, zustand: I, ausloesen: ausloesen, zuruecksetzen: zuruecksetzen, massnahme: massnahme, zeitSchritt: zeitSchritt, betroffen: betroffen,
+var App = window.GehirnApp = { neuron: neOeffnen, ready: false, aufbauMs: 0, dreiecke: tris, gehe: gehe, treffer: trefferAn, knoten: knotenAn, zustand: I, ausloesen: ausloesen, zuruecksetzen: zuruecksetzen, massnahme: massnahme, zeitSchritt: zeitSchritt, betroffen: betroffen,
   /* fuer die Pruefung: Arterie nach Name und Seite an der Stelle anteil (0..1) */
   stelle: function (name, seite, anteil) { var i = META.arteries.findIndex(function (a) { return a.name === name && a.side === seite; }); return NETZ.off[i] + Math.round(anteil * (NETZ.off[i + 1] - NETZ.off[i] - 1)); },
   strom: function () { return { uhr: uhr, teilchen: blutNetz.count, strecken: STR.length, spielt: spielt, tempo: tempo }; },
@@ -2146,22 +2413,27 @@ function loop(now) {
   var dt = Math.min(0.25, (now - last) / 1000); last = now;
   if (bereitMerker) { bereitMerker = false; bereit = true; uhr = 0; dt = 0; App.aufbauMs = Math.round(performance.now() - t0); App.ready = true; stromNeu = true; lv++; }   /* die Uhr beginnt in diesem Bild bei 0, unabhaengig von der Ladezeit */
   if (bereit) {
-    if (spielt) uhr += Math.min(dt, 0.05) * tempo;
+    if (spielt && !fz) uhr += Math.min(dt, 0.05) * tempo;
     if (U.uLyse.value > 0.5) U.uFlowT.value += dt;
     Object.keys(lauf).forEach(function (k) { if (lauf[k](now)) delete lauf[k]; });
-    if (d && zeit.laeuft) { zeitSchritt(dt * zeit.tempo); if (now - letzterBefund > 700) { befund(); letzterBefund = now; } }
-    stroemungBild();
+    if (d && zeit.laeuft && !fz) { zeitSchritt(dt * zeit.tempo); if (now - letzterBefund > 700) { befund(); letzterBefund = now; } }
+    if (!fz) stroemungBild();
   }
   if (orbit.anim) orbit.anim = Kern.fahrtSchritt(view, orbit.anim, now);
+  var weiter = fz ? neFahrtBild(now) : false;
   Kern.kamera(camera, view, 1 + 0.6 * I.zerlegt);
   lampe.position.copy(camera.position);
   renderer.render(scene, camera);
+  if (fz) {
+    if (weiter && fz.hin && !fz.gesetzt) { fz.gesetzt = true; location.hash = fz.adresse; }   /* Endbild ist gezeichnet */
+    return;
+  }
   if (bereit) { sichtPruefen(now); namenSetzen(window.innerWidth, window.innerHeight); }
 }
 organ.bild = loop; organ.groesse = groesse;
 canvas.addEventListener('click', canvasKlick);
 organ.abbauen = function () {
-  abgebaut = true; bereit = false; bereitMerker = false; clearTimeout(Kern.toast._t);
+  abgebaut = true; bereit = false; bereitMerker = false; fz = null; canvas.style.pointerEvents = ''; clearTimeout(Kern.toast._t);
   canvas.removeEventListener('click', canvasKlick); ZEIGER.forEach(function (z) { canvas.removeEventListener(z[0], z[1]); }); canvas.style.cursor = '';
   orbit.loesen(); if (wzBeob) wzBeob.disconnect(); wzLoeschen();
   scene.children.filter(function (o) { return !o.isLight; }).forEach(function (o) { Kern.entsorgen(o, envTex); });
@@ -2174,8 +2446,12 @@ organ.abbauen = function () {
   var tt = $('toast'); tt.classList.remove('show'); tt.innerHTML = '';
   delete window.GehirnApp;
 };
+/* kommt man von woanders (Körper, Adresse), zählen Merker und mitgenommener Schlaganfall nicht mehr */
+if (umg.von !== 'neuron') { neMerker = null; Kern.Szenarien.wahl.neuron = null; }
 return bauen().then(function () {
   if (abgebaut) return;
+  neP = Kern.organLaden('neuron', { ohneCss: true }).then(function (o) { return o; }, function (e) { neFehl = true; console.warn(e && e.message || e); return null; });   /* nur das Skript, im Hintergrund */
+  if (umg.von === 'neuron') { neP.then(function () { if (!abgebaut) { neRueckkehr(); bereitMerker = true; } }); return; }
   bereitMerker = true;
 }).catch(function (e) { if (abgebaut) return; console.error(e); $('bootSt').textContent = 'Fehler beim Aufbau: ' + e.message; });
 }

@@ -6,7 +6,7 @@
    funktionieren wie vorher. Es gibt keine Einzelseiten mehr: Körper, Herz, Niere und
    Nephron werden im Atlas aufgenommen (index.html ohne Adresse, #herz, #niere, #niere/nephron).
 
-     node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|atlas[:kontext]]
+     node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|atlas[:kontext]]
      node tools/vergleich.js vergleichen <vorher> <nachher>
 
    Die Seiten laufen in headless Chromium (Playwright) mit virtueller Zeit:
@@ -124,6 +124,9 @@
    „schema-gefaesse“ (45 s), „info-lymphe“), handy (Übersicht, Info, Dünndarm, Schema, Hilfekarte, Üben, Wege-Start, am Ende „schema-gefaesse“), datei (file://) und abbau (Ausschnitt wechseln, Infokarte offen lassen); keine Exporte, kein AR. Atlas-Kontexte
    uebergaenge-darm (Körper, Dünndarm wählen, Infokarte „Darm öffnen“, Kamerafahrt „fahrt-darm“, Darm, Browser-Zurück mit Rückfahrt „rueckfahrt-darm“; dann die Adresse #darm direkt, Zurück-Knopf
    „← Körper“; Endzustand in erg.uebergaengeDarm) und uebergaenge-darm-handy („fahrt-darm“, „darm“).
+   Modell neuron (index.html#gehirn/neuron): desktop (Übersicht, Seitentext, Ausschnitte, Durchsicht, ohne Beschriftung, ohne Umgebung, Info, Reiter „Reiz“ und „Myelin & MS“, Strömung an festen
+   Zeiten und zweimal pause, Üben, MS leicht/mittel/schwer, beide Medikamente, Schlaganfall bedroht/abgestorben/gesund), handy (Auswahl), datei, abbau. Atlas: uebergaenge-neuron (Gehirn → Knopf
+   „Neuron“ → Browser-Zurück; dann mit Verschluss der A. cerebri media rechts hin und mit „← Gehirn“ zurück; Endzustand in erg.uebergaengeNeuron) und uebergaenge-neuron-handy.
    Modell zotte (index.html#darm/zotte): desktop (Übersicht, Seitentext, zotte-innen, oberflaeche, krypten, durchsicht, ohne-beschriftung, info; dann die Strömung: stroemung, zweimal pause (müssen gleich sein), nach-dem-essen (12 s), durchsicht-stroemung, nur-fett – Werte von ZotteApp.stroemung() in erg.stroemung –, Schema nüchtern und nach dem Essen, Hilfekarten, Üben, Wege verfolgen mit wege-start, wege-zwei, wege-leuchtet, wege-alle-fertig und erg.wege), handy (dazu schema, hilfekarte, wege-start), datei, abbau; Atlas-Kontexte uebergaenge-zotte (Darm, Knopf „Zotte“ mit
    Kamerafahrt „fahrt-zotte“, Zotte, Zurück-Knopf „← Darm“, Browser-Zurück mit Rückfahrt „rueckfahrt-darm“; dann den Leerdarm antippen, „Dünndarmzotte hier ansehen“ „fahrt-zotte-punkt“, Zurück-Knopf des Atlas;
    Endzustand in erg.uebergaengeZotte) und uebergaenge-zotte-handy („fahrt-zotte“, „zotte“).
@@ -392,6 +395,7 @@ async function abbauAblauf(t, name, bedienung) {
     if (n === 'magen') m.magenApp = typeof window.MagenApp !== 'undefined';   /* nur beim Modell magen */
     if (n === 'darm') m.darmApp = typeof window.DarmApp !== 'undefined';   /* nur beim Modell darm */
     if (n === 'zotte') m.zotteApp = typeof window.ZotteApp !== 'undefined';   /* nur beim Modell zotte */
+    if (n === 'neuron') m.neuronApp = typeof window.NeuronApp !== 'undefined';   /* nur beim Modell neuron */
     return m;
   }, name);
   const beenden = () => t.js(() => Kern.organBeenden());
@@ -1407,6 +1411,54 @@ const MODELLE = {
       }) }
     }
   },
+  neuron: {
+    datei: 'index.html',
+    bereit: () => !!(window.NeuronApp && window.NeuronApp.ready),
+    kontexte: {
+      desktop: { opt: DESKTOP, timeout: 120000, async ablauf(t) {
+        const reiter = (n) => t.klick('#rail .tabs .tab:text-is("' + n + '")');
+        const werte = async (name) => { (t.erg.sim || (t.erg.sim = {}))[t.kname + '-' + name] = await t.js(() => window.NeuronApp.sim()); };
+        await t.weiter(1500); await t.bild('uebersicht'); await t.text();
+        for (const [i, n] of [[1, 'zellkoerper'], [2, 'axon'], [3, 'endknopf']]) { await t.klick('#cam' + i); await t.weiter(900); await t.bild(n); }
+        await t.klick('#cam0'); await t.klick('#bSee'); await t.weiter(900); await t.bild('durchsicht'); await t.klick('#bSee');
+        await t.klick('#bLab'); await t.weiter(900); await t.bild('ohne-beschriftung'); await t.klick('#bLab');
+        await t.klick('#bUmg'); await t.weiter(900); await t.bild('ohne-umgebung'); await t.klick('#bUmg');
+        await t.klick('#rail .row >> nth=12'); await t.weiter(600); await t.bild('info'); await t.klick('#bCls');   /* Kapillare */
+        await reiter('Reiz'); await t.weiter(600); await t.bild('reiz');
+        await reiter('Myelin & MS'); await t.weiter(600); await t.bild('myelin');
+        await t.weiter(3000); await t.bild('stroemung'); await werte('stroemung');
+        await t.klick('#bPlay'); await t.weiter(500); await t.bild('pause'); await werte('pause'); await t.weiter(1500); await t.bild('pause');
+        await t.klick('#bPlay');
+        await reiter('Üben'); await t.klick('#bQuiz'); await t.weiter(900); await t.bild('ueben'); await t.klick('#qStop'); await t.weiter(900);
+        await t.klick('#bWege'); await t.js(() => { window.NeuronApp.tippe('dendriten'); window.NeuronApp.tippe('zellkoerper'); }); await t.weiter(900); await t.bild('wege-zwei');
+        await t.klick('#bWege'); await t.weiter(900); await t.klick('#cam0');
+        for (const n of [1, 2, 3]) { await t.js((x) => { window.NeuronApp.setze('ms', x); window.NeuronApp.stand(8); }, n); await t.weiter(1200); await t.bild('ms' + n); await werte('ms' + n); }
+        await t.js(() => window.NeuronApp.setze('ms', 0));
+        for (const id of ['methylpred', 'ocrelizumab']) { await t.js((x) => { window.NeuronApp.szenario(x); window.NeuronApp.stand(8); }, id); await t.weiter(2500); await t.bild('sz-' + id); }
+        await t.js(() => { window.NeuronApp.szenario('schlaganfall'); window.NeuronApp.stand(5); }); await t.weiter(2500); await t.bild('schlag-bedroht');
+        await t.js(() => { window.NeuronApp.schlaganfall(2); window.NeuronApp.stand(5); }); await t.weiter(2500); await t.bild('schlag-abgestorben');
+        await t.js(() => { window.NeuronApp.schlaganfall(0); window.NeuronApp.stand(5); }); await t.weiter(2500); await t.bild('schlag-gesund');
+        await t.js(() => window.NeuronApp.szenario(null)); await t.weiter(2500); await t.bild('sz-aus');
+      } },
+      handy: { opt: HANDY, timeout: 120000, async ablauf(t) {
+        await t.weiter(1500); await t.bild('uebersicht');
+        await t.klick('#cam1'); await t.weiter(900); await t.bild('zellkoerper');
+        await t.klick('#rail .row >> nth=12'); await t.weiter(600); await t.bild('info'); await t.klick('#bCls');
+        await t.klick('#cam0'); await t.klick('#rail .tabs .tab:text-is("Reiz")'); await t.weiter(600); await t.bild('reiz');
+        await t.klick('#rail .tabs .tab:text-is("Üben")'); await t.klick('#bWege'); await t.weiter(900); await t.bild('wege-start'); await t.klick('#bWege'); await t.weiter(600);
+        await t.js(() => { window.NeuronApp.szenario('schlaganfall'); window.NeuronApp.stand(5); }); await t.weiter(2500); await t.bild('schlag-bedroht');
+        await t.js(() => { window.NeuronApp.szenario('ms'); window.NeuronApp.stand(8); }); await t.weiter(2500); await t.bild('sz-ms');
+        await t.js(() => window.NeuronApp.szenario(null)); await t.weiter(2500);
+      } },
+      datei: { opt: DESKTOP, lokal: true, async ablauf(t) {
+        await t.weiter(1500); await t.bild('uebersicht');
+      } },
+      abbau: { opt: DESKTOP, init: [initListener], ablauf: (t) => abbauAblauf(t, 'neuron', async (t) => {
+        await t.klick('#cam1'); await t.weiter(900); await t.bild('zellkoerper');
+        await t.klick('#cam0'); await t.klick('#rail .row >> nth=12'); await t.weiter(600); await t.bild('info');   /* Infokarte bleibt offen: der Abbau muss sie wegräumen */
+      }) }
+    }
+  },
   gehirn: {
     datei: 'index.html',
     bereit: () => !!(window.GehirnApp && window.GehirnApp.ready),
@@ -1443,7 +1495,7 @@ const MODELLE = {
 };
 
 /* Adresse je Modell im Atlas (Teil von index.html ab #): koerper ohne Adresse, nephron gestuft unter der Niere */
-const ATLAS_ADRESSE = { koerper: '', herz: '#herz', niere: '#niere', nephron: '#niere/nephron', lunge: '#lunge', alveole: '#lunge/alveole', leber: '#leber', laeppchen: '#leber/laeppchen', magen: '#magen', darm: '#darm', zotte: '#darm/zotte', gehirn: '#gehirn' };
+const ATLAS_ADRESSE = { koerper: '', herz: '#herz', niere: '#niere', nephron: '#niere/nephron', lunge: '#lunge', alveole: '#lunge/alveole', leber: '#leber', laeppchen: '#leber/laeppchen', magen: '#magen', darm: '#darm', zotte: '#darm/zotte', gehirn: '#gehirn', neuron: '#gehirn/neuron' };
 /* Bereitschaft im Atlas; koerper läuft auf index.html (leere Adresse), herz, niere und nephron auf #herz / #niere / #niere/nephron */
 const ATLAS_BEREIT = (organ) => ({
   koerper: () => !!(window.KoerperApp && window.KoerperApp.ready) && document.getElementById('boot').classList.contains('gone'),
@@ -1457,6 +1509,7 @@ const ATLAS_BEREIT = (organ) => ({
   darm: () => !!(window.DarmApp && window.DarmApp.ready) && document.getElementById('boot').classList.contains('gone'),
   gehirn: () => !!(window.GehirnApp && window.GehirnApp.ready) && document.getElementById('boot').classList.contains('gone'),
   zotte: () => !!(window.ZotteApp && window.ZotteApp.ready) && document.getElementById('boot').classList.contains('gone'),
+  neuron: () => !!(window.NeuronApp && window.NeuronApp.ready) && document.getElementById('boot').classList.contains('gone'),
   nephron: () => document.getElementById('boot').classList.contains('gone') && !!Kern.Organe.nephron && document.getElementById('organ').childElementCount > 0
 })[organ];
 const ATLAS_ORGAN_FERTIG = (n) => document.getElementById('boot').classList.contains('gone') && document.getElementById('organ').className === 'organ-' + n && document.getElementById('organ').childElementCount > 0;
@@ -1464,7 +1517,7 @@ const ATLAS_FEHLER = () => !document.getElementById('atlasFehler').hidden;
 /* Schnelltest für jedes Organ-Modell (tools/betroffen.js wählt ihn für nicht betroffene Modelle): laden, ein Bild,
    Seitentext; Konsole, Ladefehler und Abbrüche zählen wie bei jedem Kontext */
 for (const M of Object.values(MODELLE)) M.kontexte.kurz = { opt: DESKTOP, timeout: 90000, async ablauf(t) { await t.weiter(1500); await t.bild('uebersicht'); await t.text(); } };
-for (const organ of ['koerper', 'herz', 'niere', 'nephron', 'lunge', 'alveole', 'leber', 'laeppchen', 'magen', 'darm', 'zotte', 'gehirn']) {
+for (const organ of ['koerper', 'herz', 'niere', 'nephron', 'lunge', 'alveole', 'leber', 'laeppchen', 'magen', 'darm', 'zotte', 'gehirn', 'neuron']) {
   MODELLE[organ].bereit = ATLAS_BEREIT(organ);
   for (const K of Object.values(MODELLE[organ].kontexte)) { K.adresse = ATLAS_ADRESSE[organ]; K.organ = organ; K.init = (K.init || []).concat([initAtlasZurueckAus]); }
 }
@@ -1734,6 +1787,38 @@ MODELLE.atlas.kontexte['uebergaenge-zotte-handy'] = { opt: HANDY, adresse: '#dar
   await t.weiter(500);
   await t.klick('#bZotte'); await t.weiter(600); await t.bild('fahrt-zotte'); await t.bisAdresse('#darm/zotte');
   await organ('zotte'); await t.weiter(1500); await t.bild('zotte');
+} };
+/* Kontext uebergaenge-neuron: das Gehirn (das Neuron-Modul ist im Hintergrund geladen), Knopf „Neuron“ (Kamerafahrt, Bild mitten in der Fahrt), Neuron (Adresse #gehirn/neuron, Zurück-Knopf
+   „← Gehirn“), Browser-Zurück (Rückfahrt); dann Verschluss der A. cerebri media rechts, Lyse, 120 min, hin (das Neuron zeigt den Zustand) und mit „← Gehirn“ zurück (Ereignis wieder da, Befund gleich);
+   Endzustand prüfen. uebergaenge-neuron-handy: Knopf „Neuron“ auf dem Handy */
+const ATLAS_GEHIRN_NEURON_BEREIT = () => document.getElementById('boot').classList.contains('gone') && document.getElementById('organ').className === 'organ-gehirn' && !!(window.GehirnApp && window.GehirnApp.ready) && !!Kern.Organe.neuron;
+MODELLE.atlas.kontexte['uebergaenge-neuron'] = { opt: DESKTOP, adresse: '#gehirn', timeout: 300000, init: [initListener], bereit: ATLAS_GEHIRN_NEURON_BEREIT, async ablauf(t) {
+  const organ = async (n) => { await t.echt(100); await t.warteAuf(ATLAS_ORGAN_FERTIG, n, n); };
+  await t.weiter(1500); await t.bild('gehirn');
+  await t.klick('#bNeuron'); await t.weiter(600); await t.bild('fahrt-neuron'); await t.bisAdresse('#gehirn/neuron');
+  await organ('neuron'); await t.bild('standbild'); await t.weiter(1500); await t.bild('neuron');
+  const knopf = await t.js(() => document.getElementById('atlasZurueck').textContent.trim());   /* „← Gehirn“ */
+  await t.zurueck(); await t.echt(100); await t.warteAuf(ATLAS_GEHIRN_NEURON_BEREIT); await t.weiter(1000); await t.bild('rueckfahrt-gehirn'); await t.weiter(1500); await t.bild('gehirn-zurueck');
+  const z1 = await t.js(ATLAS_ENDZUSTAND);
+  const befund = () => t.js(() => { const a = document.getElementById('antikoag'); a.click(); a.click(); return document.getElementById('befund').textContent; });
+  await t.js(() => { const A = window.GehirnApp; A.ausloesen('isch', A.stelle('A. cerebri media M1', 'R', 0.5)); A.zeitSchritt(60); A.massnahme('ct'); A.massnahme('lyse'); A.zeitSchritt(60); document.getElementById('startStop').click(); A.gehe('rechts'); A.stand(0); });
+  await t.weiter(1500); const b1 = await befund(); await t.bild('ereignis-vorher');
+  await t.klick('#bNeuron'); await t.weiter(600); await t.bisAdresse('#gehirn/neuron');
+  await organ('neuron'); await t.weiter(3500); await t.bild('neuron-schlaganfall');
+  const zustand = await t.js(() => { const z = window.NeuronApp.zustand(); return [z.aktiv, z.zustand]; });
+  await t.klick('#atlasZurueck'); await t.echt(100); await t.warteAuf(ATLAS_GEHIRN_NEURON_BEREIT); await t.weiter(2500);
+  await t.js(() => window.GehirnApp.stand(0)); await t.weiter(1500); const b2 = await befund(); await t.bild('ereignis-nachher');
+  const z2 = await t.js(ATLAS_ENDZUSTAND);
+  const ok = ATLAS_ENDZUSTAND_OK(z1) && ATLAS_ENDZUSTAND_OK(z2) && /Gehirn/.test(knopf) && b1 === b2 && b1.length > 0 && zustand[0] === 'schlaganfall' && zustand[1] === 2;
+  t.erg.uebergaengeNeuron = { endzustand: [z1, z2], knopf, zustand, befundGleich: b1 === b2, ok };
+  process.stdout.write('  uebergaenge-neuron: ' + (ok ? 'Endzustand gleich (Standbild weg, keine inline-Styles), Ereignis nach der Rückkehr gleich, Zurück-Knopf „' + knopf + '“' : 'ABWEICHUNG Endzustand: ' + JSON.stringify([z1, z2, knopf, zustand, b1 === b2])) + '\n');
+} };
+MODELLE.atlas.kontexte['uebergaenge-neuron-handy'] = { opt: HANDY, adresse: '#gehirn', timeout: 300000, init: [initListener], bereit: ATLAS_GEHIRN_NEURON_BEREIT, async ablauf(t) {
+  const organ = async (n) => { await t.echt(100); await t.warteAuf(ATLAS_ORGAN_FERTIG, n, n); };
+  await t.weiter(1500);
+  await t.klick('#bNeuron'); await t.weiter(600); await t.bild('fahrt-neuron'); await t.bisAdresse('#gehirn/neuron');
+  await organ('neuron'); await t.weiter(1500); await t.bild('neuron');
+  await t.klick('#atlasZurueck'); await t.echt(100); await t.warteAuf(ATLAS_GEHIRN_NEURON_BEREIT); await t.weiter(2500); await t.bild('gehirn-zurueck');
 } };
 /* Kontext fehler: unbekannte Adresse, Ladefehler (Skript abgebrochen), Neuversuch; erwartete Meldungen werden gesondert gezählt */
 MODELLE.atlas.kontexte.fehler = { opt: DESKTOP, adresse: '#gibtsnicht', bereit: ATLAS_FEHLER,
@@ -2152,7 +2237,7 @@ async function vergleichen(va, vb) {
       else ok.push(m + ' Übergänge: Messwerte gleich (kein Gegenstück)');
       if (b.uebergaenge.endzustandOk === false) probleme.push(m + ' Übergänge: Endzustand falsch (Standbild sichtbar oder inline-Styles)\n    ' + JSON.stringify([b.uebergaenge.m1.endzustand, b.uebergaenge.m2.endzustand]));
     }
-    for (const [k, tx] of [['uebergaengeNiere', 'Übergänge Niere'], ['uebergaengeAlveole', 'Übergänge Alveole'], ['uebergaengeLeber', 'Übergänge Leber'], ['uebergaengeLaeppchen', 'Übergänge Läppchen'], ['uebergaengeMagen', 'Übergänge Magen'], ['uebergaengeDarm', 'Übergänge Darm'], ['uebergaengeZotte', 'Übergänge Zotte'], ['fehlerNachFahrt', 'Fehler nach Fahrt']]) {
+    for (const [k, tx] of [['uebergaengeNiere', 'Übergänge Niere'], ['uebergaengeAlveole', 'Übergänge Alveole'], ['uebergaengeLeber', 'Übergänge Leber'], ['uebergaengeLaeppchen', 'Übergänge Läppchen'], ['uebergaengeMagen', 'Übergänge Magen'], ['uebergaengeDarm', 'Übergänge Darm'], ['uebergaengeNeuron', 'Übergänge Neuron'], ['uebergaengeZotte', 'Übergänge Zotte'], ['fehlerNachFahrt', 'Fehler nach Fahrt']]) {
       if (!b[k]) continue;
       if (!b[k].ok) probleme.push(m + ' ' + tx + ': Endzustand falsch\n    ' + JSON.stringify(b[k].endzustand));
       else ok.push(m + ' ' + tx + ': Endzustand stimmt');
@@ -2243,7 +2328,7 @@ if (require.main === module) (async () => {
   if (cmd === 'aufnehmen' && rest[0]) process.exitCode = await aufnehmen(path.resolve(rest[0]), quelle, nur);
   else if (cmd === 'vergleichen' && rest[1]) process.exitCode = await vergleichen(path.resolve(rest[0]), path.resolve(rest[1]));
   else {
-    console.log('node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|atlas[:kontext]]');
+    console.log('node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|atlas[:kontext]]');
     console.log('node tools/vergleich.js vergleichen <vorher> <nachher>');
     process.exitCode = 2;
   }

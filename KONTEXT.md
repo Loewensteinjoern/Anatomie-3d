@@ -20,11 +20,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## core/offline.js (83 Zeilen) – Gemeinsamer Kern - Offline: meldet den Service Worker (sw.js) an
 
-## core/rahmen.js (259 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
+## core/rahmen.js (260 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
 
 ## core/sdf.js (188 Zeilen) – Gemeinsamer Kern - SDF: Gitter, Auswertung und Surface Nets fuer
 
-## core/szenarien.js (325 Zeilen) – Gemeinsamer Kern - Krankheitsbilder und Medikamente (Reiter + Erklaerkarte)
+## core/szenarien.js (353 Zeilen) – Gemeinsamer Kern - Krankheitsbilder und Medikamente (Reiter + Erklaerkarte)
 
 ## organe/gehirn/gehirn-daten.js (4 Zeilen)
 
@@ -32,21 +32,38 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/gehirn/gehirn.css (93 Zeilen)
 
-## organe/gehirn/gehirn.js (2184 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
+## organe/gehirn/gehirn.js (2460 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
 - 13: 1. Texte (von Jörn, unverändert aus dem Gehirn-Modell; Änderungen nur mit ihm)
 - 932: 2. Lage, Startansicht, Bedienelemente
-- 963: 3. Shader: Zustand des Gewebes (Infarkt, Blutung) auf Oberflaeche und Schnittflaeche
-- 1126: 4. Modell: Teile, Schnittflaechen, innere Strukturen, Arterien
-- 1257: 5. Darstellung: Farben, Lage der Teile, Schnitt, Durchsicht
-- 1344: 6. Gefaessnetz: Wege des Blutes, stroemende Teilchen
-- 1439: 7. Schlaganfall: Verschluss oder Blutung, Zeitraffer, betroffene Gebiete
-- 1656: 8. Therapie: Massnahmen, Lyse und Katheter im Bild
-- 1781: 9. Symptome (Vorfuehrung) und Aufgaben
-- 1810: 10. Auswahl: Antippen, Infokarte, Liste der Strukturen
-- 1930: 11. Kamera, freier Bildbereich
-- 1994: 12. Beschriftung: Namen mit Fuehrungslinien zu sichtbaren Stellen
-- 2085: 13. Leiste: Reiter und Knoepfe
-- 2134: 14. Renderschleife, Aufbau, Abbau
+- 964: 3. Shader: Zustand des Gewebes (Infarkt, Blutung) auf Oberflaeche und Schnittflaeche
+- 1128: 4. Modell: Teile, Schnittflaechen, innere Strukturen, Arterien
+- 1262: 5. Darstellung: Farben, Lage der Teile, Schnitt, Durchsicht
+- 1349: 6. Gefaessnetz: Wege des Blutes, stroemende Teilchen
+- 1444: 7. Schlaganfall: Verschluss oder Blutung, Zeitraffer, betroffene Gebiete
+- 1661: 8. Therapie: Massnahmen, Lyse und Katheter im Bild
+- 1786: 9. Symptome (Vorfuehrung) und Aufgaben
+- 1815: 10. Auswahl: Antippen, Infokarte, Liste der Strukturen
+- 1936: 11. Kamera, freier Bildbereich
+- 2000: 12. Beschriftung: Namen mit Fuehrungslinien zu sichtbaren Stellen
+- 2091: 13. Leiste: Reiter und Knoepfe
+- 2140: 13b. Kamerafahrt zum Neuron (Knopf "Neuron", Infokarte "Primär-motorische Rinde"): Die Kamera fährt auf ein…
+- 2401: 14. Renderschleife, Aufbau, Abbau
+
+## organe/gehirn/neuron.css (165 Zeilen)
+
+## organe/gehirn/neuron.js (1994 Zeilen) – Neuron - Nervenzelle und Erregungsleitung
+- 15: Inhalte (Daten, getrennt vom Code): Texte von Joern freigegeben (neuron-1-texte.md, Abschnitte A-G)
+- 143: Form (feste Größen): reine Funktionen, die Geometrie als Daten liefern (organ.form). Erst der Aufruf erzeug…
+- 673: Simulation (Jörns Rechnung aus neuron-reizleitung.html, ohne three.js): 56 Abschnitte des Axons, Synapsen E…
+- 802: 1. Krankheitsbilder und Medikamente: Daten (Kern.Szenarien.daten.neuron, core/szenarien.js)
+- 824: 2. Strukturen, Materialien (jede Struktur hat ihr eigenes Material; Scheiden und Ringe je eines, damit sie …
+- 921: 3. Zustand, Bedienung
+- 1203: 4. Kamera: Ausschnitte, freier Bildbereich
+- 1282: Erklaerkarte (Ueben): Kicker, Titel, Text; unten links wie die Infokarte (Handy: ueber Anzeige und Werkzeug…
+- 1456: 5. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt, wenn sich die Ansicht aendert; dazu d…
+- 1631: 6. Erregungsleitung im Bild: zufuehrende Fasern, Wellen zum Axonhuegel, Signalpunkte, Botenstoff, rote Blut…
+- 1775: 6b. Krankheitsbilder in der Nervenzelle: weich ueberblendet. Entmarkung je Scheide (duenn und fleckig bzw. …
+- 1876: 7. Renderschleife, Aufbau, Abbau
 
 ## organe/herz/herz.css (147 Zeilen)
 
@@ -296,11 +313,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2251 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
-- 170: 1. Im Browser (vor allen Skripten der Seite)
-- 364: 2. Abläufe je Modell
-- 1889: 3. Aufnehmen
-- 2073: 4. Vergleichen
-- 2235: 5. Aufruf
+## tools/vergleich.js (2336 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+- 173: 1. Im Browser (vor allen Skripten der Seite)
+- 367: 2. Abläufe je Modell
+- 1974: 3. Aufnehmen
+- 2158: 4. Vergleichen
+- 2320: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)
