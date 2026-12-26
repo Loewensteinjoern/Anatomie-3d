@@ -16,34 +16,34 @@ var PI = Math.PI, DEG = PI / 180;
    Inhalte (Daten, getrennt vom Code): Texte von Joern freigegeben (neuron-1-texte.md, Abschnitte A-G)
    ===================================================================== */
 var STRUKTUREN = [
-  { id: 'dendriten', de: 'Dendriten', lat: 'Dendrita', grp: 'Nervenzelle', col: 0xE2C79C,
+  { id: 'dendriten', de: 'Dendriten', lat: 'Dendrita', grp: 'Nervenzelle', col: 0xDFC393,
     txt: 'Verzweigte Fortsätze, die Signale von vielen anderen Nervenzellen empfangen und zum Zellkörper leiten.',
     facts: [['Aufgabe', 'Signale empfangen'], ['Richtung', 'zum Zellkörper hin'], ['Trägt', 'erregende und hemmende Synapsen']] },
-  { id: 'zellkoerper', de: 'Zellkörper', lat: 'Soma, Perikaryon', grp: 'Nervenzelle', col: 0xF6E7CF,
+  { id: 'zellkoerper', de: 'Zellkörper', lat: 'Soma, Perikaryon', grp: 'Nervenzelle', col: 0xF2DFB8,
     txt: 'Das Stoffwechselzentrum der Nervenzelle. Hier entstehen Eiweiße und Bausteine für die ganze Zelle, auch für das lange Axon. Ohne Sauerstoff und Glukose fällt er rasch aus.',
     facts: [['Aufgabe', 'versorgt die ganze Zelle'], ['Enthält', 'Zellkern, Mitochondrien, Nissl-Schollen'], ['Bedarf', 'ständig Sauerstoff und Glukose']] },
-  { id: 'zellkern', de: 'Zellkern', lat: 'Nucleus', grp: 'Nervenzelle', col: 0xA8835A,
+  { id: 'zellkern', de: 'Zellkern', lat: 'Nucleus', grp: 'Nervenzelle', col: 0xAC86A4,
     txt: 'Er enthält die Erbinformation und steuert, welche Eiweiße die Zelle herstellt. Reife Nervenzellen teilen sich nicht mehr. Verlorene Zellen im Großhirn werden deshalb praktisch nicht ersetzt.',
     facts: [['Enthält', 'DNA'], ['Steuert', 'Herstellung der Eiweiße'], ['Teilung', 'bei reifen Nervenzellen keine mehr']] },
-  { id: 'axonhuegel', de: 'Axonhügel', lat: 'Colliculus axonis', grp: 'Nervenzelle', col: 0xD9C7A0,
+  { id: 'axonhuegel', de: 'Axonhügel', lat: 'Colliculus axonis', grp: 'Nervenzelle', col: 0xD6C9A4,
     txt: 'Der Übergang vom Zellkörper zum Axon. Hier werden alle ankommenden Signale zusammengerechnet. Wird die Schwelle erreicht, startet ein Aktionspotenzial.',
     facts: [['Aufgabe', 'Signale zusammenrechnen (Summation)'], ['Regel', 'alles oder nichts'], ['Schwelle', 'ca. –55 mV, Ruhe ca. –70 mV']] },
   { id: 'axon', de: 'Axon', lat: 'Neuritum', grp: 'Nervenzelle', col: 0xA9CFE0,
     txt: 'Der lange Fortsatz leitet das Aktionspotenzial vom Zellkörper weg. Axone aus der motorischen Rinde reichen bis ins Rückenmark. Im Modell ist das Axon stark verkürzt.',
     facts: [['Aufgabe', 'Signal weiterleiten'], ['Länge', 'unter 1 mm bis etwa 1 m'], ['Richtung', 'vom Zellkörper weg']] },
-  { id: 'myelin', de: 'Myelinscheide', lat: 'Vagina myelini', grp: 'Nervenzelle', col: 0xFFFAF0,
+  { id: 'myelin', de: 'Myelinscheide', lat: 'Vagina myelini', grp: 'Nervenzelle', col: 0xF4EFE3,
     txt: 'Eine fettreiche Hülle, die in vielen Lagen um das Axon gewickelt ist. Sie isoliert und macht die Leitung schnell.',
     facts: [['Aufgabe', 'isolieren, Leitung beschleunigen'], ['Tempo', 'mit Myelin bis etwa 100 m/s, ohne etwa 1 m/s'], ['Erkrankung', 'Multiple Sklerose']] },
-  { id: 'schnuerring', de: 'Ranvier-Schnürring', lat: 'Nodus interruptionis myelini', grp: 'Nervenzelle', col: 0xF7C518,
+  { id: 'schnuerring', de: 'Ranvier-Schnürring', lat: 'Nodus interruptionis myelini', grp: 'Nervenzelle', col: 0xAD9569,
     txt: 'Die kurze Lücke zwischen zwei Myelinscheiden. Hier sitzen viele Natriumkanäle, hier entsteht das Aktionspotenzial jedes Mal neu. Das Signal „springt“ von Ring zu Ring.',
     facts: [['Aufgabe', 'Signal erneuern'], ['Besonderheit', 'viele Natriumkanäle'], ['Fachbegriff', 'saltatorische Erregungsleitung']] },
-  { id: 'endknopf', de: 'Endknöpfchen', lat: 'Bouton terminal', grp: 'Nervenzelle', col: 0xEBD5B0,
+  { id: 'endknopf', de: 'Endknöpfchen', lat: 'Bouton terminal', grp: 'Nervenzelle', col: 0xF0D9B2,
     txt: 'Das verdickte Ende des Axons. Kommt ein Aktionspotenzial an, gibt es Botenstoff in den synaptischen Spalt ab.',
     facts: [['Enthält', 'Bläschen (Vesikel) mit Botenstoff'], ['Auslöser', 'Calcium strömt ein'], ['Botenstoff hier', 'Glutamat']] },
-  { id: 'spalt', de: 'Synaptischer Spalt', lat: 'Fissura synaptica', grp: 'Nervenzelle', col: 0x6FE0C0,
+  { id: 'spalt', de: 'Synaptischer Spalt', lat: 'Fissura synaptica', grp: 'Nervenzelle', col: 0x8FF0D0,
     txt: 'Der schmale Zwischenraum zwischen Endknöpfchen und Folgezelle. Der Botenstoff überquert ihn und bindet an die Rezeptoren.',
     facts: [['Breite', 'ca. 20–30 nm'], ['Überträger', 'Botenstoff (Neurotransmitter)'], ['Danach', 'Abbau oder Wiederaufnahme']] },
-  { id: 'folgeneuron', de: 'Folgeneuron', lat: 'Postsynaptisches Neuron', grp: 'Nervenzelle', col: 0xC9B9A0,
+  { id: 'folgeneuron', de: 'Folgeneuron', lat: 'Postsynaptisches Neuron', grp: 'Nervenzelle', col: 0xC4B49C,
     txt: 'Die nächste Nervenzelle in der Kette. Ob sie selbst ein Signal auslöst, hängt von der Summe aller Eingänge ab.',
     facts: [['Aufgabe', 'Signal empfangen und verrechnen'], ['Beispiel', 'Nervenzelle im Rückenmark, die einen Muskel steuert']] },
   { id: 'oligo', de: 'Oligodendrozyt', lat: 'Oligodendrocytus', grp: 'Umgebung', col: 0x6FB5AE,
@@ -52,7 +52,7 @@ var STRUKTUREN = [
   { id: 'astro', de: 'Astrozyt', lat: 'Astrocytus', grp: 'Umgebung', col: 0xD2B866,
     txt: 'Eine sternförmige Stützzelle. Sie liegt mit ihren Fortsätzen an Kapillaren und Synapsen, versorgt die Nervenzelle und nimmt überschüssiges Kalium und Glutamat auf.',
     facts: [['Aufgabe', 'versorgen, aufräumen'], ['Kontakt', 'Kapillare und Synapse'], ['Beteiligt an', 'Blut-Hirn-Schranke']] },
-  { id: 'kapillare', de: 'Kapillare', lat: 'Vas capillare', grp: 'Umgebung', col: 0xC8372D,
+  { id: 'kapillare', de: 'Kapillare', lat: 'Vas capillare', grp: 'Umgebung', col: 0xD8463C,
     txt: 'Das feinste Blutgefäß bringt Sauerstoff und Glukose. Seine Wandzellen sind dicht verbunden und bilden die Blut-Hirn-Schranke: Viele Stoffe und Medikamente gelangen nicht hindurch.',
     facts: [['Bringt', 'Sauerstoff und Glukose'], ['Schranke', 'Blut-Hirn-Schranke'], ['', 'Das Gehirn verbraucht etwa 20 % des Sauerstoffs in Ruhe']] }
 ];
@@ -608,7 +608,67 @@ organ.start = function (w, h) {
   return { theta: UEBERSICHT.theta, phi: UEBERSICHT.phi, dist: abstandFuer(UEBERSICHT.ext, r, KAMERA_FOV, h), target: UEBERSICHT.ziel.slice(),
     versatz: [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2] };
 };
-organ.form = { matDef: matDef, teile: teile, teilMesh: teilMesh };
+/* Lage der zufuehrenden Synapsen E1-E3, H1, H2 (reine Daten; auch fuer die Kamerafahrt aus dem Gehirn) */
+function synapsen() {
+  var D = dendriten(), SO = v3(SOMA[0], SOMA[1], SOMA[2]), huDir = v3(HU1[0], HU1[1], HU1[2]).sub(SO).normalize(), huP = v3(-3.35, 2.25, 0.55), Y = v3(0, 1, 0);
+  var bahn = function (vorne, d0) {   /* ueber die Oberflaeche des Zellkoerpers bis zum Axonhuegel */
+    var i, q = new THREE.Quaternion().setFromUnitVectors(d0, huDir), eins = new THREE.Quaternion();
+    for (i = 0; i <= 5; i++) { var d = d0.clone().applyQuaternion(eins.clone().slerp(q, i / 5)); d.z = d.z * 0.7 + 0.35; d.normalize(); vorne.push(SO.clone().addScaledVector(d, 1.22)); }
+    vorne.push(huP.clone());
+    return vorne;
+  };
+  var def = [{ id: 'E1', t: 'e', k: 0, i: 4, n: [-0.9, 0.2, 0.25] }, { id: 'E2', t: 'e', k: 2, i: 4, n: [-0.1, 1, 0.3] }, { id: 'E3', t: 'e', k: 3, i: 4, n: [-0.85, 0.45, 0.3] },
+    { id: 'H1', t: 'h', d: [0.45, 0.85, 0.3], n: [0.5, 0.85, 0.2] }, { id: 'H2', t: 'h', d: [0.05, -0.9, 0.45], n: [0.15, -1, 0.3] }];
+  return def.map(function (d) {
+    var n = v3(d.n[0], d.n[1], d.n[2]).normalize(), p, weg;
+    if (d.t === 'e') {
+      var pf = D.pfade[d.k], basis = pf[d.i];
+      var tg = pf[d.i + 1] ? pf[d.i + 1].clone().sub(pf[d.i - 1]).normalize() : pf[d.i].clone().sub(pf[d.i - 1]).normalize();
+      n.addScaledVector(tg, -n.dot(tg)).normalize();
+      p = basis.clone().addScaledVector(n, 0.34);
+      var rueck = [basis.clone()], j; for (j = d.i - 1; j >= 1; j--) rueck.push(pf[j].clone());
+      weg = bahn(rueck, pf[1].clone().sub(SO).normalize());
+    } else {
+      var dd = v3(d.d[0], d.d[1], d.d[2]).normalize();
+      p = SO.clone().addScaledVector(dd, 1.34);
+      weg = bahn([], dd);
+    }
+    var seite = n.clone().cross(v3(0, 0, 1)).normalize();
+    var a = p.clone().addScaledVector(n, 1.05).addScaledVector(seite, 0.45), m = p.clone().addScaledVector(n, 0.55).addScaledVector(seite, 0.08);
+    var cu = new THREE.CatmullRomCurve3([a, m, p.clone().addScaledVector(n, 0.12)]);
+    var b = sweep(bauplan(), cu.getPoints(20), function (t) { return 0.028 + 0.052 * t * t; }, 10);
+    return { id: d.id, t: d.t, p: p, n: n, seite: seite, cu: cu, weg: weg, faserGeo: planGeo(b), farbe: d.t === 'e' ? 0x2E8B57 : 0x7D4FA8, faserFarbe: d.t === 'e' ? 0x9CC9A8 : 0xB8A0CE,
+      mass: d.t === 'e' ? v3(0.2, 0.19, 0.2) : v3(0.3, 0.14, 0.3) };
+  });
+}
+/* Lage der roten Blutkoerperchen zur Zeit t in die InstancedMesh im */
+function blutSetzen(im, kap, t) {
+  var M = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), a = new THREE.Vector3(), Y = v3(0, 1, 0), i;
+  for (i = 0; i < im.count; i++) {
+    var u = (i / im.count + t * 0.035) % 1, h1 = hash(i * 2 + 1), h2 = hash(i * 2 + 2);
+    var p0 = kap.getPointAt(u), tg = kap.getTangentAt(u), sr = 0.9 * sstep(0, 0.04, u) * (1 - sstep(0.96, 1, u));
+    q.setFromUnitVectors(Y, tg); q2.setFromAxisAngle(a.set(1, 0, 0), (h1 - 0.5) * 2.2); q.multiply(q2);
+    q2.setFromAxisAngle(a.set(0, 0, 1), (h2 - 0.5) * 2.2); q.multiply(q2);
+    p0.y += (h1 - 0.5) * 0.26; p0.z += (h2 - 0.5) * 0.26;
+    M.compose(p0, q, a.set(sr, sr, sr)); im.setMatrixAt(i, M);
+  }
+  im.instanceMatrix.needsUpdate = true;
+}
+/* bewegte Teile im ersten Bild (nicht in teile(): das Neuron baut sie selbst): Synapsenknoepfe mit Fasern und Blutkoerperchen */
+function zusatz() {
+  var L = [], gKn = new THREE.SphereGeometry(1, 20, 14);
+  synapsen().forEach(function (d) {
+    L.push({ farbe: d.farbe, opt: { rough: 0.35, coat: 0.4 }, order: 1, glut: 0.25, mesh: function (mt) {
+      var m = new THREE.Mesh(gKn, mt); m.position.copy(d.p); m.quaternion.setFromUnitVectors(v3(0, 1, 0), d.n); m.scale.copy(d.mass); return m; } });
+    L.push({ farbe: d.faserFarbe, opt: { rough: 0.6 }, order: 1, mesh: function (mt) { return new THREE.Mesh(d.faserGeo, mt); } });
+  });
+  var def = matDef().blut;
+  L.push({ farbe: def[0], opt: def[1], order: def[2], mesh: function (mt) {
+    mt.emissive.copy(Kern.srgb(0x5A0E0A)).multiplyScalar(0.5);
+    var m = new THREE.InstancedMesh(blutGeo(), mt, 30); m.frustumCulled = false; blutSetzen(m, kurvePkt(KAP_P), 0); return m; } });
+  return L;
+}
+organ.form = { matDef: matDef, teile: teile, teilMesh: teilMesh, zusatz: zusatz, ruhe: 0xA9CFE0 };   /* auch fuer die Kamerafahrt aus dem Gehirn (gehirn.js, 13b) */
 
 /* =====================================================================
    Simulation (Jörns Rechnung aus neuron-reizleitung.html, ohne three.js): 56 Abschnitte des Axons, Synapsen E1-E3 und H1, H2, Axonhügel, Protokoll am Folgeneuron.
@@ -1152,14 +1212,28 @@ var AUSSCHNITTE = [
 var view = { theta: UEBERSICHT.theta, phi: UEBERSICHT.phi, dist: 30, target: AUSSCHNITTE[0].target.clone() };
 var orbit = Kern.orbit(canvas, view, { minDist: 2.5, maxDist: 80 });
 var aktiv = 0, fitDist = 0;
+/* offene Szenariokarte: Desktop (ausgeklappt) links neben dem Modell, Handy (eingeklappt) oben darueber; das Modell ruckt in den freien Bereich.
+   Ausgeklappt am Handy verdeckt die Karte bewusst mehr, dann bleibt der Ausschnitt wie ohne Karte */
+function karteOffen(w) {
+  var k = SZ && SZ.el;
+  if (!k || !k.classList.contains('show') || k.classList.contains('weg')) return null;
+  return k.classList.contains('min') === (w <= 1000) ? k : null;
+}
 function bereich(w, h) {
   var tr = $('tools').getBoundingClientRect();
-  return bereichFuer(w, h, tr.top, tr.bottom, document.body.classList.contains('ueben'));
+  var r = bereichFuer(w, h, tr.top, tr.bottom, document.body.classList.contains('ueben')), k = karteOffen(w);
+  if (k && w > 1000) { r.x0 = Math.ceil(k.getBoundingClientRect().right) + 8; r.fit = 100; }
+  if (k && w <= 1000) r.y0 = Math.min(r.y1 - 120, Math.ceil(k.getBoundingClientRect().bottom) + 8);
+  return r;
 }
+/* aktueller Ausschnitt; am Handy zeigt die Uebersicht unter der Karte nur Zellkoerper und Anfang des Axons (sonst waeren sie zu klein) */
+var KARTE_HANDY = { name: 'Karte', theta: 0, phi: 1.5, target: V(-2.5, 1.55, 0), ext: [9.4, 7.6], halb: 4.6 };
+function ausschnittJetzt() { var w = window.innerWidth; return aktiv === 0 && w <= 1000 && karteOffen(w) ? KARTE_HANDY : AUSSCHNITTE[aktiv]; }
 function distFuer(a, w, h) { return abstandFuer(a.ext, bereich(w, h), camera.fov, h); }
 function gehe(i) {
-  var a = AUSSCHNITTE[i]; if (!a) return;
+  if (!AUSSCHNITTE[i]) return;
   aktiv = i;
+  var a = ausschnittJetzt();
   for (var k = 0; k < AUSSCHNITTE.length; k++) $('cam' + k).classList.toggle('on', k === i);
   VIS = {};
   var w = window.innerWidth, h = window.innerHeight, d = distFuer(a, w, h);
@@ -1172,7 +1246,7 @@ function gehe(i) {
 for (var ci = 0; ci < AUSSCHNITTE.length; ci++) (function (i) { $('cam' + i).onclick = function () { gehe(i); }; })(ci);
 
 function groesse(w, h) {
-  var r = bereich(w, h), a = AUSSCHNITTE[aktiv];
+  var r = bereich(w, h), a = ausschnittJetzt();
   camera.setViewOffset(w, h, w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2, w, h);
   camera.updateProjectionMatrix();
   var d = distFuer(a, w, h);
@@ -1182,6 +1256,15 @@ function groesse(w, h) {
   railHoehe(w);
   wzMessen();
   lv++;
+}
+var karteWar = false;
+function kartenAnpassen() {   /* Karte auf- oder zugegangen: Modell weich in den freien Bereich und wieder zurueck */
+  var w = window.innerWidth, h = window.innerHeight, k = !!karteOffen(w);
+  if (k === karteWar) return;
+  karteWar = k; VIS = {};
+  var a = ausschnittJetzt(), d = distFuer(a, w, h);
+  fitDist = -1; groesse(w, h);
+  orbit.anim = Kern.fahrt(view, { theta: view.theta, phi: view.phi, dist: d, target: a.target }, 400);
 }
 $('legend').querySelector('h4').addEventListener('click', function () { $('legend').classList.toggle('zu'); railHoehe(window.innerWidth); });
 function railHoehe(w) {
@@ -1427,6 +1510,7 @@ function sichtPruefen(now, w, h) {
   });
   sichtVer++;
 }
+var KARTE_NAMEN = ['dendriten', 'zellkoerper', 'zellkern', 'axon', 'myelin', 'schnuerring', 'endknopf'];
 var HANDYNAME = { schnuerring: 'Schnürring', myelin: 'Myelin', spalt: 'Spalt', zellkoerper: 'Zellkörper' };
 var HANDY_GROSS = ['dendriten', 'zellkoerper', 'axon', 'myelin', 'endknopf'];
 var LISTEN = [
@@ -1467,11 +1551,12 @@ function layoutLabels(w, h) {
   var unten = $('info').classList.contains('show');
   var kk = SZ.el && SZ.el.classList.contains('show') && !SZ.el.classList.contains('weg') ? SZ.el : null;
   if (narrow && kk) { var kb = kk.getBoundingClientRect().bottom + 14; topL = Math.max(topL, kb); topR = Math.max(topR, kb); }
-  if (!narrow && (unten || kk)) botL = Math.min(botL, h - 22 - (unten ? $('info') : kk).offsetHeight - 24);
+  if (!narrow && (unten || (kk && !karteOffen(w)))) botL = Math.min(botL, h - 22 - (unten ? $('info') : kk).offsetHeight - 24);
   var gap = narrow ? 24 : 36, items = [];
   Object.keys(LAB).forEach(function (id) { var b = LAB[id]; b.el.style.display = 'none'; b.ln.style.display = 'none'; b.dot.style.display = 'none'; });
   if (showLabels && !quiz && !wege && !(narrow && (selected || unten || (kk && !kk.classList.contains('min'))))) {
     var liste = LISTEN[aktiv].slice();
+    if (!narrow && karteOffen(w)) liste = liste.filter(function (id) { return KARTE_NAMEN.indexOf(id) >= 0; });   /* neben der Karte ist wenig Platz */
     if (S.ms > 0 && S.myelin && (aktiv === 0 || aktiv === 2)) liste.push('herd');
     liste.forEach(function (id) {
       if (id !== 'herd' && (!enabled[id] || (id === 'myelin' && !S.myelin))) return;
@@ -1550,45 +1635,17 @@ var ZUB = { syn: [], punkte: [] };
 var STM = new THREE.Matrix4(), STQ = new THREE.Quaternion(), STQ2 = new THREE.Quaternion(), STV = new THREE.Vector3(), STS = new THREE.Vector3(), Y1 = new THREE.Vector3(0, 1, 0);
 function dynamisch(o) { o.userData.teilchen = true; o.userData.noexport = true; o.raycast = function () {}; return o; }
 function zubehoer() {
-  var D = dendriten(), SO = V(SOMA[0], SOMA[1], SOMA[2]), huDir = V(HU1[0], HU1[1], HU1[2]).sub(SO).normalize(), huP = V(-3.35, 2.25, 0.55);
-  var bahn = function (vorne, d0) {   /* ueber die Oberflaeche des Zellkoerpers bis zum Axonhuegel */
-    var i, q = new THREE.Quaternion().setFromUnitVectors(d0, huDir), eins = new THREE.Quaternion();
-    for (i = 0; i <= 5; i++) { var d = d0.clone().applyQuaternion(eins.clone().slerp(q, i / 5)); d.z = d.z * 0.7 + 0.35; d.normalize(); vorne.push(SO.clone().addScaledVector(d, 1.22)); }
-    vorne.push(huP.clone());
-    return vorne;
-  };
-  var def = [{ id: 'E1', t: 'e', k: 0, i: 4, n: [-0.9, 0.2, 0.25] }, { id: 'E2', t: 'e', k: 2, i: 4, n: [-0.1, 1, 0.3] }, { id: 'E3', t: 'e', k: 3, i: 4, n: [-0.85, 0.45, 0.3] },
-    { id: 'H1', t: 'h', d: [0.45, 0.85, 0.3], n: [0.5, 0.85, 0.2] }, { id: 'H2', t: 'h', d: [0.05, -0.9, 0.45], n: [0.15, -1, 0.3] }];
   var gKn = new THREE.SphereGeometry(1, 20, 14), gPu = new THREE.SphereGeometry(0.11, 12, 8);
-  def.forEach(function (d) {
-    var n = V(d.n[0], d.n[1], d.n[2]).normalize(), p, weg;
-    if (d.t === 'e') {
-      var pf = D.pfade[d.k], basis = pf[d.i];
-      var tg = pf[d.i + 1] ? pf[d.i + 1].clone().sub(pf[d.i - 1]).normalize() : pf[d.i].clone().sub(pf[d.i - 1]).normalize();
-      n.addScaledVector(tg, -n.dot(tg)).normalize();
-      p = basis.clone().addScaledVector(n, 0.34);
-      var rueck = [basis.clone()], j; for (j = d.i - 1; j >= 1; j--) rueck.push(pf[j].clone());
-      weg = bahn(rueck, pf[1].clone().sub(SO).normalize());
-    } else {
-      var dd = V(d.d[0], d.d[1], d.d[2]).normalize();
-      p = SO.clone().addScaledVector(dd, 1.34);
-      weg = bahn([], dd);
-    }
-    var farbe = d.t === 'e' ? 0x2E8B57 : 0x7D4FA8;
-    var mk = Kern.mat(farbe, { rough: 0.35, coat: 0.4 }, envTex), mf = Kern.mat(d.t === 'e' ? 0x9CC9A8 : 0xB8A0CE, { rough: 0.6 }, envTex);
-    mk.emissive.copy(srgb(farbe)).multiplyScalar(0.25); mk.transparent = true; mf.transparent = true;
+  synapsen().forEach(function (d) {
+    var mk = Kern.mat(d.farbe, { rough: 0.35, coat: 0.4 }, envTex), mf = Kern.mat(d.faserFarbe, { rough: 0.6 }, envTex);
+    mk.emissive.copy(srgb(d.farbe)).multiplyScalar(0.25); mk.transparent = true; mf.transparent = true;
     var knopf = new THREE.Mesh(gKn, mk);
-    knopf.position.copy(p); knopf.quaternion.setFromUnitVectors(Y1, n);
-    if (d.t === 'e') knopf.scale.set(0.2, 0.19, 0.2); else knopf.scale.set(0.3, 0.14, 0.3);
-    var seite = n.clone().cross(V(0, 0, 1)).normalize();
-    var a = p.clone().addScaledVector(n, 1.05).addScaledVector(seite, 0.45), m = p.clone().addScaledVector(n, 0.55).addScaledVector(seite, 0.08);
-    var cu = new THREE.CatmullRomCurve3([a, m, p.clone().addScaledVector(n, 0.12)]);
-    var b = sweep(bauplan(), cu.getPoints(20), function (t) { return 0.028 + 0.052 * t * t; }, 10);
-    var faser = new THREE.Mesh(planGeo(b), mf);
+    knopf.position.copy(d.p); knopf.quaternion.setFromUnitVectors(Y1, d.n); knopf.scale.copy(d.mass);
+    var faser = new THREE.Mesh(d.faserGeo, mf);
     var puls = dynamisch(new THREE.Mesh(gPu, new THREE.MeshBasicMaterial({ color: srgb(0xF7C518) }))); puls.visible = false;
     [knopf, faser].forEach(dynamisch);
     root.add(knopf, faser, puls);
-    ZUB.syn.push({ id: d.id, t: d.t, knopf: knopf, faser: faser, puls: puls, cu: cu, p: p, weg: weg, labP: p.clone().addScaledVector(n, 0.36).addScaledVector(seite, -0.3) });
+    ZUB.syn.push({ id: d.id, t: d.t, knopf: knopf, faser: faser, puls: puls, cu: d.cu, p: d.p, weg: d.weg, labP: d.p.clone().addScaledVector(d.n, 0.36).addScaledVector(d.seite, -0.3) });
   });
   /* Signalpunkte auf dem Axon und den Aesten */
   var gK = new THREE.SphereGeometry(0.17, 14, 10), gH = new THREE.SphereGeometry(0.56, 18, 12);
@@ -1670,15 +1727,7 @@ function dynamikBild() {
   var fs = T - sim.folgeT, fk = fs >= 0 && fs < 0.8 ? 0.55 * (1 - fs / 0.8) : 0;
   FOLGE_MAT.emissive.copy(FOLGE_MAT.userData.baseEmissive).add(srgb(0xF0963C).multiplyScalar(fk)).add(brass.clone().multiplyScalar(selected === 'folgeneuron' || leuchtet('folgeneuron') ? 0.28 : 0));
   /* rote Blutkoerperchen: stehen beim Schlaganfall */
-  for (i = 0; i < ZUB.blut.count; i++) {
-    var u = (i / ZUB.blut.count + blutZeit * 0.035) % 1, h1 = hash(i * 2 + 1), h2 = hash(i * 2 + 2);
-    var p0 = ZUB.kap.getPointAt(u), tg = ZUB.kap.getTangentAt(u), sr = 0.9 * sstep(0, 0.04, u) * (1 - sstep(0.96, 1, u));
-    STQ.setFromUnitVectors(Y1, tg); STQ2.setFromAxisAngle(STV.set(1, 0, 0), (h1 - 0.5) * 2.2); STQ.multiply(STQ2);
-    STQ2.setFromAxisAngle(STV.set(0, 0, 1), (h2 - 0.5) * 2.2); STQ.multiply(STQ2);
-    p0.y += (h1 - 0.5) * 0.26; p0.z += (h2 - 0.5) * 0.26;
-    STM.compose(p0, STQ, STS.set(sr, sr, sr)); ZUB.blut.setMatrixAt(i, STM);
-  }
-  ZUB.blut.instanceMatrix.needsUpdate = true;
+  blutSetzen(ZUB.blut, ZUB.kap, blutZeit);
 }
 function leuchtet(id) { return !!((wege && wege.leucht.indexOf(id) >= 0) || (quiz && quiz.wait && quiz.target === id)); }
 
@@ -1892,6 +1941,7 @@ function loop(now) {
     krankSchritt(dt);
     alles();
   }
+  if (App.ready) kartenAnpassen();
   if (orbit.anim) orbit.anim = Kern.fahrtSchritt(view, orbit.anim, now);
   Kern.kamera(camera, view);
   renderer.render(scene, camera);

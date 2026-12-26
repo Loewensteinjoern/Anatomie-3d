@@ -64,6 +64,10 @@ App-Code Magen (`#magen`, Körper-Koordinaten, lädt die Formen von Lunge, Leber
 
 App-Code Gehirn (`#gehirn`), übernommen aus Jörns Einzeldatei `gehirn-3d.html` (Version 3.0, Dezember 2026) und auf three.js r128 und die Gestaltung der App umgestellt. Fachtexte (Rindenfelder, innere Strukturen, Versorgung, Blutungen, Therapie, Pflege, 7 Symptome, 14 Aufgaben) unverändert am Anfang der Datei. Farbdarstellung, Zerlegen, Durchsicht, Schnitt mit Schnittflächen aus dem Volumen, Hälften, innere Strukturen; Gefäßverschluss oder Blutung an jeder Stelle einer Arterie, Zeitraffer mit Penumbra und Infarktkern, Lyse, Thrombektomie, Maßnahmen bei Blutung, Pflege. Blutfluss als Teilchen entlang des Arteriennetzes (Laufzeiten ab den Zuflüssen, ohne Zufall); hinter einem Verschluss steht das Blut. Lichtwerte: `HELL` gleicht die hellere Beleuchtung der App aus. Prüfzugang `window.GehirnApp`.
 
+## `organe/gehirn/neuron.js`, `organe/gehirn/neuron.css`
+
+App-Code Neuron (`#gehirn/neuron`): allgemeine Nervenzelle mit 13 Strukturen samt Oligodendrozyt, Astrozyt und Kapillare, Erregungsleitung nach Jörns Rechnung (`neuron-reizleitung.html`), Reiter Reiz und Myelin & MS, Krankheitsbilder (MS, Schlaganfall in drei Zuständen) und Medikamente, Üben. `organ.form` und `organ.start` liefern dem Gehirn die Teile für die Kamerafahrt (`gehirn.js`, Abschnitt 13b, Knopf „Neuron“; der Schlaganfall wird über `Kern.Szenarien.wahl.neuron` mitgenommen). Texte freigegeben in `docs/freigaben/neuron-1-texte.md`.
+
 ## `organe/gehirn/gehirn-form.js`, `organe/gehirn/gehirn-daten.js`
 
 Erzeugt mit `tools/gehirn/erzeugen.js` aus Jörns Datei, nicht von Hand ändern. `gehirn-form.js`: Lage im Körper (`SKALA`, `MITTE`), Umrechnung der Achsen, Entpacken und eine leichte Fassung (Oberfläche, Arterien) für den Körper. `gehirn-daten.js` (3,8 MB, nie lesen): volle Netze, Volumen, Arterien; wird erst beim Öffnen des Gehirns geladen (Form `gehirndaten`).
