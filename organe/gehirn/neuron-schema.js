@@ -55,6 +55,7 @@ function ion(kind, p) {
   else if (kind === 'pg') sv('rect', { x: -3.6, y: -3.6, width: 7.2, height: 7.2, rx: 1.5, fill: '#ef6b57', stroke: '#ffd5cd', 'stroke-width': 1 }, g);
   else if (kind === 'alk') { sv('rect', { x: -5, y: -5, width: 10, height: 10, rx: 5, fill: '#c9e4ef', stroke: '#3b6f86', 'stroke-width': 1.5 }, g); sv('line', { x1: -2.5, y1: 0, x2: 2.5, y2: 0, stroke: '#3b6f86', 'stroke-width': 1.5 }, g); }
   else if (kind === 'mittel') sv('polygon', { points: ngon(6, 8.5), fill: BRASS, stroke: '#fff', 'stroke-width': 1.6 }, g);
+  else if (kind === 'sig') { sv('circle', { r: 10.5, fill: '#f7c518', opacity: 0.35 }, g); sv('circle', { r: 6.5, fill: '#f7c518', stroke: '#7a5200', 'stroke-width': 1.2 }, g); }
   else if (kind === 'amy') sv('path', { d: 'M-8,1 C-9,-6 -2,-9 1,-6 C6,-9 10,-2 7,2 C8,8 0,9 -2,6 C-6,8 -9,5 -8,1Z', fill: '#9a7f5c', stroke: '#e6d3b4', 'stroke-width': 1 }, g);
   return g;
 }
@@ -247,6 +248,12 @@ function anlegen(o) {
     L.post = sv('rect', { x: 0, y: 136, width: 640, height: 94, fill: sim.farbe(0) }, det);
     sv('rect', { x: 0, y: 130, width: 640, height: 8, fill: '#f3e6cc', stroke: '#b8946a', 'stroke-width': 1.5 }, det);
     L.pre = sv('path', { d: 'M110,0 L110,56 C110,92 150,100 200,100 L440,100 C490,100 530,92 530,56 L530,0 Z', fill: '#f6e7cf', stroke: '#b8946a', 'stroke-width': 2.5 }, det);
+    /* Ankommendes Signal: laeuft an der Membran beider Seiten zu den Calciumkanaelen, dahinter ist das Endknoepfchen innen positiv */
+    L.clip = sv('rect', { x: 0, y: 0, width: 640, height: 0 }, sv('clipPath', { id: 'schFront' }, det));
+    L.erregt = sv('path', { d: 'M111,0 L111,56 C111,91 151,99 200,99 L440,99 C489,99 529,91 529,56 L529,0 Z', fill: sim.farbe(1), 'clip-path': 'url(#schFront)', opacity: 0 }, det);
+    L.ladung = []; [[122, 38], [125, 60], [141, 78], [168, 88], [230, 91], [290, 91]].forEach(function (p) {
+      [p[0], 640 - p[0]].forEach(function (x) { L.ladung.push({ e: sv('text', { x: x, y: p[1] + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, 'class': 'lad' }, det), y: p[1], plus: null }); });
+    });
     tx(det, type === 'out' ? 'Endknöpfchen' : (type === 'e' ? 'Endknöpfchen von E1' : 'Endknöpfchen von H1'), 122, 20, { gr: 15, f: DUNKEL });
     tx(det, type === 'out' ? 'innen (Folgeneuron)' : 'innen (Dendrit / Zellkörper)', 8, 223, { gr: 15, f: DUNKEL });
     L.ves = [[230, 46, 262], [318, 62, 320], [404, 42, 380], [470, 66, 0]].map(function (v) {
@@ -261,13 +268,15 @@ function anlegen(o) {
     tx(det, 'synaptischer Spalt', 636, 122, { anc: 'end' });
     tx(det, 'Rezeptor', 480, 168, { anc: m, f: DUNKEL }); sv('line', { x1: 450, y1: 160, x2: 396, y2: 141, stroke: '#4a5b64', 'stroke-width': 1 }, det);
     L.wheel = makeWheel(det, 320, 182, 24); tx(det, 'Schaufelrad (Modellbild)', 352, 218, { f: DUNKEL });
+    L.sigP = mkPath([[111, 0], [111, 56], [116, 73], [130, 86], [155, 95], [190, 100]]);
+    L.sig = []; for (i = 0; i < 8; i++) { var sg = ion('sig', det); L.sig.push(sg); }
     L.ca = [0, 1, 2, 3].map(function () { return ion('ca', det); });
     L.tr = []; for (i = 0; i < 12; i++) L.tr.push(ion(e ? 'glu' : 'gaba', det));
     L.fl = []; for (i = 0; i < 6; i++) L.fl.push(ion(e ? 'na' : 'cl', det));
     [[60, 114], [150, 120], [486, 118]].forEach(function (p, ix) { if (ix === 2 && FS > 1) return; var g = ion(e ? 'na' : 'cl', det); g.setAttribute('opacity', 1); g.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')'); });
     L.sparks = [0, 1, 2].map(function () { return bolt(det, 0, 0, 1.05); });
     setChips(PH_SYN);
-    setLeg([['ca', 'Calcium (Ca²⁺)'], [e ? 'glu' : 'gaba', e ? 'Glutamat (Botenstoff)' : 'GABA (Botenstoff)'], [e ? 'na' : 'cl', e ? 'Natrium (Na⁺)' : 'Chlorid (Cl⁻)']]);
+    setLeg([['sig', 'Signal'], ['ca', 'Calcium (Ca²⁺)'], [e ? 'glu' : 'gaba', e ? 'Glutamat (Botenstoff)' : 'GABA (Botenstoff)'], [e ? 'na' : 'cl', e ? 'Natrium (Na⁺)' : 'Chlorid (Cl⁻)']]);
   }
   function radDrehen(ziel, dT) { var w = L.wheel; w.om += (ziel - w.om) * Math.min(1, dT * 5); w.ang += w.om * dT * 57.3; setA(w.rot, 'transform', 'rotate(' + (-w.ang % 360).toFixed(1) + ')'); }
 
@@ -315,10 +324,19 @@ function anlegen(o) {
     return u;
   }
   function synBild(T, dT) {
-    var start = A.ort === 'synapse' ? sim.synOutT : sim.SYN[A.ort === 'e1' ? 0 : 3].flashT, a = T - start, e = L.type !== 'h';
-    setA(L.pre, 'fill', a >= 0 && a < 0.3 ? '#f6c896' : '#f6e7cf');
+    /* a < 0: das Signal laeuft noch zu den Calciumkanaelen (Dauer weg); a = 0: angekommen, die Kanaele oeffnen sich */
+    var e = L.type !== 'h', q = A.ort === 'e1' ? sim.SYN[0] : sim.SYN[3], weg = 0.35, a;
+    if (A.ort === 'synapse') { weg = S.takt > 3 ? 0.12 : 0.45; a = T - sim.termT - weg; }
+    else { a = T - q.flashT; if (q.pulseT >= 0 && a > 1.05) a = T - q.pulseT - weg; }
+    var lauf = a < 0 ? clamp(1 + a / weg, 0, 1) : 1, front = along(L.sigP, lauf)[1], erregt = a < -weg ? 0 : (a < 0.4 ? 1 : clamp(1 - (a - 0.4) / 0.25, 0, 1));
+    setA(L.erregt, 'opacity', erregt.toFixed(2)); setA(L.clip, 'height', front.toFixed(1));
+    L.ladung.forEach(function (l) { var plus = erregt > 0.5 && front >= l.y; if (plus !== l.plus) { l.plus = plus; l.e.textContent = plus ? '+' : '−'; setA(l.e, 'fill', plus ? '#a03c08' : '#2f5f9e'); } });
+    L.sig.forEach(function (g, i) {   /* je Seite ein Punkt mit drei kleineren dahinter */
+      var k = i >> 1, p = lauf - k * 0.09, o = a >= -weg && a < 0.12 && p > 0 ? (k ? 0.6 - k * 0.14 : 1) * (a > 0 ? 1 - a / 0.12 : 1) : 0, z = along(L.sigP, p);
+      setA(g, 'opacity', o.toFixed(2)); tr(g, i % 2 ? 640 - z[0] : z[0], z[1], ' scale(' + (1 - k * 0.18).toFixed(2) + ')');
+    });
     var caOpen = a >= 0 && a < 0.35;
-    L.caCh.forEach(function (c) { tr(c.a, caOpen ? -4 : 0, 0); tr(c.b, caOpen ? 4 : 0, 0); });
+    L.caCh.forEach(function (c) { tr(c.a, caOpen ? -4 : 0, 0); tr(c.b, caOpen ? 4 : 0, 0); setA(c.a, 'fill', caOpen ? '#ffd23f' : '#ecd28b'); setA(c.b, 'fill', caOpen ? '#ffd23f' : '#ecd28b'); });
     L.ca.forEach(function (g, i) { if (!caOpen) { setA(g, 'opacity', '0'); return; } var ch = L.caCh[i % 2], p = clamp(a / 0.35 - (i > 1 ? 0.2 : 0), 0, 1); setA(g, 'opacity', (1 - p * 0.5).toFixed(2)); tr(g, ch.x + (i > 1 ? 8 : -8) * p, 122 - p * 60); });
     L.ves.forEach(function (v) {
       var x = v.bx, y = v.by, sc = 1, op = 1, p;
@@ -343,7 +361,7 @@ function anlegen(o) {
     L.sparks.forEach(function (b, i) { if (!e || L.wheel.om < 1) { setA(b, 'opacity', '0'); return; } var p = frac(T * 1.8 + i / 3); setA(b, 'opacity', (Math.min(1, L.wheel.om / 4) * (1 - p * 0.4)).toFixed(2)); tr(b, 350 + p * 270, 182 + Math.sin(p * 8 + i) * 10); });
     var bump = a < 0.66 ? 0 : (a < 0.82 ? ease((a - 0.66) / 0.16) : Math.exp(-(a - 0.82) / 0.35)), u = (e ? 0.15 : -0.12) * bump;
     setA(L.post, 'fill', sim.farbe(u));
-    chipOn(a < 0 ? -1 : (a < 0.1 ? 0 : (a < 0.38 ? 1 : (a < 0.66 ? 2 : (a < 1.05 ? 3 : (a < 1.6 ? 4 : -1))))));
+    chipOn(a < -weg ? -1 : (a < 0 ? 0 : (a < 0.38 ? 1 : (a < 0.66 ? 2 : (a < 1.05 ? 3 : (a < 1.6 ? 4 : -1))))));
     return u;
   }
   function lupeBild() {

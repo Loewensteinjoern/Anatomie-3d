@@ -1464,6 +1464,7 @@ const MODELLE = {
         for (const id of ['depression', 'alzheimer', 'schmerz', 'mirtazapin', 'risperidon', 'lorazepam', 'lithium', 'clomethiazol', 'atomoxetin', 'memantin', 'morphin']) { await app((x) => { window.NeuronApp.szenario(x); window.NeuronApp.stand(7.4); }, id); await t.weiter(2500); await t.bild('wirkort-' + id); }
         await t.klick('#schMittel button >> nth=0'); await t.weiter(2500); await t.bild('wirkort-ohne-mittel');
         await t.klick('#schZu'); await app(() => window.NeuronApp.szenario(null)); await reiter('Üben'); await t.klick('.chk button >> nth=1'); await t.weiter(2500); await t.bild('fragen');
+        for (const [ort, zeit] of [['synapse', 1.9], ['h1', 0.4]]) { await app((x) => { window.NeuronApp.schema('lupe', x[0]); window.NeuronApp.stand(x[1]); }, [ort, zeit]); await t.weiter(100); await t.bild('signal-' + ort); }   /* ankommendes Signal vor dem Öffnen der Calciumkanäle */
       } },
       'schema-handy': { opt: HANDY, timeout: 120000, async ablauf(t) {
         await t.js(() => { window.NeuronApp.schema('lupe', 'node'); window.NeuronApp.stand(1.6); }); await t.weiter(1200); await t.bild('lupe-node');
