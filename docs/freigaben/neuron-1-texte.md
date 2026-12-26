@@ -183,3 +183,13 @@ Einleitung: „Wähle ein Medikament – es wirkt an dem genannten Krankheitsbil
 
 - Strukturen finden: „Tippe im Modell an: …“ (alle 13 Strukturen)
 - Weg verfolgen „Weg des Signals“: Dendriten → Zellkörper → Axonhügel → Axon → Ranvier-Schnürring → Endknöpfchen → Synaptischer Spalt → Folgeneuron
+
+## H. Üben und Bedienung, Kurztexte (von Jörn freigegeben, 26. Dezember 2026)
+
+- „Finde die gesuchte Struktur an der Nervenzelle und tippe sie an. Die Beschriftung verschwindet solange. Oder verfolge einen Weg: Tippe die Stationen der Reihe nach an.“
+- „Drehe die Nervenzelle, wenn du die Struktur nicht gleich siehst.“
+- Knöpfe: Strukturen finden · Üben beenden · Wege verfolgen · Wege beenden · Nächste · Beenden
+- Rückmeldungen: „Tippe die Stationen der Reihe nach an.“ · „Richtig.“ · „Richtig: …“ · „Geschafft.“ · „Das war: …. Die gesuchte Struktur leuchtet jetzt.“ · „Daneben – die gesuchte Struktur leuchtet jetzt.“ · „Gesucht ist die erste/nächste Station.“ · „Die gesuchte Station leuchtet jetzt.“ · „… von … richtig“ · „… von … Stationen auf Anhieb richtig“
+- Reglerstufen aus Jörns Datei: sehr schwach, schwach, mittel, stark, sehr stark · sehr selten, selten, mittel, häufig, sehr häufig
+- Bedienung: Lesehilfe · Abspielen · Pause · an · aus · „Ebene ein- oder ausblenden“ · „Krankheitsbild oder Medikament ausschalten“ · „Fehler beim Aufbau:“
+- Vorlesefunktion: Zustand · Stufe der Multiplen Sklerose · erregende/hemmende Synapse … · unterwegs

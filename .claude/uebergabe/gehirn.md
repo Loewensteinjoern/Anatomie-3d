@@ -1,7 +1,7 @@
-# Übergabe: Gehirn mit Neuron und Synapse (Stand 25. Dezember 2026)
+# Übergabe: Gehirn mit Neuron und Synapse (Stand 26. Dezember 2026)
 
 - Gehirn (`#gehirn`, PR #58) ist in `main`. Neue Fassung von Jörns Datei: `tools/gehirn/erzeugen.js`; Texte am Anfang von `gehirn.js`.
-- Arbeitszweig `claude/dazzling-maxwell-kj43nm`. Noch kein Code; Jörn gibt zuerst die Texte frei: `docs/freigaben/neuron-1-texte.md` (Entwurf).
+- PR 1 (Neuron, `#gehirn/neuron`, Kamerafahrt, MS, Schlaganfall) ist gebaut; Texte `docs/freigaben/neuron-1-texte.md`. Als Nächstes PR 2: zuerst Texte zur Freigabe entwerfen (mit Leitlinien abgleichen).
 - Quellen: Jörns Dateien `neuron-reizleitung.html` (v1.0) und `parkinson-modell.html` (v2.1), im Chat hochgeladen, nicht im Repository. In einer neuen Sitzung neu hochladen lassen. Seine Texte wörtlich übernehmen.
 
 ## Entscheidungen von Jörn
@@ -19,5 +19,6 @@
 ## Beachten
 
 - Schaufelrad der Datei neu zeichnen (gerade Schaufeln, abgeknickte Arme erinnern an verbotene Symbole). Kein Zufall bei Signalausfällen (Bildvergleich).
+- Freier Platz für das Modell bei offener Karte: `neuron.js`, freier Bereich vor `camera.setViewOffset`.
 - Zweite Fachperson: Zeitfenster Lyse/Thrombektomie, Blutdruckwerte, alle neuen Texte.
 - Weiter offen: C2b Darm und Zotte (`pr-c.md`).
