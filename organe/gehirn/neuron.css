@@ -166,6 +166,15 @@ body.schema-an #labels,body.schema-an #leaders{visibility:hidden}
 #legend .lg.rd{border-radius:50%}
 #legend .lg.pf{border-radius:0;clip-path:polygon(0 38%,50% 38%,50% 8%,100% 50%,50% 92%,50% 62%,0 62%)}
 
+/* Niedriger Bildschirm (Laptop): Phasen und Kurve neben dem Lupenbild, damit es groß genug bleibt */
+@media (min-width:1001px) and (max-height:760px){
+  #schema.show:not(.wirk){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:12px}
+  #schema:not(.wirk) .sch-kopf,#schema:not(.wirk) .sch-zeile,#schema:not(.wirk) .sch-leg{grid-column:1/-1}
+  #schema:not(.wirk) #schBild{grid-column:1;grid-row:3/5;height:100%}
+  #schema:not(.wirk) .sch-ph{grid-column:2;grid-row:3}
+  #schema:not(.wirk) #schKurve{grid-column:2;grid-row:4;max-height:none;align-self:start}
+}
+
 @media (max-width:1000px){
   #tools .cap{display:none}
   #tools .gh{padding:6px 4px;font-size:10.5px}

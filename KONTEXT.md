@@ -54,7 +54,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 ## organe/gehirn/neuron-schema.js (643 Zeilen) – Neuron - Schema: Lupe an sechs Orten, Wirkort (Synapse je Botenstoff, Schmerzbahn), Wettlauf
 - 74: Szenen am Wirkort (id des Krankheitsbilds oder Medikaments)
 
-## organe/gehirn/neuron.css (240 Zeilen)
+## organe/gehirn/neuron.css (249 Zeilen)
 
 ## organe/gehirn/neuron.js (2174 Zeilen) – Neuron - Nervenzelle und Erregungsleitung
 - 16: Inhalte (Daten, getrennt vom Code): Texte von Joern freigegeben (neuron-1-texte.md, Abschnitte A-G)
