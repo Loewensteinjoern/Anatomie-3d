@@ -55,7 +55,7 @@ function ion(kind, p) {
   else if (kind === 'pg') sv('rect', { x: -3.6, y: -3.6, width: 7.2, height: 7.2, rx: 1.5, fill: '#ef6b57', stroke: '#ffd5cd', 'stroke-width': 1 }, g);
   else if (kind === 'alk') { sv('rect', { x: -5, y: -5, width: 10, height: 10, rx: 5, fill: '#c9e4ef', stroke: '#3b6f86', 'stroke-width': 1.5 }, g); sv('line', { x1: -2.5, y1: 0, x2: 2.5, y2: 0, stroke: '#3b6f86', 'stroke-width': 1.5 }, g); }
   else if (kind === 'mittel') sv('polygon', { points: ngon(6, 8.5), fill: BRASS, stroke: '#fff', 'stroke-width': 1.6 }, g);
-  else if (kind === 'sig') { sv('circle', { r: 10.5, fill: '#f7c518', opacity: 0.35 }, g); sv('circle', { r: 6.5, fill: '#f7c518', stroke: '#7a5200', 'stroke-width': 1.2 }, g); }
+  else if (kind === 'sig') bolt(g, 0, 0, 0.9).setAttribute('opacity', 1);
   else if (kind === 'amy') sv('path', { d: 'M-8,1 C-9,-6 -2,-9 1,-6 C6,-9 10,-2 7,2 C8,8 0,9 -2,6 C-6,8 -9,5 -8,1Z', fill: '#9a7f5c', stroke: '#e6d3b4', 'stroke-width': 1 }, g);
   return g;
 }
@@ -269,7 +269,7 @@ function anlegen(o) {
     tx(det, 'Rezeptor', 480, 168, { anc: m, f: DUNKEL }); sv('line', { x1: 450, y1: 160, x2: 396, y2: 141, stroke: '#4a5b64', 'stroke-width': 1 }, det);
     L.wheel = makeWheel(det, 320, 182, 24); tx(det, 'Schaufelrad (Modellbild)', 352, 218, { f: DUNKEL });
     L.sigP = mkPath([[111, 0], [111, 56], [116, 73], [130, 86], [155, 95], [190, 100]]);
-    L.sig = []; for (i = 0; i < 8; i++) { var sg = ion('sig', det); L.sig.push(sg); }
+    L.sig = []; for (i = 0; i < 6; i++) L.sig.push(bolt(det, 0, 0, 1.05));
     L.ca = [0, 1, 2, 3].map(function () { return ion('ca', det); });
     L.tr = []; for (i = 0; i < 12; i++) L.tr.push(ion(e ? 'glu' : 'gaba', det));
     L.fl = []; for (i = 0; i < 6; i++) L.fl.push(ion(e ? 'na' : 'cl', det));
@@ -331,9 +331,9 @@ function anlegen(o) {
     var lauf = a < 0 ? clamp(1 + a / weg, 0, 1) : 1, front = along(L.sigP, lauf)[1], erregt = a < -weg ? 0 : (a < 0.4 ? 1 : clamp(1 - (a - 0.4) / 0.25, 0, 1));
     setA(L.erregt, 'opacity', erregt.toFixed(2)); setA(L.clip, 'height', front.toFixed(1));
     L.ladung.forEach(function (l) { var plus = erregt > 0.5 && front >= l.y; if (plus !== l.plus) { l.plus = plus; l.e.textContent = plus ? '+' : '−'; setA(l.e, 'fill', plus ? '#a03c08' : '#2f5f9e'); } });
-    L.sig.forEach(function (g, i) {   /* je Seite ein Punkt mit drei kleineren dahinter */
-      var k = i >> 1, p = lauf - k * 0.09, o = a >= -weg && a < 0.12 && p > 0 ? (k ? 0.6 - k * 0.14 : 1) * (a > 0 ? 1 - a / 0.12 : 1) : 0, z = along(L.sigP, p);
-      setA(g, 'opacity', o.toFixed(2)); tr(g, i % 2 ? 640 - z[0] : z[0], z[1], ' scale(' + (1 - k * 0.18).toFixed(2) + ')');
+    L.sig.forEach(function (g, i) {   /* je Seite drei Blitze wie in der Folgezelle */
+      var k = i >> 1, p = lauf - k * 0.24, o = a >= -weg && a < 0.12 && p > 0 ? (1 - k * 0.2) * (a > 0 ? 1 - a / 0.12 : 1) : 0, z = along(L.sigP, p);
+      setA(g, 'opacity', (o * clamp((z[1] - 6) / 10, 0, 1)).toFixed(2)); tr(g, i % 2 ? 640 - z[0] : z[0], z[1], ' scale(1.45)');
     });
     var caOpen = a >= 0 && a < 0.35;
     L.caCh.forEach(function (c) { tr(c.a, caOpen ? -4 : 0, 0); tr(c.b, caOpen ? 4 : 0, 0); setA(c.a, 'fill', caOpen ? '#ffd23f' : '#ecd28b'); setA(c.b, 'fill', caOpen ? '#ffd23f' : '#ecd28b'); });
