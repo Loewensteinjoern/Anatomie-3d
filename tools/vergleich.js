@@ -1453,6 +1453,23 @@ const MODELLE = {
       datei: { opt: DESKTOP, lokal: true, async ablauf(t) {
         await t.weiter(1500); await t.bild('uebersicht');
       } },
+      schema: { opt: DESKTOP, timeout: 120000, async ablauf(t) {   /* Schema: Lupe, Wirkort, Wettlauf, Fragen */
+        const app = (f, x) => t.js(f, x), reiter = (n) => t.klick('#rail .tabs .tab:text-is("' + n + '")');
+        for (const [ort, zeit] of [['e1', 1.3], ['hillock', 1.05], ['axon', 1.5], ['node', 1.6], ['synapse', 2.2]]) { await app((x) => { window.NeuronApp.schema('lupe', x[0]); window.NeuronApp.stand(x[1]); }, [ort, zeit]); await t.weiter(1200); await t.bild('lupe-' + ort); }
+        await app(() => { window.NeuronApp.setze('ms', 2); window.NeuronApp.schema('lupe', 'axon'); window.NeuronApp.stand(1.5); }); await t.weiter(2500); await t.bild('lupe-ms');
+        await reiter('Myelin & MS'); for (const n of [1, 2]) { await app((x) => window.NeuronApp.schema('rennen', [x, 9]), n); await t.weiter(300); await t.bild('wettlauf' + n); }
+        await app(() => { window.NeuronApp.setze('ms', 0); window.NeuronApp.setze('btx', true); window.NeuronApp.schema('lupe', 'node'); window.NeuronApp.stand(4); }); await reiter('Stoffe'); await t.weiter(2500); await t.bild('stoffe');
+        await app(() => window.NeuronApp.setze('btx', false)); await reiter('Ionen'); await t.weiter(600); await t.bild('ionen');
+        await reiter('Krankheitsbilder');
+        for (const id of ['depression', 'alzheimer', 'schmerz', 'mirtazapin', 'risperidon', 'lorazepam', 'lithium', 'clomethiazol', 'atomoxetin', 'memantin', 'morphin']) { await app((x) => { window.NeuronApp.szenario(x); window.NeuronApp.stand(7.4); }, id); await t.weiter(2500); await t.bild('wirkort-' + id); }
+        await t.klick('#schMittel button >> nth=0'); await t.weiter(2500); await t.bild('wirkort-ohne-mittel');
+        await t.klick('#schZu'); await app(() => window.NeuronApp.szenario(null)); await reiter('Üben'); await t.klick('.chk button >> nth=1'); await t.weiter(2500); await t.bild('fragen');
+      } },
+      'schema-handy': { opt: HANDY, timeout: 120000, async ablauf(t) {
+        await t.js(() => { window.NeuronApp.schema('lupe', 'node'); window.NeuronApp.stand(1.6); }); await t.weiter(1200); await t.bild('lupe-node');
+        for (const id of ['bipolar', 'clomethiazol', 'ibuprofen']) { await t.js((x) => { window.NeuronApp.szenario(x); window.NeuronApp.stand(7.4); }, id); await t.weiter(2500); await t.bild('wirkort-' + id); }
+        await t.klick('#schZu'); await t.weiter(900); await t.bild('schema-zu');
+      } },
       abbau: { opt: DESKTOP, init: [initListener], ablauf: (t) => abbauAblauf(t, 'neuron', async (t) => {
         await t.klick('#cam1'); await t.weiter(900); await t.bild('zellkoerper');
         await t.klick('#cam0'); await t.klick('#rail .row >> nth=12'); await t.weiter(600); await t.bild('info');   /* Infokarte bleibt offen: der Abbau muss sie wegräumen */

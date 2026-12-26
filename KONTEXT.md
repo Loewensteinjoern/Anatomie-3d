@@ -20,7 +20,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## core/offline.js (83 Zeilen) – Gemeinsamer Kern - Offline: meldet den Service Worker (sw.js) an
 
-## core/rahmen.js (260 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
+## core/rahmen.js (262 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
 
 ## core/sdf.js (188 Zeilen) – Gemeinsamer Kern - SDF: Gitter, Auswertung und Surface Nets fuer
 
@@ -49,21 +49,26 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 - 2140: 13b. Kamerafahrt zum Neuron (Knopf "Neuron", Infokarte "Primär-motorische Rinde"): Die Kamera fährt auf ein…
 - 2401: 14. Renderschleife, Aufbau, Abbau
 
-## organe/gehirn/neuron.css (166 Zeilen)
+## organe/gehirn/neuron-daten.js (228 Zeilen) – Neuron - Texte zum Schema (Lupe, Wirkort), zu Psyche, Sucht, Demenz und Schmerz
 
-## organe/gehirn/neuron.js (2033 Zeilen) – Neuron - Nervenzelle und Erregungsleitung
-- 15: Inhalte (Daten, getrennt vom Code): Texte von Joern freigegeben (neuron-1-texte.md, Abschnitte A-G)
-- 144: Form (feste Größen): reine Funktionen, die Geometrie als Daten liefern (organ.form). Erst der Aufruf erzeug…
-- 674: Simulation (Jörns Rechnung aus neuron-reizleitung.html, ohne three.js): 56 Abschnitte des Axons, Synapsen E…
-- 812: 1. Krankheitsbilder und Medikamente: Daten (Kern.Szenarien.daten.neuron, core/szenarien.js)
-- 834: 2. Strukturen, Materialien (jede Struktur hat ihr eigenes Material; Scheiden und Ringe je eines, damit sie …
-- 931: 3. Zustand, Bedienung
-- 1213: 4. Kamera: Ausschnitte, freier Bildbereich
-- 1292: Erklaerkarte (Ueben): Kicker, Titel, Text; unten links wie die Infokarte (Handy: ueber Anzeige und Werkzeug…
-- 1466: 5. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt, wenn sich die Ansicht aendert; dazu d…
-- 1641: 6. Erregungsleitung im Bild: zufuehrende Fasern, Wellen zum Axonhuegel, Signalpunkte, Botenstoff, rote Blut…
-- 1814: 6b. Krankheitsbilder in der Nervenzelle: weich ueberblendet. Entmarkung je Scheide (duenn und fleckig bzw. …
-- 1915: 7. Renderschleife, Aufbau, Abbau
+## organe/gehirn/neuron-schema.js (643 Zeilen) – Neuron - Schema: Lupe an sechs Orten, Wirkort (Synapse je Botenstoff, Schmerzbahn), Wettlauf
+- 74: Szenen am Wirkort (id des Krankheitsbilds oder Medikaments)
+
+## organe/gehirn/neuron.css (249 Zeilen)
+
+## organe/gehirn/neuron.js (2174 Zeilen) – Neuron - Nervenzelle und Erregungsleitung
+- 16: Inhalte (Daten, getrennt vom Code): Texte von Joern freigegeben (neuron-1-texte.md, Abschnitte A-G)
+- 149: Form (feste Größen): reine Funktionen, die Geometrie als Daten liefern (organ.form). Erst der Aufruf erzeug…
+- 679: Simulation (Jörns Rechnung aus neuron-reizleitung.html, ohne three.js): 56 Abschnitte des Axons, Synapsen E…
+- 825: 1. Krankheitsbilder und Medikamente: Daten (Kern.Szenarien.daten.neuron, core/szenarien.js; neue Karten: ne…
+- 847: 2. Strukturen, Materialien (jede Struktur hat ihr eigenes Material; Scheiden und Ringe je eines, damit sie …
+- 944: 3. Zustand, Bedienung
+- 1339: 4. Kamera: Ausschnitte, freier Bildbereich
+- 1425: Erklaerkarte (Ueben): Kicker, Titel, Text; unten links wie die Infokarte (Handy: ueber Anzeige und Werkzeug…
+- 1601: 5. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt, wenn sich die Ansicht aendert; dazu d…
+- 1776: 6. Erregungsleitung im Bild: zufuehrende Fasern, Wellen zum Axonhuegel, Signalpunkte, Botenstoff, rote Blut…
+- 1949: 6b. Krankheitsbilder in der Nervenzelle: weich ueberblendet. Entmarkung je Scheide (duenn und fleckig bzw. …
+- 2050: 7. Renderschleife, Aufbau, Abbau
 
 ## organe/herz/herz.css (147 Zeilen)
 
@@ -313,11 +318,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2336 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+## tools/vergleich.js (2353 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
 - 173: 1. Im Browser (vor allen Skripten der Seite)
 - 367: 2. Abläufe je Modell
-- 1974: 3. Aufnehmen
-- 2158: 4. Vergleichen
-- 2320: 5. Aufruf
+- 1991: 3. Aufnehmen
+- 2175: 4. Vergleichen
+- 2337: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)

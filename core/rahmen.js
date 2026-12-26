@@ -84,6 +84,8 @@ var Kern = window.Kern = window.Kern || {};
     leber: { titel: 'Leber', form: 'organe/leber/leber-form.js' },
     verdauung: { titel: 'Verdauung', form: 'organe/verdauung/verdauung-form.js' },
     gehirn: { titel: 'Gehirn', form: 'organe/gehirn/gehirn-form.js' },
+    neuron: { titel: 'Neuron (Texte)', form: 'organe/gehirn/neuron-daten.js' },
+    neuronschema: { titel: 'Neuron (Schema)', form: 'organe/gehirn/neuron-schema.js' },
     gehirndaten: { titel: 'Gehirn (Modelldaten)', form: 'organe/gehirn/gehirn-daten.js' }   /* gross: erst beim Oeffnen des Gehirns */
   };
 
