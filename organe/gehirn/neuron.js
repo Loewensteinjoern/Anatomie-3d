@@ -5,7 +5,8 @@
    Spalt, zwei angedeutete Folgeneuronen, Oligodendrozyt, Astrozyt und Kapillare. Alles ist festgelegt, kein Zufall (kleine Unterschiede aus hash()).
    Die Erregungsleitung rechnet Jörns Simulation (neuron-reizleitung.html 1.0, Abschnitt "Simulation", ohne three.js, feste Schritte von 0,01 s aus der App-Uhr).
    Dazu Reiter Strukturen, Reiz, Myelin & MS, Krankheitsbilder und Medikamente (Kern.Szenarien.daten.neuron, Abschnitt 6b) und Üben.
-   Texte von Joern freigegeben: docs/freigaben/neuron-1-texte.md.
+   Das Schema (Lupe, Wirkort, Wettlauf) zeichnet organe/gehirn/neuron-schema.js, seine Texte und die Karten zu Psyche, Sucht, Demenz und Schmerz stehen in neuron-daten.js.
+   Texte von Joern freigegeben: docs/freigaben/neuron-1-texte.md und neuron-2-texte.md.
    organ.start (Startansicht) und organ.form (Geometrie als reine Funktionen) dienen der Kamerafahrt aus dem Gehirn.
    ===================================================================== */
 (function () {
@@ -71,6 +72,7 @@ var MARKUP = `<div id="title">
     <button id="cam1" class="gh">Zellkörper</button>
     <button id="cam2" class="gh">Axon</button>
     <button id="cam3" class="gh">Endknöpfchen</button>
+    <button id="bSchema" class="gh" aria-pressed="false" title="Lupe auf sechs Orte der Nervenzelle">Schema</button>
   </div>
   <div class="trow">
     <span class="cap">Ansicht</span>
@@ -88,6 +90,9 @@ var MARKUP = `<div id="title">
 </div>
 
 <div class="panel" id="rail"></div>
+
+<div class="panel" id="schema" aria-label="Schema"></div>
+<div id="schRing" aria-hidden="true"></div>
 
 <div class="panel" id="mess">
   <div class="m-volt">
@@ -675,7 +680,7 @@ organ.form = { matDef: matDef, teile: teile, teilMesh: teilMesh, zusatz: zusatz,
    Simulation (Jörns Rechnung aus neuron-reizleitung.html, ohne three.js): 56 Abschnitte des Axons, Synapsen E1-E3 und H1, H2, Axonhügel, Protokoll am Folgeneuron.
    Formeln und Zahlen unveraendert; Abweichungen: kein Math.random (Ausfall ueber einen Zaehler je Abschnitt, Startwert 0.5), Methylprednisolon (S.methyl) senkt die
    Ausfallrate auf 0.4, Schlaganfall (S.zustand > 0) stoppt Reize und Axonhuegel und beendet laufende Signale als "ausgefallen". Zeit: feste Schritte von DT Sekunden.
-   Lupe, Ionen, Stoffe und Wettlauf folgen in PR 2 (S.na, S.k, S.pump, S.la, S.btx bleiben bis dahin in der Grundstellung).
+   Reiter Ionen und Stoffe schalten S.na, S.k, S.pump, S.la, S.btx; das Schema (neuron-schema.js) liest nur mit.
    ===================================================================== */
 var DT = 0.01;
 var TEMPI = [0.2, 0.35, 0.6, 1, 1.5];
@@ -804,16 +809,24 @@ function simulation(S) {
     if (sim.btxL > 0.01) u = Math.max(u, sim.btxL * 0.55);
     return u;
   };
+  /* fuer das Schema: Phase des Aktionspotenzials, Laufzeiten, Muster der MS-Stufen, Farbe der Spannung */
+  sim.durs = durs; sim.N = N;
+  sim.phase = function (s) { var d = durs(); if (s < 0 || s >= d.d3) return 0; if (s < d.d1) return 1; if (S.k) return s < d.d2 ? 2 : 3; return s < 0.9 ? 1 : (s < d.d2 ? 2 : 0); };
+  sim.schaden = function (k) { return dmgNow()[k]; };
+  sim.muster = function (stufe) { return MSPAT[stufe]; };
+  sim.lauf = function (j, my, stufe) { return compDelay(j, my, MSPAT[stufe]); };
+  sim.istRing = function (j) { return NODESET.has(j); };
+  sim.farbe = function (u) { return 'rgb(' + colU(u).join(',') + ')'; };
   sim.weg = function (j) { var dmg = dmgNow(); return compDelay(j, S.myelin, dmg); };   /* Laufzeit bis zum Abschnitt j (fuer den Signalpunkt) */
   sim.reset();
   return sim;
 }
 
 /* =====================================================================
-   1. Krankheitsbilder und Medikamente: Daten (Kern.Szenarien.daten.neuron, core/szenarien.js)
+   1. Krankheitsbilder und Medikamente: Daten (Kern.Szenarien.daten.neuron, core/szenarien.js; neue Karten: neuron-daten.js)
    ===================================================================== */
-var SZ_EINLEITUNG = { disease: 'Wähle ein Krankheitsbild – an der Nervenzelle siehst du, wie sich Hülle, Signal und Zelle verändern.',
-  drug: 'Wähle ein Medikament – es wirkt an dem genannten Krankheitsbild.' };
+var SZ_EINLEITUNG = { disease: 'Wähle ein Krankheitsbild – an der Nervenzelle oder im Schema siehst du, was sich verändert.',
+  drug: 'Wähle ein Medikament – im Schema siehst du, wo es wirkt.' };
 var SZ_AUS = 'Krankheitsbild oder Medikament ausschalten';
 var MS_SZ = ['ms', 'methylpred', 'ocrelizumab'];
 var ZUSTAENDE = ['gesund', 'bedroht (Penumbra)', 'abgestorben (Infarktkern)'];
@@ -935,6 +948,7 @@ var enabled = {}, selected = null, showLabels = true, seeThrough = false, lv = 0
 var quiz = null, quizT = null;   /* Ueben "Strukturen finden": { n, ok, target, last, wait, vor, auto } */
 var wege = null, wegeT = null;   /* Ueben "Wege verfolgen" */
 var autoGehe = false;
+var CHK = {};                    /* Ueben "Verstanden?": Stand je Frage */
 ORDER.forEach(function (s) { enabled[s.id] = true; });
 
 function sichtbar(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
@@ -1004,11 +1018,16 @@ function umgebungSetzen(an) {
 }
 function waehleListe(id) {
   if (quiz || wege) return;
+  if (schemaAn() && window.innerWidth <= 1000) SCH.zu();
   setSelected(id);
 }
 
 /* ---------- Myelin, MS, Krankheitsbilder ---------- */
-var SZ_DATEN = Kern.Szenarien.daten.neuron;
+/* Gruppen der Listen: kind bekommt die Gruppe angehaengt, damit Kern.Szenarien jede Gruppe einzeln auflistet */
+var TEXTE = Kern.Formen.neuron;
+var GRUPPEN = [['zelle', 'Nervenzelle'], ['psyche', 'Psyche'], ['sucht', 'Sucht und Aufmerksamkeit'], ['demenz', 'Demenz'], ['schmerz', 'Schmerz']];
+var SZ_DATEN = Kern.Szenarien.daten.neuron.concat(TEXTE.szenarien).map(function (s) { return Object.assign({}, s, { art: s.kind, kind: s.kind + '-' + (s.gruppe || 'zelle') }); });
+var SCH = null;   /* Schema (Kern.formLaden('neuronschema')), erst am Ende des Aufbaus */
 var szVor = null;
 var SZ = Kern.Szenarien({
   daten: SZ_DATEN, karte: 'kcard', dauer: 1.2, ausTitel: SZ_AUS,
@@ -1022,6 +1041,7 @@ var SZ = Kern.Szenarien({
     if (id === 'ocrelizumab') msStufe(1);
     if (id === 'schlaganfall') { msStufe(0); zustandKnoepfe(); setZustand(1); }
     if (id) {
+      hilfeZeile(id);
       if (quiz) quizEnd();
       if (wege) wegeEnd();
       setSelected(null); closeCard();
@@ -1029,12 +1049,18 @@ var SZ = Kern.Szenarien({
     }
     kartenLage();
     bedienungZeigen();
+    if (SCH) { var sc = SZ_DATEN.filter(function (s) { return s.id === id; })[0]; SCH.szenario(sc ? Object.assign({}, sc, { kind: sc.art }) : null); }
   },
   beimEinklappen: function () {
     if (SZ.offen) { if (quiz) quizEnd(); if (wege) wegeEnd(); setSelected(null); closeCard(); }
     kartenLage();
   }
 });
+function hilfeZeile(id) {   /* Telefonseelsorge unter der Karte (Depression, bipolare Stoerung, Alkoholabhaengigkeit) */
+  if (!SZ_DATEN.some(function (s) { return s.id === id && s.hilfe; })) return;
+  var p = document.createElement('p'); p.className = 'hilfe'; p.textContent = TEXTE.hilfe;
+  SZ.el.querySelector('.body').appendChild(p);
+}
 function szWeichen() {
   if (SZ.aktiv && SZ.offen) {
     SZ.zuklappen();
@@ -1082,6 +1108,7 @@ function setMyelin(an) {
 function bedienungZeigen() {
   var an = function (id, ja, text) { var b = $(id); if (!b) return; b.setAttribute('aria-pressed', ja ? 'true' : 'false'); b.classList.toggle('on', ja); if (text) b.querySelector('.st').textContent = ja ? 'an' : 'aus'; };
   an('swMy', S.myelin, true); an('swDauer', S.dauer, true);
+  an('swNa', S.na, true); an('swK', S.k, true); an('swPump', S.pump, true); an('swLa', S.la, true); an('swBtx', S.btx, true);
   sim.SYN.forEach(function (s) { an('syn' + s.id, S.syn[s.id], true); });
   Array.prototype.forEach.call(document.querySelectorAll('#msSeg button'), function (b) { var on = +b.dataset.ms === S.ms; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   if ($('strength')) { $('strength').value = S.strength; $('strengthV').textContent = LVL[S.strength - 1]; $('takt').value = S.takt; $('taktV').textContent = TAKTL[S.takt - 1]; }
@@ -1090,20 +1117,21 @@ function bedienungZeigen() {
 (function leiste() {
   var el = function (tag, cls, text, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; };
   var tabs = el('div', 'tabs');
-  var ids = ['paneStruct', 'paneReiz', 'paneMyelin', 'paneDis', 'paneMed', 'paneUeben'];
-  var panes = ids.map(function (id) { var p = el('div', id === 'paneReiz' || id === 'paneMyelin' ? 'npane' : ''); p.id = id; return p; });
-  ['Strukturen', 'Reiz', 'Myelin & MS', 'Krankheitsbilder', 'Medikamente', 'Üben'].forEach(function (name, k) {
+  var ids = ['paneStruct', 'paneReiz', 'paneIonen', 'paneMyelin', 'paneStoffe', 'paneDis', 'paneMed', 'paneUeben'], NP = ['paneReiz', 'paneIonen', 'paneMyelin', 'paneStoffe'];
+  var panes = ids.map(function (id) { var p = el('div', NP.indexOf(id) >= 0 ? 'npane' : ''); p.id = id; return p; });
+  ['Strukturen', 'Reiz', 'Ionen', 'Myelin & MS', 'Stoffe', 'Krankheitsbilder', 'Medikamente', 'Üben'].forEach(function (name, k) {
     var b = el('button', 'tab' + (k === 0 ? ' on' : ''), name, tabs);
     b.addEventListener('click', function () {
       Array.prototype.forEach.call(tabs.children, function (x) { x.classList.remove('on'); });
       b.classList.add('on'); panes.forEach(function (pn, pk) { pn.style.display = pk === k ? '' : 'none'; });
       $('legend').classList.toggle('zu', k !== 0);
       railHoehe(window.innerWidth);
+      if (ids[k] === 'paneIonen' || ids[k] === 'paneStoffe') schemaReiter();
     });
   });
   $('rail').appendChild(tabs);
   panes.forEach(function (pn, k) { if (k) pn.style.display = 'none'; $('rail').appendChild(pn); });
-  var rail = panes[0], paneR = panes[1], paneM = panes[2], paneD = panes[3], paneMed = panes[4], paneU = panes[5];
+  var rail = panes[0], paneR = panes[1], paneI = panes[2], paneM = panes[3], paneS = panes[4], paneD = panes[5], paneMed = panes[6], paneU = panes[7];
 
   /* Reiter Reiz */
   var schalter = function (id, text, parent, klick) {
@@ -1139,9 +1167,28 @@ function bedienungZeigen() {
   ['aus', 'leicht', 'mittel', 'schwer'].forEach(function (t, i) { var b = el('button', 'gh', t, seg); b.dataset.ms = i; b.addEventListener('click', function () { msWahl(i); }); });
   el('p', 'hint', 'Stellt ein, wie stark Entzündungsherde die Myelinscheiden zerstört haben. Schaltet die Myelinscheiden bei Bedarf mit ein.', paneM);
 
-  /* Krankheitsbilder, Medikamente */
-  SZ.liste(paneD, 'disease', 'Krankheitsbilder', SZ_EINLEITUNG.disease);
-  SZ.liste(paneMed, 'drug', 'Medikamente', SZ_EINLEITUNG.drug);
+  el('h2', 'dis-h', 'Wettlauf', paneM);
+  var rc = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); rc.id = 'race'; rc.setAttribute('role', 'img'); rc.setAttribute('aria-label', 'Wettlauf dreier Nervenfasern'); paneM.appendChild(rc);
+  var br = el('button', 'gh', 'Wettlauf starten', el('div', 'reihe', undefined, paneM)); br.id = 'btnRace';
+  br.addEventListener('click', function () { if (!playing) $('bPlay').click(); if (SCH) SCH.rennen(); });
+  el('p', 'hint', TEXTE.wettlauf, paneM);
+
+  /* Reiter Ionen und Stoffe (Texte aus Joerns Datei) */
+  var SCHALT = { swNa: 'na', swK: 'k', swPump: 'pump', swLa: 'la', swBtx: 'btx' };
+  var ecke = function (x, p) { var d = el('div', 'ecard ' + x.art, undefined, p); el('b', '', x.karte, d); d.appendChild(document.createTextNode(x.text)); };
+  [[TEXTE.ionen, paneI], [TEXTE.stoffe, paneS]].forEach(function (e) {
+    e[0].forEach(function (x) {
+      if (x.schalter) schalter(x.schalter, x.text, e[1], function () { var k = SCHALT[x.schalter]; S[k] = !S[k]; bedienungZeigen(); });
+      else if (x.hinweis) el('p', 'hint', x.hinweis, e[1]);
+      else ecke(x, e[1]);
+    });
+  });
+
+  /* Krankheitsbilder, Medikamente: je Gruppe eine Ueberschrift, die Einleitung nur einmal */
+  [[paneD, 'disease'], [paneMed, 'drug']].forEach(function (e) {
+    GRUPPEN.forEach(function (g) { SZ.liste(e[0], e[1] + '-' + g[0], g[1], SZ_EINLEITUNG[e[1]]); });
+    Array.prototype.slice.call(e[0].querySelectorAll('.dis-intro'), 1).forEach(function (p) { p.parentNode.removeChild(p); });
+  });
 
   /* Ueben */
   el('p', 'dis-intro', 'Finde die gesuchte Struktur an der Nervenzelle und tippe sie an. Die Beschriftung verschwindet solange. Oder verfolge einen Weg: Tippe die Stationen der Reihe nach an.', paneU);
@@ -1150,6 +1197,12 @@ function bedienungZeigen() {
   bq.addEventListener('click', function () { quiz ? quizEnd() : quizStart(); });
   var bw = el('button', 'gh', 'Wege verfolgen', pb); bw.id = 'bWege';
   bw.addEventListener('click', function () { wege ? wegeEnd() : wegeStart(); });
+  el('h2', 'dis-h', 'Verstanden?', paneU);
+  var fr = el('div', 'fragen', undefined, paneU);
+  el('p', 'prog', '', fr).id = 'chkProg';
+  TEXTE.verstanden.forEach(function (x) { ecke(x, fr); });
+  el('div', '', undefined, fr).id = 'chkList';
+  fragenZeigen();
 
   /* Strukturen */
   var gruppen = [];
@@ -1175,6 +1228,79 @@ function bedienungZeigen() {
     rail.appendChild(wrap);
   });
 })();
+
+/* ---------- Verstanden? (sieben Fragen aus Joerns Datei: '?' offen, 'ok', 'h1' und 'h2' = Hilfe) ---------- */
+function fragenZeigen(fokus) {
+  var el = function (tag, cls, text, p) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (p) p.appendChild(e); return e; };
+  var list = $('chkList'), n = 0; list.textContent = '';
+  TEXTE.fragen.forEach(function (c, ix) {
+    var st = CHK[c.id] || '?', hilfe = st === 'h1' || st === 'h2'; if (st === 'ok') n++;
+    var setze = function (w) { return function () { CHK[c.id] = w; fragenZeigen(ix); }; };
+    var knopf = function (t, p, w, an) { var b = el('button', 'gh', t, p); if (an !== undefined) { b.setAttribute('aria-pressed', an ? 'true' : 'false'); b.classList.toggle('on', an); } b.addEventListener('click', w); return b; };
+    var box = el('div', 'chk' + (st === 'ok' ? ' ok' : (hilfe ? ' open' : '')), '', list), q = el('div', 'q', (ix + 1) + '. ' + c.q, box);
+    el('span', 'badge', st === 'ok' ? '✓ verstanden' : (hilfe ? '? noch üben' : 'offen'), q);
+    var row = el('div', 'reihe', '', box), ja = knopf('Ja, verstanden', row, setze('ok'), st === 'ok');
+    knopf('Noch nicht', row, setze(st === 'h2' ? 'h2' : 'h1'), hilfe);
+    if (hilfe) {
+      var hp = el('div', 'help', '', box); el('p', '', 'Hilfe 1: ' + c.h1, hp);
+      var r2 = el('div', 'reihe', '', hp);
+      c.show.forEach(function (s) { knopf(s[0], r2, function () { voreinstellung(s[1]); }).classList.add('prim'); });
+      if (st === 'h1') knopf('Ich brauche mehr Hilfe', r2, setze('h2')); else el('p', 'h2', 'Hilfe 2: ' + c.h2, hp);
+      knopf('Jetzt verstanden ✓', el('div', 'reihe', '', hp), setze('ok'));
+    }
+    if (ix === fokus) ja.focus({ preventScroll: true });
+  });
+  $('chkProg').textContent = n + ' von ' + TEXTE.fragen.length + ' Teilen verstanden';
+}
+/* "In der Simulation zeigen": Grundstellung, dann die Einstellung der Frage (Joerns preset); Tempo 2 seiner Datei = langsam, sonst normal */
+function voreinstellung(name) {
+  if (quiz) quizEnd(); if (wege) wegeEnd();
+  setSelected(null); if (SZ.aktiv) SZ.setzen(null);
+  Object.assign(S, { syn: { E1: true, E2: true, E3: true, H1: false, H2: false }, strength: 3, takt: 2, dauer: true, na: true, k: true, pump: true, myelin: true, ms: 0, la: false, btx: false });
+  var ort = { ruhe: 'hillock', ap: 'node', summe: 'hillock', synapse: 'synapse', myelin: 'node', ms: 'axon', la: 'node', btx: 'node' }[name];
+  if (name === 'ruhe' || name === 'summe') S.dauer = false;
+  if (name === 'ap' || name === 'synapse') S.takt = 1;
+  if (name === 'ms') { S.ms = 2; S.takt = 3; }
+  if (name === 'la') S.la = true;
+  if (name === 'btx') S.btx = true;
+  sim.reset(); rest = 0;
+  $(name === 'ap' || name === 'synapse' ? 'bS0' : 'bS1').click(); if (!playing) $('bPlay').click();
+  applyVisibility(); bedienungZeigen(); lv++;
+  if (SCH) SCH.oeffne(ort);
+}
+
+/* ---------- Schema: Desktop unter der verkleinerten Zelle, Handy an ihrer Stelle ---------- */
+function schemaAn() { return !!(SCH && SCH.offen); }
+function schemaReiter() {   /* Reiter Ionen und Stoffe oeffnen die Lupe an einer Stelle mit Natriumkanaelen */
+  if (!SCH) return;
+  if (quiz) quizEnd(); if (wege) wegeEnd();
+  if (selected && window.innerWidth <= 1000) setSelected(null);
+  SCH.oeffne(['hillock', 'axon', 'node'].indexOf(SCH.ort) >= 0 ? SCH.ort : 'node');
+}
+function schemaWechsel() {
+  var an = schemaAn();
+  $('bSchema').classList.toggle('on', an); $('bSchema').setAttribute('aria-pressed', an ? 'true' : 'false');
+  lv++;
+}
+$('bSchema').onclick = function () {
+  if (!SCH) return;
+  if (SCH.offen) { SCH.zu(); return; }
+  if (quiz) quizEnd(); if (wege) wegeEnd();
+  if (selected && window.innerWidth <= 1000) setSelected(null);
+  if (aktiv) gehe(0);
+  if (SCH.szene) SCH.oeffneWirkort(); else SCH.oeffne();
+};
+var RING_P = {};
+function ringBild(w, h) {   /* Ring am Ort der Lupe bzw. an der Synapse (nur Desktop) */
+  var e = $('schRing'), ort = schemaAn() && w > 1000 ? (SCH.wirkort() ? (SCH.synapse() ? 'synapse' : null) : SCH.ort) : null;
+  if (!ort) { if (e.style.display !== 'none') e.style.display = 'none'; return; }
+  if (!RING_P[ort]) {
+    var an = function (i) { return ZUB.kurve.getPointAt(uSim(i + 0.5)); };
+    RING_P[ort] = { e1: function () { return ZUB.syn[0].p; }, h1: function () { return ZUB.syn[3].p; }, hillock: function () { return an(0); }, axon: function () { return an(12); }, node: function () { return an(32); }, synapse: function () { return V(KNOPF[0][0] + 0.3 * KNOPF_D[0][0], KNOPF[0][1] + 0.3 * KNOPF_D[0][1], KNOPF[0][2]); } }[ort]();
+  }
+  pv.copy(RING_P[ort]).project(camera);
+  e.style.display = 'block'; e.style.left = ((pv.x * 0.5 + 0.5) * w).toFixed(1) + 'px'; e.style.top = ((-pv.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+}
 
 function durchsicht(an) {
   seeThrough = an;
@@ -1233,6 +1359,7 @@ function bereich(w, h) {
   var tr = $('tools').getBoundingClientRect();
   var r = bereichFuer(w, h, tr.top, tr.bottom, document.body.classList.contains('ueben')), k = karteOffen(w);
   if (k && w > 1000) { r.x0 = Math.ceil(k.getBoundingClientRect().right) + 8; r.fit = 100; }
+  if (schemaAn() && w > 1000) { r.y1 = Math.max(r.y0 + 60, $('schema').getBoundingClientRect().top - 10); r.x0 = Math.max(r.x0, $('schema').getBoundingClientRect().left); r.fit = 6; return r; }
   if (k && w <= 1000) r.y0 = Math.min(r.y1 - 120, Math.ceil(k.getBoundingClientRect().bottom) + 8);
   return r;
 }
@@ -1253,7 +1380,7 @@ function gehe(i) {
   lv++;
   if (quiz && !autoGehe) quizNeu(true);
 }
-for (var ci = 0; ci < AUSSCHNITTE.length; ci++) (function (i) { $('cam' + i).onclick = function () { gehe(i); }; })(ci);
+for (var ci = 0; ci < AUSSCHNITTE.length; ci++) (function (i) { $('cam' + i).onclick = function () { if (schemaAn() && window.innerWidth <= 1000) SCH.zu(); gehe(i); }; })(ci);
 
 function groesse(w, h) {
   var r = bereich(w, h), a = ausschnittJetzt();
@@ -1270,6 +1397,12 @@ function groesse(w, h) {
 var karteWar = false;
 function kartenAnpassen() {   /* Karte auf- oder zugegangen: Modell weich in den freien Bereich und wieder zurueck */
   var w = window.innerWidth, h = window.innerHeight, k = !!karteOffen(w);
+  if (schemaAn()) {
+    if (w <= 1000) {   /* Handy: das Schema beginnt unter der eingeklappten Karte */
+      var ke = SZ.el, sicht = ke.classList.contains('show') && !ke.classList.contains('weg'), oben = sicht ? (ke.classList.contains('min') ? Math.ceil(ke.getBoundingClientRect().bottom) + 6 + 'px' : $('schema').style.top) : '';
+      if ($('schema').style.top !== oben) $('schema').style.top = oben;
+    } else { $('schema').style.top = ''; k = 'schema' + Math.round($('schema').getBoundingClientRect().left); }
+  }
   if (k === karteWar) return;
   karteWar = k; VIS = {};
   var a = ausschnittJetzt(), d = distFuer(a, w, h);
@@ -1330,6 +1463,7 @@ function quizNext(bleibe) {
 function quizNeu(bleibe) { if (quiz.target) leuchte(quiz.target, false); clearTimeout(quizT); quizNext(bleibe); }
 function uebenKlasse() { document.body.classList.toggle('ueben', !!(quiz || wege)); groesse(window.innerWidth, window.innerHeight); }
 function quizStart() {
+  if (SCH) SCH.zu();
   if (wege) wegeEnd();
   setSelected(null); quiz = { n: 0, ok: 0, target: null, last: null, wait: false, vor: aktiv, auto: false };
   $('bQuiz').classList.add('on'); $('bQuiz').textContent = 'Üben beenden';
@@ -1396,6 +1530,7 @@ function wegeSetzen(nr) {
   wegeZeigen();
 }
 function wegeStart() {
+  if (SCH) SCH.zu();
   if (quiz) quizEnd();
   setSelected(null);
   wege = { nr: 0, st: 0, n: 0, ok: 0, fehl: 0, liste: [], fertig: false, text: null, leucht: [], vorher: { durch: seeThrough, aktiv: aktiv } };
@@ -1957,6 +2092,8 @@ var App = window.NeuronApp = { ready: false, aufbauMs: 0, waehle: setSelected, g
   },
   sim: function () { return { T: sim.T, Vh: sim.Vh, spannung: sim.spannung(), uhr: clockBild, proto: sim.proto.map(function (p) { return { id: p.id, st: p.st }; }) }; },
   stand: stand,
+  schema: function (was, wert) { if (was === 'zu') SCH.zu(); else if (was === 'lupe') SCH.oeffne(wert); else if (was === 'rennen') { SCH.rennen(wert[0]); SCH.rennBild(wert[1]); } else if (was) SCH.setze(was, wert); return { offen: SCH.offen, art: SCH.art, ort: SCH.ort, szene: SCH.szene, phase: SCH.phase, mittel: SCH.mittel }; },
+  zeige: voreinstellung,
   schlaganfall: function (z) { setZustand(z); krankSchritt(0, true); lv++; },
   teilchen: function () {
     var M = new THREE.Matrix4(), p = V(0, 0, 0), out = [];
@@ -1979,11 +2116,13 @@ function loop(now) {
     }
     krankSchritt(dt);
     alles();
+    if (SCH && App.ready) { SCH.bild(dt); SCH.rennBild(playing && !neuBereit ? dt * speed : 0); }
   }
   if (App.ready) kartenAnpassen();
   if (orbit.anim) orbit.anim = Kern.fahrtSchritt(view, orbit.anim, now);
   Kern.kamera(camera, view);
-  renderer.render(scene, camera);
+  if (!(schemaAn() && window.innerWidth <= 1000)) renderer.render(scene, camera);   /* Handy: das Schema ersetzt das 3D-Bild */
+  ringBild(window.innerWidth, window.innerHeight);
   sichtPruefen(now, window.innerWidth, window.innerHeight);
   layoutLabels(window.innerWidth, window.innerHeight);
 }
@@ -1994,7 +2133,7 @@ organ.abbauen = function () {
   abgebaut = true;
   SZ.abbauen();
   clearTimeout(quizT); clearTimeout(wegeT);
-  document.body.classList.remove('ueben');
+  document.body.classList.remove('ueben', 'schema-an');
   clearTimeout(Kern.toast._t);
   canvas.removeEventListener('click', canvasKlick);
   orbit.loesen();
@@ -2013,8 +2152,10 @@ organ.abbauen = function () {
 };
 setSelected(null);
 bedienungZeigen();
-return bauen().then(function () {
+return bauen().then(function () { return Kern.formLaden('neuronschema'); }).then(function (form) {
   if (abgebaut) return;
+  SCH = form.anlegen({ S: S, sim: sim, uhr: function () { return clockBild; }, schmal: function () { return window.innerWidth <= 1000; }, beimWechsel: schemaWechsel });
+  SCH.wettlauf($('race'));
   applyVisibility();
   applyLook();
   setSelected(selected);
