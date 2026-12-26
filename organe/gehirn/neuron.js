@@ -108,7 +108,8 @@ var MARKUP = `<div id="title">
   <i class="lg" style="background:#F0963C"></i> innen positiv (erregt)<br>
   <i class="lg rd" style="background:#2E8B57"></i> erregende Synapse<br>
   <i class="lg" style="background:#7D4FA8"></i> hemmende Synapse<br>
-  <i class="lg rd" style="background:#F7C518"></i> Signal</p>
+  <i class="lg rd" style="background:#F7C518"></i> Signal<br>
+  <i class="lg pf" style="background:#F7C518"></i> Sprung von Schnürring zu Schnürring</p>
   <p class="note">Das Signal ist stark verlangsamt, das Axon stark verkürzt. Größen und Farben sind nicht maßstäblich.</p>
 </div>
 
@@ -1631,7 +1632,8 @@ function kleinBild(w, h) {
 /* =====================================================================
    6. Erregungsleitung im Bild: zufuehrende Fasern, Wellen zum Axonhuegel, Signalpunkte, Botenstoff, rote Blutkoerperchen (nur aus Uhr und Index)
    ===================================================================== */
-var ZUB = { syn: [], punkte: [] };
+var ZUB = { syn: [], punkte: [], spruenge: [] };
+var SPITZE = 0.34, BOGEN_N = 40, OBEN = v3(0, 1, 0);
 var STM = new THREE.Matrix4(), STQ = new THREE.Quaternion(), STQ2 = new THREE.Quaternion(), STV = new THREE.Vector3(), STS = new THREE.Vector3(), Y1 = new THREE.Vector3(0, 1, 0);
 function dynamisch(o) { o.userData.teilchen = true; o.userData.noexport = true; o.raycast = function () {}; return o; }
 function zubehoer() {
@@ -1650,11 +1652,24 @@ function zubehoer() {
   /* Signalpunkte auf dem Axon und den Aesten */
   var gK = new THREE.SphereGeometry(0.17, 14, 10), gH = new THREE.SphereGeometry(0.56, 18, 12);
   var mKern = new THREE.MeshBasicMaterial({ color: srgb(0xFFE27A) }), mHof = new THREE.MeshBasicMaterial({ color: srgb(0xF7C518), transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending });
-  for (var i = 0; i < 10; i++) {
+  for (var i = 0; i < 18; i++) {
     var gr = new THREE.Group(), k1 = dynamisch(new THREE.Mesh(gK, mKern)), k2 = dynamisch(new THREE.Mesh(gH, mHof)); k2.renderOrder = 9;
     gr.add(k1, k2); gr.visible = false; dynamisch(gr); root.add(gr); ZUB.punkte.push(gr);
   }
   ZUB.kurve = axonKurve(); ZUB.aeste = [new THREE.CatmullRomCurve3(astPunkte(0)), new THREE.CatmullRomCurve3(astPunkte(1))];
+  /* Spruenge: je Scheide ein gebogener Pfeil von Schnuerring zu Schnuerring, unterhalb der Scheiden (oben setzen die Fortsaetze des Oligodendrozyten an) */
+  var gSp = new THREE.ConeGeometry(0.15, SPITZE, 16);
+  for (i = 0; i < 7; i++) {
+    var ua = uSim(NODES[i] + 0.5), ue = uSim(NODES[i + 1] + 0.5), pp = [], j;
+    for (j = 0; j <= 12; j++) {
+      var tg = ZUB.kurve.getTangentAt(ua + (ue - ua) * j / 12), q = ZUB.kurve.getPointAt(ua + (ue - ua) * j / 12);
+      pp.push(q.addScaledVector(v3(tg.y, -tg.x, 0.45).normalize(), 0.36 + 0.42 * Math.pow(Math.sin(PI * j / 12), 0.75)));
+    }
+    var cb = new THREE.CatmullRomCurve3(pp), ms = new THREE.MeshBasicMaterial({ color: srgb(0xF7C518), transparent: true });
+    var bogen = dynamisch(new THREE.Mesh(new THREE.TubeGeometry(cb, BOGEN_N, 0.05, 8), ms)), kopf = dynamisch(new THREE.Mesh(gSp, ms)), gs = dynamisch(new THREE.Group());
+    gs.add(bogen, kopf); gs.visible = false; root.add(gs);
+    ZUB.spruenge.push({ g: gs, bogen: bogen, kopf: kopf, m: ms, cu: cb, len: cb.getLength() });
+  }
   /* Botenstoff im Spalt */
   var mb = Kern.mat(0x2E8B57, { rough: 0.3 }, envTex); mb.emissive.copy(srgb(0x6BE39A)).multiplyScalar(0.55);
   ZUB.boten = dynamisch(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 7), mb, 24));
@@ -1689,14 +1704,29 @@ function dynamikBild() {
   var T = sim.T, i, np = 0;
   farbenBild();
   RINGE.forEach(function (r, q) { var s = T - (sim.nodeFlash[SCHNUER[q]] === undefined ? -99 : sim.nodeFlash[SCHNUER[q]]); r.blitz.value = s >= 0 && s < 0.2 && S.myelin ? 1 - s / 0.2 : 0; });
-  /* Signalpunkte: je laufendem Signal einer */
-  var punkt = function (p) { if (np >= ZUB.punkte.length) return; var o = ZUB.punkte[np++]; o.position.copy(p); o.visible = true; };
+  /* Signalpunkte: mit Myelin leuchtet das Signal nur an den Schnuerringen auf und springt (Pfeile); ohne oder bei zerstoertem Myelin kriecht es am Axon entlang */
+  var punkt = function (p, gr) { if (np >= ZUB.punkte.length) return; var o = ZUB.punkte[np++]; o.position.copy(p); o.scale.setScalar(gr || 0.68); o.visible = true; };
+  var dmg = S.myelin ? MSPAT[S.ms] : ZERO, springt = function (k) { return S.myelin && dmg[k] < 2; };
   for (i = 1; i < N; i++) {
-    var c = sim.comp[i];
-    if (c.pendT === Infinity) continue;
+    var c = sim.comp[i], ab = NODESET.has(i) ? NODES.indexOf(i) - 1 : inOf(i);
+    if (c.pendT === Infinity || springt(ab)) continue;
     var f = clamp(1 - (c.pendT - T) / sim.weg(i), 0, 1);
     punkt(ZUB.kurve.getPointAt(Math.min(1, uSim(i - 0.5 + f))));
   }
+  NODES.forEach(function (n, k) {
+    var s = T - (sim.nodeFlash[n] === undefined ? -99 : sim.nodeFlash[n]);
+    if (S.myelin && s >= 0 && s < 0.22) punkt(ZUB.kurve.getPointAt(uSim(n + 0.5)), 0.85 - 1.6 * s);
+    var P = ZUB.spruenge[k]; if (!P) return;
+    var c1 = sim.comp[n + 1], dauer = 0, j;
+    for (j = n + 1; j <= NODES[k + 1]; j++) dauer += sim.weg(j);
+    P.g.visible = springt(k) && s >= 0 && s < dauer + 0.45 && (c1.pendT !== Infinity || c1.last >= T - s);   /* faellt das Signal hier aus, gibt es keinen Pfeil */
+    if (!P.g.visible) return;
+    var vorn = Math.max(SPITZE / P.len, clamp(s / dauer, 0, 1)), hinten = vorn - SPITZE / P.len;
+    P.bogen.geometry.setDrawRange(0, Math.round(hinten * BOGEN_N) * 48);
+    P.kopf.quaternion.setFromUnitVectors(OBEN, P.cu.getTangentAt(vorn - 0.5 * SPITZE / P.len));
+    P.kopf.position.copy(P.cu.getPointAt(vorn - 0.5 * SPITZE / P.len));
+    P.m.opacity = 1 - clamp((s - dauer - 0.1) / 0.35, 0, 1);
+  });
   var bs = T - sim.termT;
   if (bs >= 0 && bs < 0.12) ZUB.aeste.forEach(function (a) { punkt(a.getPointAt(bs / 0.12)); });
   for (i = np; i < ZUB.punkte.length; i++) ZUB.punkte[i].visible = false;
