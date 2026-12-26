@@ -193,3 +193,4 @@ Einleitung: „Wähle ein Medikament – es wirkt an dem genannten Krankheitsbil
 - Reglerstufen aus Jörns Datei: sehr schwach, schwach, mittel, stark, sehr stark · sehr selten, selten, mittel, häufig, sehr häufig
 - Bedienung: Lesehilfe · Abspielen · Pause · an · aus · „Ebene ein- oder ausblenden“ · „Krankheitsbild oder Medikament ausschalten“ · „Fehler beim Aufbau:“
 - Vorlesefunktion: Zustand · Stufe der Multiplen Sklerose · erregende/hemmende Synapse … · unterwegs
+- Lesehilfe, neue Zeile unter „Signal“ (gelber Pfeil): Sprung von Schnürring zu Schnürring
