@@ -787,6 +787,15 @@ function simulation(S) {
     }
     if (sim.events.length) { var due = sim.events.filter(function (e) { return e.t <= sim.T; }); if (due.length) { sim.events = sim.events.filter(function (e) { return e.t > sim.T; }); due.forEach(function (e) { e.f(); }); } }
   };
+  /* Spannung am Axonhuegel fuer die Anzeige (die Rechnung setzt Vh beim Ausloesen sofort auf 0): ankommende Wellen heben oder senken sie allmaehlich; nach dem Ausloesen
+     Aktionspotenzial ueber die Schwelle (1), kurze Hyperpolarisation, zurueck zur Ruhe */
+  sim.spannung = function () {
+    var d = durs(), s = sim.T - sim.comp[0].last, v = sim.Vh;
+    if (s >= 0 && s < d.d3) return s < d.d1 ? 1 + 0.5 * ease(s / d.d1) : (s < d.d2 ? 1.5 - 1.75 * ease((s - d.d1) / (d.d2 - d.d1)) : -0.25 * (1 - ease((s - d.d2) / (d.d3 - d.d2))));
+    if (S.zustand) return v;
+    sim.SYN.forEach(function (y) { if (y.pspT >= 0) v += (y.t === 'e' ? wE() : -0.4) * ease((sim.T - y.pspT) / PSPD); });
+    return clamp(sim.Vh >= 1 ? v : Math.min(v, 0.96), -0.5, 1.5);   /* ueber die Schwelle geht die Anzeige erst, wenn sie in der Rechnung erreicht ist */
+  };
   sim.compU = function (i) {
     var c = sim.comp[i], s = sim.T - c.last, u;
     if (c.passive) u = (s >= 0 && s < 0.6) ? 0.55 * Math.exp(-s / 0.12) * (c.thin ? 0.7 : 1) : 0;
@@ -1787,7 +1796,7 @@ var GAU = (function () {
   var P = $('protoLeg'); ['ok', 'late', 'fail'].forEach(function (t) { var s = document.createElement('span'); P.appendChild(s); protoIcon(t, s).setAttribute('aria-hidden', 'true'); s.appendChild(document.createTextNode(PNAME[t])); });
   var alt = null;
   return function () {
-    var u = sim.Vh, gy = gaugeY(u), c = u >= 1 ? '#e0963d' : (u < 0 ? '#9a6fc4' : '#6aa5c4'), k = gy.toFixed(1) + c;
+    var u = sim.spannung(), gy = gaugeY(u), c = u >= 1 ? '#e0963d' : (u < 0 ? '#9a6fc4' : '#6aa5c4'), k = gy.toFixed(1) + c;
     if (k === alt) return; alt = k;
     var yv = 3 + (gy - 40) * 0.62; bv.setAttribute('y', yv.toFixed(1)); bv.setAttribute('height', Math.max(0, 59 - yv).toFixed(1)); bv.setAttribute('fill', c);
     bh.setAttribute('width', Math.max(0, 130 - gy).toFixed(1)); bh.setAttribute('fill', c);
@@ -1946,7 +1955,7 @@ var App = window.NeuronApp = { ready: false, aufbauMs: 0, waehle: setSelected, g
     else if (name === 'umgebung') umgebungSetzen(!!wert); else if (name in S) S[name] = wert; else return;
     bedienungZeigen(); krankSchritt(0, true); lv++;
   },
-  sim: function () { return { T: sim.T, Vh: sim.Vh, uhr: clockBild, proto: sim.proto.map(function (p) { return { id: p.id, st: p.st }; }) }; },
+  sim: function () { return { T: sim.T, Vh: sim.Vh, spannung: sim.spannung(), uhr: clockBild, proto: sim.proto.map(function (p) { return { id: p.id, st: p.st }; }) }; },
   stand: stand,
   schlaganfall: function (z) { setZustand(z); krankSchritt(0, true); lv++; },
   teilchen: function () {
