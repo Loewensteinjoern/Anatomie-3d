@@ -1,6 +1,6 @@
-# Neuron, PR 2 – Texte (ENTWURF, noch nicht freigegeben, 26. Dezember 2026)
+# Neuron, PR 2 – Texte (von Jörn freigegeben, 26. Dezember 2026)
 
-Kennzeichnung: **[J]** = wörtlich aus Jörns Datei `neuron-reizleitung.html` (Version 1.0), alles andere = Entwurf von Claude. Quellen und Prüfstand in Abschnitt F.
+Kennzeichnung: **[J]** = wörtlich aus Jörns Datei `neuron-reizleitung.html` (Version 1.0), alles andere = Entwurf von Claude, von Jörn freigegeben. Quellen und Prüfstand in Abschnitt F.
 
 ## Entscheidungen von Jörn (26. Dezember 2026)
 
