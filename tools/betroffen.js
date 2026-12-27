@@ -39,7 +39,7 @@ const git = (...a) => execFileSync('git', a, { cwd: WURZEL, encoding: 'utf8' });
 
 const NUR_DOKU = [/^[^/]+\.md$/, /^docs\//, /^\.claude\//, /^tools\/kontext\.js$/, /^tools\/betroffen\.js$/];
 const GEMEINSAM = [/^core\//, /^index\.html$/, /^atlas\.html$/, /^nephron\.html$/, /^app\.webmanifest$/, /^icons\//, /^vendor\//];
-const OHNE_BILDER = [/^tools\/(version|live|symbole)\.js$/];      /* geprüft von version.js --pruefen bzw. ohne Einfluss auf die App */
+const OHNE_BILDER = [/^tools\/(version|live|symbole)\.js$/, /^tools\/skelett\//];      /* geprüft von version.js --pruefen bzw. ohne Einfluss auf die App */
 const NACHWEIS = [/^tools\/nachweis\.js$/, /^tools\/originale\//];
 const KOERPER_FORM_AUS_ORGAN = ['herz'];   /* Organe, deren Form der Körper aus dem Organ-Skript holt (statt aus Kern.FORMEN) */
 

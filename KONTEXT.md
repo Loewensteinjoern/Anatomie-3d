@@ -237,16 +237,16 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/skelett/skelett.css (70 Zeilen)
 
-## organe/skelett/skelett.js (804 Zeilen) – Skelett - Knochen, Knochenarten und Regionen
+## organe/skelett/skelett.js (806 Zeilen) – Skelett - Knochen, Knochenarten und Regionen
 - 13: Inhalte (Daten, getrennt vom Code)
-- 182: Startansicht (auch für die Kamerafahrt aus dem Körper)
-- 235: 1. Modell: 227 Teile aus den Modelldaten
-- 257: 2. Zustand und Farben (Regeln der Datei: Knochenart, alle Arten, Region, Auswahl)
-- 423: 3. Üben: 10 Fragen je Runde (3 im Skelett finden, 4 Wissensfragen, 3 Knochenart zuordnen), gemischt.
-- 501: 4. Kamera: Ausschnitte, Ansichten, freier Bildbereich
-- 612: 5. Leiste (Reiter), Antippen
-- 672: 6. Beschriftung mit Führungslinien in zwei Spalten. Ausgewählter Knochen und Beispiele der Knochenart wie i…
-- 754: 7. Renderschleife, Aufbau, Abbau
+- 184: Startansicht (auch für die Kamerafahrt aus dem Körper)
+- 237: 1. Modell: 228 Teile aus den Modelldaten
+- 259: 2. Zustand und Farben (Regeln der Datei: Knochenart, alle Arten, Region, Auswahl)
+- 425: 3. Üben: 10 Fragen je Runde (3 im Skelett finden, 4 Wissensfragen, 3 Knochenart zuordnen), gemischt.
+- 503: 4. Kamera: Ausschnitte, Ansichten, freier Bildbereich
+- 614: 5. Leiste (Reiter), Antippen
+- 674: 6. Beschriftung mit Führungslinien in zwei Spalten. Ausgewählter Knochen und Beispiele der Knochenart wie i…
+- 756: 7. Renderschleife, Aufbau, Abbau
 
 ## organe/verdauung/darm.css (127 Zeilen)
 
@@ -333,7 +333,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 ## tools/nachweis.js (374 Zeilen) – Nachweis: Atmungs-Schema der App gegen das Original-Modell
 - 196: Alveole: Schema des Gasaustauschs gegen das Original-Modell
 
-## tools/skelett/erzeugen.js (64 Zeilen) – Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
+## tools/skelett/erzeugen.js (95 Zeilen) – Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
    Kein Teil der App. Liest die eingebetteten Daten (Script-Elemente "m-skel" und "d-skel") und schreibt
-     organe/skelett/skelett-daten.js  volle Auflösung für das Detailmodell (Daten unverändert übernommen)
+     organe/skelett/skelett-daten.js  volle Auflösung für das Detailmodell (Daten übernommen, dazu die Schambeinfuge)
      organe/skelett/skelett-form.js   leichte Fassung für den Körper (KOERPER_META, KOERPER_DATEN), je Knochen vereinfacht
    Aufruf: NODE_PATH=<ordner>/node_modules node tools/skelett/erzeugen.js <skelett-knochenarten.html>
    Braucht das npm-Paket meshoptimizer 0.22.0 (MIT, nur Werkzeug, nicht in der App).
@@ -16,12 +16,43 @@ const ANTEIL = 0.34;   /* Anteil der Dreiecke, der im Körper bleibt */
 const STRUKTUR = { 'Schädel': 'schaedel', 'Wirbelsaeule': 'wirbelsaeule', 'Brustkorb': 'brustkorb', 'Schultergürtel': 'armknochen', 'Arm': 'armknochen', 'Hand': 'armknochen',
   'Becken': 'becken', 'Bein': 'beinknochen', 'Fuß': 'beinknochen' };
 
+/* Schambeinfuge: fehlt in Jörns Datei (dort bleibt vorn zwischen den Schambeinen 1 cm frei) und wird hier ergänzt.
+   Abgerundete Scheibe aus Faserknorpel; ihre Seiten stecken in den beiden Hüftbeinen. Maße in cm in den Koordinaten der Datei. */
+const FUGE = { mitte: [0, -8.05, 88.75], halb: [1.05, 0.82, 1.95], ringe: 14, teile: 28 };
+function schambeinfuge() {
+  const P = [], I = [], n = FUGE.ringe, m = FUGE.teile, e = 0.5;   /* e < 1: kantiger als ein Ellipsoid */
+  const pot = function (w) { return Math.sign(w) * Math.pow(Math.abs(w), e); };
+  const knoten = function (a, b) {   /* a: 0..PI entlang x, b: rundum in y/z */
+    P.push(FUGE.mitte[0] - FUGE.halb[0] * pot(Math.cos(a)), FUGE.mitte[1] + FUGE.halb[1] * pot(Math.sin(a)) * Math.cos(b), FUGE.mitte[2] + FUGE.halb[2] * pot(Math.sin(a)) * Math.sin(b));
+  };
+  knoten(0, 0);
+  for (let i = 1; i < n; i++) for (let j = 0; j < m; j++) knoten(Math.PI * i / n, 2 * Math.PI * j / m);
+  knoten(Math.PI, 0);
+  const k = function (i, j) { return 1 + (i - 1) * m + j % m; }, ende = P.length / 3 - 1;
+  for (let j = 0; j < m; j++) {
+    I.push(0, k(1, j + 1), k(1, j), ende, k(n - 1, j), k(n - 1, j + 1));
+    for (let i = 1; i < n - 1; i++) I.push(k(i, j), k(i, j + 1), k(i + 1, j), k(i, j + 1), k(i + 1, j + 1), k(i + 1, j));
+  }
+  return { P: P, I: I };
+}
+/* Teil an die Daten der Datei anhängen: Knoten (3 x 16 Bit, Raster lo..hi), Merker (1 Byte je Knoten), Dreiecke (16 Bit, je Teil ab 0) */
+function anhaengen(meta, roh, def, t) {
+  const nv = meta.nv, n = t.P.length / 3, io = nv * 7 + nv * 7 % 2, r2 = function (w) { return Math.round(w * 100) / 100; };
+  const q = Buffer.from(new Uint16Array(t.P.map(function (w, i) { const j = i % 3; return Math.round((w - meta.lo[j]) / (meta.hi[j] - meta.lo[j]) * 65535); })).buffer);
+  const spalte = function (j) { return t.P.filter(function (_, i) { return i % 3 === j; }); };
+  const lo = [0, 1, 2].map(function (j) { return r2(Math.min.apply(null, spalte(j))); }), hi = [0, 1, 2].map(function (j) { return r2(Math.max.apply(null, spalte(j))); });
+  meta.objs.push(Object.assign({}, def, { nv: n, ni: t.I.length, c: [0, 1, 2].map(function (j) { return r2((lo[j] + hi[j]) / 2); }), lo: lo, hi: hi }));
+  meta.nv = nv + n;
+  return Buffer.concat([roh.subarray(0, nv * 6), q, roh.subarray(nv * 6, nv * 7), Buffer.alloc(n), Buffer.alloc(meta.nv * 7 % 2), roh.subarray(io), Buffer.from(new Uint16Array(t.I).buffer)]);
+}
+
 (async function () {
   await MeshoptSimplifier.ready;
   const html = fs.readFileSync(process.argv[2], 'utf8');
   const meta = JSON.parse(html.match(/id="m-skel">([^<]*)</)[1]);
-  const b64 = html.match(/id="d-skel">([^<]*)</)[1].replace(/\s/g, '');
-  const roh = zlib.gunzipSync(Buffer.from(b64, 'base64')), buf = roh.buffer.slice(roh.byteOffset, roh.byteOffset + roh.length);
+  const quelle = zlib.gunzipSync(Buffer.from(html.match(/id="d-skel">([^<]*)</)[1].replace(/\s/g, ''), 'base64'));
+  const roh = anhaengen(meta, quelle, { id: 'schambeinfuge', name: 'Schambeinfuge (Symphysis pubica)', typ: 'knorpel', gruppe: 'Becken', mat: 'cart' }, schambeinfuge());
+  const b64 = zlib.gzipSync(roh, { level: 9 }).toString('base64'), buf = roh.buffer.slice(roh.byteOffset, roh.byteOffset + roh.length);
   fs.writeFileSync(path.join(ZIEL, 'skelett-daten.js'),
     '/* Skelett - Modelldaten (volle Auflösung) aus Jörns Skelett-Datei, erzeugt von tools/skelett/erzeugen.js - nicht von Hand ändern, nicht lesen.\n' +
     '   Inhalt: gzip, base64; ausgepackt von Kern.Formen.skelett.entpacken (organe/skelett/skelett-form.js). */\n' +

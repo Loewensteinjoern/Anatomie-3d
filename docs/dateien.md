@@ -62,7 +62,7 @@ App-Code Magen (`#magen`, Körper-Koordinaten, lädt die Formen von Lunge, Leber
 
 ## `organe/skelett/skelett.js`, `organe/skelett/skelett.css`
 
-App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 227 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`.
+App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 228 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`.
 
 ## `organe/skelett/skelett-form.js`, `organe/skelett/skelett-daten.js`
 
