@@ -125,7 +125,7 @@ var SZENEN = {
 var MARKUP = '<button class="gh hbtn" id="schZu" aria-label="Schema schließen">×</button>' +
   '<div class="sch-kopf"><span class="kick" id="schKick"></span><span class="sch-seg" id="schArt" role="group" aria-label="Schema"></span></div>' +
   '<div class="sch-zeile"><div class="sch-seg" id="schOrt" role="group" aria-label="Ort der Lupe"></div><div class="sch-seg" id="schPhase" role="group" aria-label="Phase"></div><div class="sch-seg" id="schMittel" role="group" aria-label="Medikament"></div></div>' +
-  '<svg id="schBild" role="img"></svg><div class="sch-ph" id="schPh"></div><svg id="schKurve" viewBox="0 0 640 72" role="img" aria-label="Verlauf der Membranspannung an der gewählten Stelle"></svg>' +
+  '<svg id="schBild" role="img"></svg><p class="sch-satz" id="schSatz">Das Signal macht das Endknöpfchen innen positiv. Dadurch öffnen sich die Calciumkanäle.</p><div class="sch-ph" id="schPh"></div><svg id="schKurve" viewBox="0 0 640 72" role="img" aria-label="Verlauf der Membranspannung an der gewählten Stelle"></svg>' +
   '<div class="sch-leg" id="schLeg"></div><p class="sch-fuss" id="schFuss">Vereinfachtes Modell: Im Gehirn wirken immer viele Botenstoffe zusammen.</p>';
 
 function anlegen(o) {
@@ -569,7 +569,7 @@ function anlegen(o) {
     if (!A.offen) return;
     FS = o.schmal() ? 1.2 : 1;
     var q = SZENEN[A.szene], wirk = A.art === 'wirkort' && !!q, drug = q && (q.mit || q.mitPhasen);
-    tafel.classList.toggle('wirk', wirk); $('schKick').textContent = wirk ? 'Schema · Wirkort' : 'Schema · Lupe';
+    tafel.classList.toggle('wirk', wirk); tafel.classList.toggle('syn', !wirk && (A.ort === 'e1' || A.ort === 'h1' || A.ort === 'synapse')); $('schKick').textContent = wirk ? 'Schema · Wirkort' : 'Schema · Lupe';
     knoepfe($('schArt'), q ? [['Lupe'], ['Wirkort']] : [], wirk ? 1 : 0, function (i) { A.art = i ? 'wirkort' : 'lupe'; bauen(); });
     knoepfe($('schOrt'), wirk ? [] : ORTE.map(function (e) { return [e[1], e[2]]; }), ORTE.map(function (e) { return e[0]; }).indexOf(A.ort), function (i) { A.ort = ORTE[i][0]; bauen(); });
     knoepfe($('schPhase'), wirk && q.phasen ? A.phasen.map(function (t) { return [t]; }) : [], A.phase, function (i) { A.phase = i; bauen(); });
