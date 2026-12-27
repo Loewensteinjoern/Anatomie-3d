@@ -8,7 +8,7 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = '3dccbc23ee1c';
+var VERSION = '5f39d6fc543b';
 var SPEICHER = 'anatomie-' + VERSION;
 
 /* Dateien der App (relativ zum Ordner von sw.js) */
@@ -21,6 +21,7 @@ var DATEIEN = [
   'organe/koerper/koerper.js', 'organe/koerper/koerper.css',
   'organe/herz/herz.js', 'organe/herz/herz.css',
   'organe/gehirn/gehirn-form.js', 'organe/gehirn/gehirn-daten.js', 'organe/gehirn/gehirn.js', 'organe/gehirn/gehirn.css', 'organe/gehirn/neuron-daten.js', 'organe/gehirn/neuron-schema.js', 'organe/gehirn/neuron.js', 'organe/gehirn/neuron.css',
+  'organe/skelett/skelett-form.js', 'organe/skelett/skelett-daten.js', 'organe/skelett/skelett.js', 'organe/skelett/skelett.css',
   'organe/leber/leber-form.js', 'organe/leber/leber.js', 'organe/leber/leber.css', 'organe/leber/laeppchen.js', 'organe/leber/laeppchen.css',
   'organe/verdauung/verdauung-form.js', 'organe/verdauung/magen.js', 'organe/verdauung/magen.css', 'organe/verdauung/darm.js', 'organe/verdauung/darm.css', 'organe/verdauung/zotte.js', 'organe/verdauung/zotte.css',
   'organe/lunge/lunge-form.js', 'organe/lunge/lunge.js', 'organe/lunge/lunge.css', 'organe/lunge/alveole.js', 'organe/lunge/alveole.css', 'organe/niere/niere-form.js', 'organe/niere/niere.js', 'organe/niere/niere.css', 'organe/niere/nephron.js', 'organe/niere/nephron.css'

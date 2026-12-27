@@ -4,7 +4,7 @@ Erzeugt mit `node tools/kontext.js` – nicht von Hand ändern. Abschnitte je Da
 Gebrauch: `grep -n -A40 "^## organe/leber/leber.js" KONTEXT.md`, dann im Code nur den Abschnitt lesen (`Read` mit `offset`/`limit`, ca. 100–200 Zeilen).
 Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `grep`).
 
-## sw.js (65 Zeilen) – Gemeinsamer Kern - Service Worker: Offline-Speicher der App
+## sw.js (66 Zeilen) – Gemeinsamer Kern - Service Worker: Offline-Speicher der App
 
 ## core/ar.js (224 Zeilen) – Gemeinsamer Kern - AR: WebXR-Sitzung (Android), USDZ-Erzeugung und AR Quick Look (iPhone/iPad)
 
@@ -20,7 +20,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## core/offline.js (83 Zeilen) – Gemeinsamer Kern - Offline: meldet den Service Worker (sw.js) an
 
-## core/rahmen.js (262 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
+## core/rahmen.js (265 Zeilen) – Gemeinsamer Kern - Rahmen: Andockpunkte der Organ-Module
 
 ## core/sdf.js (188 Zeilen) – Gemeinsamer Kern - SDF: Gitter, Auswertung und Surface Nets fuer
 
@@ -100,19 +100,19 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/koerper/koerper.css (50 Zeilen)
 
-## organe/koerper/koerper.js (1391 Zeilen) – Koerper - stilisiertes Lehrmodell eines ganzen Menschen
+## organe/koerper/koerper.js (1439 Zeilen) – Koerper - stilisiertes Lehrmodell eines ganzen Menschen
 - 10: Inhalte (Daten, getrennt vom Code)
 - 154: 1. Systeme, Materialien, Steuerung
 - 219: 2. Geometrie-Bausteine (three.js-Koerper)
 - 280: 3. Koerperhuelle (Abstandsfeld)
-- 322: 4. Skelett
-- 426: 5. Organe
-- 770: 6. Aufbau
-- 815: 6b. Bedienung: Leiste (Organsysteme, Strukturen), Auswahl, Infokarte
-- 960: 7. Kamera: Ausschnitte, freier Bildbereich, Renderschleife
-- 1026: 8. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt,
-- 1127: 9. Kamerafahrt zum Organ (Knopf der Infokarte): alles ausser dem Organ blendet aus,
-- 1277: 9b. AR - WebXR im Browser (Android, Chrome mit ARCore) ueber Kern.AR.xr.
+- 323: 4. Skelett
+- 453: 5. Organe
+- 800: 6. Aufbau
+- 852: 6b. Bedienung: Leiste (Organsysteme, Strukturen), Auswahl, Infokarte
+- 997: 7. Kamera: Ausschnitte, freier Bildbereich, Renderschleife
+- 1063: 8. Beschriftung mit Fuehrungslinien in Spalten - wird nur neu gelegt,
+- 1164: 9. Kamerafahrt zum Organ (Knopf der Infokarte): alles ausser dem Organ blendet aus,
+- 1325: 9b. AR - WebXR im Browser (Android, Chrome mit ARCore) ueber Kern.AR.xr.
 
 ## organe/leber/laeppchen.css (133 Zeilen)
 
@@ -231,6 +231,23 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 - 2468: 7b. Kamerafahrt zum Nephron (Infokarte "Nephron hier ansehen" bei Rinde, Saeulen, Pyramiden und Papillen, K…
 - 2640: 8. Renderschleife, Aufbau, Abbau
 
+## organe/skelett/skelett-daten.js (5 Zeilen)
+
+## organe/skelett/skelett-form.js (68 Zeilen) – Skelett - Form: leichte Fassung der Knochen für den Körper und das Auspacken der Modelldaten.
+
+## organe/skelett/skelett.css (70 Zeilen)
+
+## organe/skelett/skelett.js (804 Zeilen) – Skelett - Knochen, Knochenarten und Regionen
+- 13: Inhalte (Daten, getrennt vom Code)
+- 182: Startansicht (auch für die Kamerafahrt aus dem Körper)
+- 235: 1. Modell: 227 Teile aus den Modelldaten
+- 257: 2. Zustand und Farben (Regeln der Datei: Knochenart, alle Arten, Region, Auswahl)
+- 423: 3. Üben: 10 Fragen je Runde (3 im Skelett finden, 4 Wissensfragen, 3 Knochenart zuordnen), gemischt.
+- 501: 4. Kamera: Ausschnitte, Ansichten, freier Bildbereich
+- 612: 5. Leiste (Reiter), Antippen
+- 672: 6. Beschriftung mit Führungslinien in zwei Spalten. Ausgewählter Knochen und Beispiele der Knochenart wie i…
+- 754: 7. Renderschleife, Aufbau, Abbau
+
 ## organe/verdauung/darm.css (127 Zeilen)
 
 ## organe/verdauung/darm.js (2609 Zeilen) – Darm - Duenndarm, Dickdarm und Mastdarm
@@ -316,13 +333,15 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 ## tools/nachweis.js (374 Zeilen) – Nachweis: Atmungs-Schema der App gegen das Original-Modell
 - 196: Alveole: Schema des Gasaustauschs gegen das Original-Modell
 
+## tools/skelett/erzeugen.js (64 Zeilen) – Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
+
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2354 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+## tools/vergleich.js (2411 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
 - 173: 1. Im Browser (vor allen Skripten der Seite)
 - 367: 2. Abläufe je Modell
-- 1992: 3. Aufnehmen
-- 2176: 4. Vergleichen
-- 2338: 5. Aufruf
+- 2049: 3. Aufnehmen
+- 2233: 4. Vergleichen
+- 2395: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)
