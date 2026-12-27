@@ -18,6 +18,6 @@ Vorlage: Jörns Datei `skelett-knochenarten.html` (nicht im Repository; Jörn l�
 ## Offen
 
 - Das Lungenmodell zeigt weiter seine einfachen Rippen.
-- Körper: Harnblase ca. 5 cm zu tief, Darmschlingen und Sigma auch; gemeinsam heben.
+- Körper: Harnblase und Darm zu tief; nicht heben, Jörn baut sie in Blender neu.
 - Hilfekarten „Druckstellen“ und „Knochenbruch“ aus Fachwissen ohne Quelle.
 - Auf echten Geräten testen: Ladezeit am Handy, AR des Körpers (USDZ ca. 18 MB).
