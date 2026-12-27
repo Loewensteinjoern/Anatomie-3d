@@ -1,6 +1,6 @@
 # Übergabe: Bewegungsapparat (Stand PR 1 Skelett, Dezember 2026)
 
-Vorlage: Jörns Datei `skelett-knochenarten.html` (liegt nicht im Repository; Jörn lädt sie im Chat hoch). Von Claude ohne fremde Vorlage erstellt, Texte dürfen wörtlich übernommen werden.
+Vorlage: Jörns Datei `skelett-knochenarten.html` (liegt nicht im Repository; Jörn lädt sie im Chat hoch). Texte dürfen wörtlich übernommen werden.
 
 ## Mit Jörn abgestimmt
 
@@ -17,7 +17,7 @@ Vorlage: Jörns Datei `skelett-knochenarten.html` (liegt nicht im Repository; J�
 
 ## Offen
 
-- Das Lungenmodell zeigt weiter seine einfachen Rippen (kleiner Formsprung bei der Fahrt).
+- Das Lungenmodell zeigt weiter seine einfachen Rippen.
 - Darm und Oberschenkelkopf überschneiden sich im Körper bis ca. 2 cm.
 - Hilfekarten „Druckstellen“ und „Knochenbruch“ aus Fachwissen ohne Quelle.
-- Auf echten Geräten testen: Ladezeit am Handy, AR des Körpers (USDZ ca. 16 MB).
+- Auf echten Geräten testen: Ladezeit am Handy, AR des Körpers (USDZ ca. 18 MB).
