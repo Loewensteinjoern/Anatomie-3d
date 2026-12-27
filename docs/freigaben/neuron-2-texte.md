@@ -25,6 +25,7 @@ Lupe (sechs Orte, Phasen, Kurve, Legende), Reiter „Ionen“, Reiter „Stoffe�
 - Überschrift bei den Fragen: Verstanden?
 - Zeile unter jedem Wirkort-Bild: „Vereinfachtes Modell: Im Gehirn wirken immer viele Botenstoffe zusammen.“
 - Zeile unter dem Lupenbild bei E1, H1 und Synapse (von Jörn freigegeben, 27. Dezember 2026): „Das Signal macht das Endknöpfchen innen positiv. Dadurch öffnen sich die Calciumkanäle.“ In der Legende dort: Signal (Blitz).
+- Karte „Modellbild“ unter Üben, Ergänzung am Ende (von Jörn freigegeben, 27. Dezember 2026): „Im Endknöpfchen zeigen die Blitze das ankommende Signal.“
 - Beschriftung Synapse: Endknöpfchen · synaptischer Spalt · Folgezelle · Bläschen mit Botenstoff · Rezeptor · Transporter (Wiederaufnahme) · Bremsrezeptor (Alpha-2) · abbauendes Enzym · Ablagerung (Amyloid) · Signalweg in der Zelle · Signal in der Folgezelle: schwach, normal, stark
 - Beschriftung Schmerzbahn: Gewebe · Nervenfaser · Rückenmark · Gehirn · Entzündungsstoffe (Prostaglandine) · Schmerzsignal
 - Hilfezeile (bei Depression, bipolarer Störung, Alkoholabhängigkeit): „Geht es dir selbst nicht gut? Telefonseelsorge 116 123 oder 0800 111 0 111, kostenlos und rund um die Uhr. Bei akuter Gefahr 112.“

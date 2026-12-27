@@ -1,7 +1,7 @@
 # Übergabe: Gehirn mit Neuron und Synapse (Stand 26. Dezember 2026)
 
 - Gehirn (`#gehirn`, PR #58) ist in `main`. Neue Fassung von Jörns Datei: `tools/gehirn/erzeugen.js`; Texte am Anfang von `gehirn.js`.
-- PR 1 (Neuron, `#gehirn/neuron`, #59 bis #61) ist in `main`. PR 2 (Schema mit Lupe, Wirkort, Schmerzbahn, Fragen) (#62) ist in `main`, dazu das sichtbar ankommende Signal an der Synapse; Aufbau: `docs/dateien.md`, Abschnitt `neuron-schema.js`. Texte: `docs/freigaben/neuron-1-texte.md`, `neuron-2-texte.md`.
+- PR 1 (Neuron, `#gehirn/neuron`, #59 bis #61) ist in `main`. PR 2 (Schema mit Lupe, Wirkort, Schmerzbahn, Fragen) (#62, Signal an der Synapse #63) ist in `main`; Aufbau: `docs/dateien.md`, Abschnitt `neuron-schema.js`. Texte: `docs/freigaben/neuron-1-texte.md`, `neuron-2-texte.md`.
 - Als Nächstes PR 3 (Parkinson). Zuerst Jörns Datei ansehen, Fragen zum Anklicken, Texte zur Freigabe; dann bauen. Bausteine für Botenstoffe und Medikamente liegen in `neuron-schema.js` (`SZENEN`, `buildSynapse`).
 - Neue Daten in `organe/gehirn/` ablegen, nicht in `core/szenarien.js`: dann genügt die Auswahl aus `tools/betroffen.js` statt des vollen Laufs.
 - Quellen: Jörns Dateien `neuron-reizleitung.html` (v1.0) und `parkinson-modell.html` (v2.1), im Chat hochgeladen, nicht im Repository. In einer neuen Sitzung neu hochladen lassen. Seine Texte wörtlich übernehmen.
