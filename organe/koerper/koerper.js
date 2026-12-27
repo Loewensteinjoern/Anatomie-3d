@@ -28,17 +28,17 @@ var SYSTEME = [
 var STRUKTUREN = [
   { id: 'haut', de: 'Haut', lat: 'Cutis', system: 'haut', detail: false,
     text: 'Die Haut bedeckt die gesamte Körperoberfläche (etwa 1,5–2 m²) und besteht aus Oberhaut, Lederhaut und Unterhaut. Sie schützt vor Keimen, Austrocknung und mechanischer Belastung, hilft bei der Temperaturregulation und enthält Sinnesrezeptoren für Berührung, Schmerz und Temperatur.' },
-  { id: 'schaedel', de: 'Schädel', lat: 'Cranium', system: 'skelett', detail: false,
+  { id: 'schaedel', de: 'Schädel', lat: 'Cranium', system: 'skelett', oeffnen: '#skelett', knopf: 'Skelett öffnen',
     text: 'Der Schädel sitzt auf der Halswirbelsäule und besteht aus Hirnschädel und Gesichtsschädel mit dem beweglichen Unterkiefer. Er umschließt und schützt Gehirn und Sinnesorgane und bietet Ansatzflächen für Kau- und Nackenmuskeln.' },
-  { id: 'wirbelsaeule', de: 'Wirbelsäule', lat: 'Columna vertebralis', system: 'skelett', detail: false,
+  { id: 'wirbelsaeule', de: 'Wirbelsäule', lat: 'Columna vertebralis', system: 'skelett', oeffnen: '#skelett', knopf: 'Skelett öffnen',
     text: 'Sieben Halswirbel, zwölf Brustwirbel, fünf Lendenwirbel sowie Kreuz- und Steißbein bilden die doppelt-S-förmige Körperachse; Zwischenwirbelscheiben federn Belastungen ab. Sie trägt den Rumpf, macht ihn beweglich und schützt im Wirbelkanal das Rückenmark.' },
-  { id: 'brustkorb', de: 'Brustkorb', lat: 'Thorax', system: 'skelett', detail: false,
+  { id: 'brustkorb', de: 'Brustkorb', lat: 'Thorax', system: 'skelett', oeffnen: '#skelett', knopf: 'Skelett öffnen',
     text: 'Zwölf Rippenpaare, Brustbein und Brustwirbelsäule bilden den knorpelig-knöchernen Korb des Brustraums. Er schützt Herz und Lunge und bewegt sich bei jedem Atemzug mit: Die Rippen heben sich beim Einatmen und senken sich beim Ausatmen.' },
-  { id: 'becken', de: 'Becken', lat: 'Pelvis', system: 'skelett', detail: false,
+  { id: 'becken', de: 'Becken', lat: 'Pelvis', system: 'skelett', oeffnen: '#skelett', knopf: 'Skelett öffnen',
     text: 'Der Beckenring besteht aus den beiden Hüftbeinen (Darm-, Sitz- und Schambein), die hinten mit dem Kreuzbein verbunden sind. Er trägt das Gewicht des Oberkörpers auf die Beine, bildet die Pfannen der Hüftgelenke und umschließt Harnblase und Enddarm.' },
-  { id: 'armknochen', de: 'Arm- und Schultergürtelknochen', lat: 'Ossa membri superioris', system: 'skelett', detail: false,
+  { id: 'armknochen', de: 'Arm- und Schultergürtelknochen', lat: 'Ossa membri superioris', system: 'skelett', oeffnen: '#skelett', knopf: 'Skelett öffnen',
     text: 'Schlüsselbein und Schulterblatt bilden den Schultergürtel, daran schließen Oberarmknochen, Elle und Speiche sowie die Handknochen an. Sie machen den Arm beweglich; das Schultergelenk ist das beweglichste Gelenk des Körpers.' },
-  { id: 'beinknochen', de: 'Bein- und Fußknochen', lat: 'Ossa membri inferioris', system: 'skelett', detail: false,
+  { id: 'beinknochen', de: 'Bein- und Fußknochen', lat: 'Ossa membri inferioris', system: 'skelett', oeffnen: '#skelett', knopf: 'Skelett öffnen',
     text: 'Oberschenkelknochen (der längste und stärkste Knochen), Kniescheibe, Schien- und Wadenbein sowie die Fußknochen. Sie tragen das Körpergewicht und ermöglichen Stehen, Gehen und Laufen.' },
   { id: 'gehirn', de: 'Gehirn', lat: 'Encephalon', system: 'nerven', oeffnen: '#gehirn', knopf: 'Gehirn öffnen',
     text: 'Das Gehirn liegt geschützt in der Schädelhöhle und besteht aus Großhirn, Kleinhirn und Hirnstamm. Es steuert Bewusstsein, Wahrnehmung, Denken und Bewegung sowie lebenswichtige Funktionen wie Atmung und Kreislauf.' },
@@ -293,27 +293,28 @@ function huelle(x, y, z) {
     d = Math.max(d, y - 146, 84 - y);
   } else d = 1e3;
   if (y > 128) {
-    d = smin(d, ell(sx, y, z, 0, 164, 0.5, 7.8, 11.4, 9.8), 6);          // Kopf
-    d = smin(d, ell(sx, y, z, 0, 157.5, 2.6, 6.2, 6.6, 7.6), 4);         // Gesicht/Kiefer
+    d = smin(d, ell(sx, y, z, 0, 164, 0, 8.2, 11.7, 11.2), 6);          // Kopf
+    d = smin(d, ell(sx, y, z, 0, 158.8, 3.4, 6.9, 8.0, 8.3), 4);         // Gesicht/Kiefer
     d = smin(d, kap(sx, y, z, 0, 141, -2, 0, 154, -1.6, 5.8, 5.4), 4);   // Hals
   }
   if (y > 60 && y < 152) {
     d = smin(d, kap(sx, y, z, 0, 141.5, 0, 19.5, 141, 0, 6.4, 5.2), 5);  // Schultern
+    d = smin(d, ell(sx, y, z, 10.5, 138, -4.8, 7.5, 10, 6.4), 4);        // Schulterblatt
     d = smin(d, kap(sx, y, z, 19.5, 141, 0, 27, 110.9, 0, 5.2, 4.1), 3); // Oberarm
     d = smin(d, kap(sx, y, z, 27, 110.9, 0, 33.5, 86.8, 0.5, 4.1, 2.8), 2);   // Unterarm
-    var hd = kap(sx, y, z * 2.2, 33.5, 86.8, 1.1, 37.6, 69.5, 1.1, 4.2, 2.4);  // flache Hand
+    var hd = kap(sx, y, z * 2.2, 33, 86.8, 0, 34.9, 69.8, 3.4, 4.5, 4.4);  // flache Hand
     d = smin(d, hd / 1.6, 1.5);
-    d = smin(d, kap(sx, y, z * 1.8, 35.2, 83.5, 1.6, 40.6, 77.0, 2.2, 1.7, 1.2) / 1.4, 1.2);   // Daumen
+    d = smin(d, kap(sx, y, z * 1.8, 35, 84.5, 1.6, 40, 77.8, 6.2, 2.7, 2.4) / 1.4, 1.2);   // Daumen
   }
   if (y < 106) {
     d = smin(d, ell(sx, y, z, 0, 88.5, 0, 15.8, 10.5, 10.6), 5);         // Becken
     d = smin(d, ell(sx, y, z, 7, 86, -6.5, 7.5, 8, 5.5), 5);             // Gesaess
-    d = smin(d, kap(sx, y, z, 9.5, 87, 0.3, 11, 49, 0.5, 8.4, 5.4), 4);  // Oberschenkel
-    d = smin(d, kap(sx, y, z, 11, 49, 0.5, 13.5, 8, 0.3, 5.4, 3.6), 3);  // Unterschenkel
-    d = smin(d, ell(sx, y, z, 12.2, 39, -2.8, 5.0, 10.5, 6.0), 3);       // Wade
-    d = smin(d, kap(sx, y, z, 13.5, 8, 0.3, 14, 4, 1.0, 3.6, 3.2), 2);   // Knoechel
-    var fu = smin(S.box(sx, y, z, 14.3, 2.8, 4.8, 3.4, 2.8, 9.3, 2.2), ell(sx, y, z, 13.8, 4.6, -2.4, 3.5, 4.4, 3.5), 2.5);   // Fuss mit Ferse
-    fu = S.smax(fu, -ell(sx, y, z, 11.6, 0.4, 3.6, 2.4, 1.8, 5.2), 1);  // Fusswoelbung innen
+    d = smin(d, kap(sx, y, z, 9.5, 87, 0.3, 10.2, 49, 0.8, 8.4, 5.4), 4);  // Oberschenkel
+    d = smin(d, kap(sx, y, z, 10.2, 49, 0.8, 10.8, 8, -0.8, 5.4, 3.8), 3);  // Unterschenkel
+    d = smin(d, ell(sx, y, z, 10.8, 39, -2.8, 5.2, 10.5, 6.0), 3);       // Wade
+    d = smin(d, kap(sx, y, z, 10.8, 8, -0.8, 10.4, 4, 0, 3.8, 3.4), 2);   // Knoechel
+    var fu = smin(S.box(sx, y, z, 10.4, 2.4, 6.8, 4.4, 2.8, 13.6, 2.2), ell(sx, y, z, 10.2, 4.6, -3.2, 3.6, 4.6, 4.4), 2.5);   // Fuss mit Ferse
+    fu = S.smax(fu, -ell(sx, y, z, 6.6, -0.6, 3.6, 2.0, 1.4, 5.0), 1);  // Fusswoelbung innen
     d = smin(d, fu, 2);
   }
   return d;
@@ -328,6 +329,32 @@ var LF = null, RIP_R, RIP_YA, kuppel;
 function zst(y) { return LF.zst(y); }
 function zSternum(y) { return LF.zSternum(y); }
 
+/* Genaues Skelett (organe/skelett/skelett-form.js, leichte Fassung); jede Struktur mit eigenem Material. Der Schaedel ist gläsern, damit das Gehirn sichtbar bleibt;
+   die Arme haengen im Skelett-Modell und sind hier um den Oberarmkopf nach aussen gedreht (ARME, passend zur Huelle) */
+var SKF = null, ARME = [], SCHAEDEL_M = null;
+function skelettBauen(teile) {
+  var ms = {};
+  teile.forEach(function (t) {
+    var k = t.sid + t.mat, m = ms[k];
+    if (!m) {
+      m = ms[k] = t.mat === 'schaedel' ? glasMat('skelett', 0xE6DCC6, 0.2, 0.85) : t.mat === 'knorpel' ? mat('skelett', 0xD5DDE3, { rough: 0.7, env: 0.25 }) : mat('skelett', 0xE6DCC6, { rough: 0.8, env: 0.2 });
+      if (t.mat === 'schaedel') SCHAEDEL_M = m;
+    }
+    als(t.sid);
+    var o = dazu('skelett', new THREE.Mesh(t.geo, m));
+    if (!t.arm) return;
+    var s = t.arm === 'l' ? 1 : -1, p = SKF.ARM.punkt, g = new THREE.Group();
+    g.position.set(s * p[0], p[1], p[2]); o.position.set(-s * p[0], -p[1], -p[2]);
+    g.userData.dreh = s * SKF.ARM.grad * PI / 180; g.rotation.z = g.userData.dreh;
+    SYS.skelett.grp.add(g); g.add(o); ARME.push(g);
+  });
+}
+/* Fahrt zum Skelett-Modell und zurueck: f = 1 Koerper, 0 Skelett-Modell (Arme haengen, Schaedel undurchsichtig) */
+function skelettStellen(f) {
+  ARME.forEach(function (g) { g.rotation.z = g.userData.dreh * f; });
+  if (SCHAEDEL_M) { SCHAEDEL_M.userData.gu.value = (SYS.skelett.modus === 'glas' ? 0.35 : 1) + 5 * (1 - f); SCHAEDEL_M.depthWrite = f < 0.5; }
+}
+/* Ersatz, wenn die Form des Skeletts nicht geladen werden kann */
 function skelett() {
   var kn = mat('skelett', 0xE6DCC6, { rough: 0.8, env: 0.2 });
   var sk = 'skelett';
@@ -453,7 +480,7 @@ function sdfMagen(x, y, z) {
 }
 /* Nieren aus dem Form-Baustein der Niere (organe/niere/niere-form.js; er wird mit dem Niere-Modul nachgeladen): Promise der Form, Wert null = einfacher Ersatz.
    Die Form liegt in anatomischen Achsen um die Mitte der linken Niere; die rechte Niere ist die gespiegelte linke (x -> -x), damit der Hilus zur Mitte zeigt. */
-var nierenP = null, lungenP = null, leberP = null, verdauungP = null, gehirnP = null;
+var nierenP = null, lungenP = null, leberP = null, verdauungP = null, gehirnP = null, skelettP = null;
 /* Mitte der Niere s (1 = links, -1 = rechts) */
 function nierenMitte(s) { return [s * 7.5, s > 0 ? 105 : 102.5, -6.2]; }
 function sdfNiere(s, form) {
@@ -571,7 +598,10 @@ async function organe() {
   als('rueckenmark');
   var zrd = [];
   if (gleicht) zrd.push(gform.punkt([0, -26.4, -83]), [0, 155, -2.6]);   /* beginnt am unteren Ende des Hirnstamms */
-  for (var y = 150; y >= 100; y -= 7) zrd.push([0, y, zst(y) - interp(RWT, y) - 1.0]);
+  if (ARME.length) {   /* Wirbelkanal des genauen Skeletts (Mitte zwischen Wirbelkoerper und Bogen), Ende auf Hoehe des 2. Lendenwirbels */
+    zrd = gleicht ? [gform.punkt([0, -26.4, -83])] : [];
+    [[158.8, -1.85], [156.8, -2.3], [153, -1.8], [150.8, -1.8], [147.2, -3.2], [142.3, -5.1], [137.4, -6.1], [132.1, -6.6], [127.1, -6.3], [122.4, -5.5], [116.9, -4.5], [113.1, -3.75]].forEach(function (p) { zrd.push([0, p[0], p[1]]); });
+  } else for (var y = 150; y >= 100; y -= 7) zrd.push([0, y, zst(y) - interp(RWT, y) - 1.0]);
   rohr('nerven', mat('nerven', 0xE2C25A, { rough: 0.5 }), zrd, 0.5, 40);
   /* Sinne */
   var aw = mat('sinne', 0xEDE6DA, { rough: 0.3, coat: 0.6 }), ir = mat('sinne', 0x3D6FA8, { rough: 0.3, coat: 0.5 }), pu = mat('sinne', 0x111111, { rough: 0.4 });
@@ -789,6 +819,9 @@ async function bauen() {
   /* Form des Gehirns (leichte Oberflaeche und Arterien): nicht zwingend, ohne sie gilt der Platzhalter; das Gehirn-Modell danach nur als Skript (fuer die Kamerafahrt: organ.start), ohne seine grossen Modelldaten */
   gehirnP = Kern.formLaden('gehirn').then(null, function (e) { console.warn(e && e.message || e); return null; });
   gehirnP.then(function (gf) { return gf ? Kern.organLaden('gehirn', { ohneCss: true }) : null; }).catch(function (e) { console.warn(e && e.message || e); });
+  /* Form des Skeletts (leichte Fassung der Knochen): nicht zwingend, ohne sie gilt der Ersatz; das Skelett-Modell danach nur als Skript (fuer die Kamerafahrt: organ.start) */
+  skelettP = Kern.formLaden('skelett').then(null, function (e) { console.warn(e && e.message || e); return null; });
+  skelettP.then(function (sf) { return sf ? Kern.organLaden('skelett', { ohneCss: true }) : null; }).catch(function (e) { console.warn(e && e.message || e); });
   /* Lungen-Modell danach nur als Skript nachladen (ohne Gestaltung; fuer die Kamerafahrt: organ.start); ein Fehler hier laesst den Koerper unberuehrt, die Fahrt nimmt dann den Ersatz */
   lungenP.then(function () { return Kern.organLaden('lunge', { ohneCss: true }); }).catch(function (e) { console.warn(e && e.message || e); });
   /* Leber-Modell danach nur als Skript nachladen (ohne Gestaltung; fuer die Kamerafahrt: organ.start und organ.mitte); nur wenn die Form der Leber da ist; ein Fehler hier laesst den Koerper unberuehrt, die Fahrt nimmt dann den Ersatz */
@@ -802,12 +835,16 @@ async function bauen() {
   als('haut');
   var hm = glasMat('haut', 0xE0C3A8, 0.2, 0.85, 1.7);
   hm.emissive.copy(Kern.srgb(0xE0C3A8)).multiplyScalar(0.8);   /* Eigenleuchten in Hautfarbe: liest sich vor dem dunklen Grund als Haut */
-  await sdfMesh('haut', hm, huelle, [[-44, -1, -17], [44, 179, 19]], klein ? 1.6 : 1.2, function (f) { return setLoad(0.02 + f * 0.4); });
+  await sdfMesh('haut', hm, huelle, [[-44, -1, -17], [44, 179, 22.6]], klein ? 1.6 : 1.2, function (f) { return setLoad(0.02 + f * 0.4); });
   if (abgebaut) return;
   await setLoad(0.45, 'Skelett'); if (abgebaut) return;
   LF = await lungenP; if (abgebaut) return;
   RIP_R = LF.RIP_R; RIP_YA = LF.RIP_YA; kuppel = LF.kuppel;
-  skelett();
+  var steile = null;
+  SKF = await skelettP; if (abgebaut) return;
+  if (SKF) try { steile = await SKF.leicht(); } catch (e) { console.warn(e && e.message || e); }
+  if (abgebaut) return;
+  if (steile) skelettBauen(steile); else skelett();
   await setLoad(0.58, 'Organe'); if (abgebaut) return;
   await organe(); if (abgebaut) return;
 }
@@ -1029,7 +1066,7 @@ function ansicht(theta, phi, dist, target) {
    ===================================================================== */
 /* Ankerpunkt je Struktur (x, y, z in cm; x > 0 = linke Koerperseite) */
 var ANKER = {
-  gehirn: [-3, 166, 1], schaedel: [-6.6, 168, 0], augen: [-3, 161.8, 8.4], rueckenmark: [0, 146, -6],
+  gehirn: [-3, 166, 1], schaedel: [-6.6, 168, 0], augen: [-3, 161.8, 8.4], rueckenmark: [0, 146.2, -3.9],
   schilddruese: [2.3, 145, 2.6], luftroehre: [0, 132, 0], speiseroehre: [1.5, 124, -2.5],
   herz: [3, 124, 5], herzkranz: [4.2, 121, 5], lunge: [-9, 128, 5], zwerchfell: [-8, 112, 8],
   brustkorb: [-11, 134, 9], aorta: [3.1, 128.9, 1.4], hohlvenen: [-2.2, 132, 1],
@@ -1149,6 +1186,10 @@ var DARM_MIT = ['duenndarm', 'dickdarm'];
 ZIELE.darm = { theta: 0, phi: PI / 2, ext: [32, 33], target: [0, 91.5, 3], mit: DARM_MIT };   /* Ersatz, wenn das Darm-Modul fehlt (Ganzansicht des Darms von vorn) */
 ZIELE.duenndarm = ZIELE.dickdarm = ZIELE.darm;   /* gleiches Ziel: das Darm-Modell */
 ZIELE.gehirn = { theta: -1.83, phi: 1.43, ext: [17, 15], target: [0, 166, 0] };   /* Ersatz, wenn das Gehirn-Modul fehlt (Ansicht von rechts) */
+/* Strukturen des Skelett-Modells: das ganze Skelett bleibt bei der Fahrt sichtbar */
+var SKELETT_MIT = ['schaedel', 'wirbelsaeule', 'brustkorb', 'becken', 'armknochen', 'beinknochen'];
+ZIELE.skelett = { theta: 0.35, phi: 1.47, ext: [60, 180], target: [0, 87, 0], mit: SKELETT_MIT };   /* Ersatz, wenn das Skelett-Modul fehlt */
+SKELETT_MIT.forEach(function (id) { ZIELE[id] = ZIELE.skelett; });
 var fz = null;   /* laufende Fahrt */
 function zielFuer(id, w, h) {
   var z = ZIELE[id], r = bereich(w, h), versatz = [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2];
@@ -1177,6 +1218,11 @@ function zielFuer(id, w, h) {
     var sd = da.start(w, h), dm = da.mitte;
     return { theta: sd.theta, phi: sd.phi, dist: sd.dist, target: V(sd.target[0] + dm[0], sd.target[1] + dm[1], sd.target[2] + dm[2]), versatz: sd.versatz };
   }
+  var sk = Kern.Organe && Kern.Organe.skelett;
+  if (z === ZIELE.skelett && sk && sk.start) {   /* Startansicht des Skeletts (gleiche Koordinaten wie der Koerper) */
+    var ss = sk.start(w, h);
+    return { theta: ss.theta, phi: ss.phi, dist: ss.dist, target: V(ss.target[0], ss.target[1], ss.target[2]), versatz: ss.versatz };
+  }
   var ge = Kern.Organe && Kern.Organe.gehirn;
   if (id === 'gehirn' && ge && ge.start) {   /* Startansicht des Gehirns, um seine Lage im Koerper verschoben */
     var sg = ge.start(w, h), gm = Kern.Formen.gehirn.MITTE;
@@ -1187,7 +1233,7 @@ function zielFuer(id, w, h) {
   return { theta: z.theta, phi: z.phi, dist: z.dist || distFuer(z, w, h), target: V(z.target[0], z.target[1], z.target[2]), versatz: versatz };
 }
 /* Vorheriges Detailmodell (umg.von) -> Struktur, in deren Nahbild der Koerper beim Zurueckkommen startet */
-var VON = { herz: 'herz', niere: 'nieren', nephron: 'nieren', lunge: 'lunge', alveole: 'lunge', leber: 'leber', laeppchen: 'leber', magen: 'magen', darm: 'duenndarm', gehirn: 'gehirn' };
+var VON = { herz: 'herz', niere: 'nieren', nephron: 'nieren', lunge: 'lunge', alveole: 'lunge', leber: 'leber', laeppchen: 'leber', magen: 'magen', darm: 'duenndarm', gehirn: 'gehirn', skelett: 'brustkorb' };
 /* Alles ausser der Zielstruktur zum Ausblenden vorbereiten (Hin- und Rueckfahrt); merkt die Ursprungswerte */
 function ausblendVorbereiten(id) {
   /* Material der Zielstruktur (samt Kindern) bleibt; alles andere blendet aus (Materialien sind zwischen Strukturen geteilt) */
@@ -1246,6 +1292,7 @@ function rueckEnde() {   /* Ursprungszustand wie nach einem normalen Aufbau */
   fz.ui.forEach(function (e, i) { e.style.opacity = fz.altUi[i].op; e.style.pointerEvents = fz.altUi[i].pe; });
   canvas.style.pointerEvents = '';
   labelBox.style.display = zeigeLabels ? '' : 'none'; leaderSvg.style.display = zeigeLabels ? '' : 'none';
+  if (ZIELE[fz.id] === ZIELE.skelett) skelettStellen(1);
   view.theta = fz.a.t.theta; view.phi = PI / 2; view.dist = d; view.target.copy(a0.target);
   orbit.anim = null;
   camera.setViewOffset(w, h, w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2, w, h);
@@ -1269,6 +1316,7 @@ function fahrtBild(now) {
   camera.updateProjectionMatrix();
   fz.mats.forEach(function (op, m) { m.opacity = op * f; });
   fz.ui.forEach(function (e) { e.style.opacity = String(f); });
+  if (ZIELE[fz.id] === ZIELE.skelett) skelettStellen(f);
   if (!fz.hin) { if (t >= 1) rueckEnde(); return false; }
   if (t >= 1 && !fz.fertig) { fz.fertig = true; fz.obj.forEach(function (o) { o.visible = false; }); return false; }
   return fz.fertig;   /* true erst ab dem Bild nach dem Endbild */
