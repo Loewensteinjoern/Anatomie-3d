@@ -237,16 +237,16 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/skelett/skelett.css (70 Zeilen)
 
-## organe/skelett/skelett.js (803 Zeilen) – Skelett - Knochen, Knochenarten und Regionen
+## organe/skelett/skelett.js (804 Zeilen) – Skelett - Knochen, Knochenarten und Regionen
 - 13: Inhalte (Daten, getrennt vom Code)
 - 182: Startansicht (auch für die Kamerafahrt aus dem Körper)
 - 235: 1. Modell: 227 Teile aus den Modelldaten
 - 257: 2. Zustand und Farben (Regeln der Datei: Knochenart, alle Arten, Region, Auswahl)
 - 423: 3. Üben: 10 Fragen je Runde (3 im Skelett finden, 4 Wissensfragen, 3 Knochenart zuordnen), gemischt.
 - 501: 4. Kamera: Ausschnitte, Ansichten, freier Bildbereich
-- 611: 5. Leiste (Reiter), Antippen
-- 671: 6. Beschriftung mit Führungslinien in zwei Spalten. Ausgewählter Knochen und Beispiele der Knochenart wie i…
-- 753: 7. Renderschleife, Aufbau, Abbau
+- 612: 5. Leiste (Reiter), Antippen
+- 672: 6. Beschriftung mit Führungslinien in zwei Spalten. Ausgewählter Knochen und Beispiele der Knochenart wie i…
+- 754: 7. Renderschleife, Aufbau, Abbau
 
 ## organe/verdauung/darm.css (127 Zeilen)
 

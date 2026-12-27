@@ -515,7 +515,7 @@ var kamAlt = { near: camera.near, far: camera.far };
 camera.near = 2; camera.far = 3000;   /* Handy mit offener Karte: Abstand bis ca. 1500 cm */
 var orbit = Kern.orbit(canvas, view, { minDist: 12, maxDist: 1600 });
 var festerFlug = false;   /* laufende Fahrt führt zu einem festen Ausschnitt */
-var aktiv = 0, fitDist = 0, versatz = null, vZiel = [0, 0];   /* versatz: Verschiebung des Bildes (Pixel), läuft weich zu vZiel */
+var flugZiel = null, aktiv = 0, fitDist = 0, versatz = null, vZiel = [0, 0];   /* versatz: Verschiebung des Bildes (Pixel), läuft weich zu vZiel */
 function kartenRand(w) {
   var k = $('scard').classList.contains('show') ? $('scard') : $('info').classList.contains('show') ? $('info') : null;
   if (!k) return 0;
@@ -526,7 +526,7 @@ function distFuer(ext, w, h) { return abstandFuer(ext, bereich(w, h), camera.fov
 function fern() { return Math.abs(view.dist - fitDist) < 1; }
 function flug(theta, phi, dist, target, ms) {
   var dth = theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI;   /* kürzester Weg beim Drehen */
-  festerFlug = false;
+  festerFlug = false; flugZiel = { dist: dist, target: target };
   orbit.anim = Kern.fahrt(view, { theta: view.theta + dth, phi: phi, dist: dist, target: target }, ms || 800);
   lv++;
 }
@@ -556,7 +556,8 @@ function zuKnochen(liste, opt) {
 document.querySelectorAll('#tools [data-view]').forEach(function (b) {
   b.onclick = function () {
     var a = { vorn: [0, 86], seite: [90, 86], hinten: [180, 86], oben: [0, 10] }[b.dataset.view]; setSpin(false);
-    flug(a[0] * DEG, a[1] * DEG, Math.max(view.dist, 40), view.target.clone(), 900);
+    var z = orbit.anim && flugZiel ? flugZiel : view;   /* Fahrt läuft noch: ihr Ziel behalten, nicht den Zwischenstand */
+    flug(a[0] * DEG, a[1] * DEG, Math.max(z.dist, 40), z.target.clone(), 900);
   };
 });
 /* freier Bereich hat sich geändert (Karte auf oder zu): Bild verschieben und, wenn ein fester Ausschnitt ruht, den Abstand anpassen */
