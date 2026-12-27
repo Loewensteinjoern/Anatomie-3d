@@ -66,7 +66,7 @@ App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knoch
 
 ## `organe/skelett/skelett-form.js`, `organe/skelett/skelett-daten.js`
 
-Erzeugt mit `tools/skelett/erzeugen.js` aus Jörns Datei. `skelett-form.js`: Umrechnung der Achsen, Entpacken, Drehung der Arme im Körper (`ARM`) und eine leichte Fassung (ca. 60 000 Dreiecke) für den Körper; nur die Zeilen `KOERPER_META`/`KOERPER_DATEN` sind erzeugt. `skelett-daten.js` (1,6 MB, nie lesen): volle Auflösung, wird erst beim Öffnen des Skeletts geladen (Form `skelettdaten`). Fehlt die Form, zeigt der Körper sein altes einfaches Skelett.
+Erzeugt mit `tools/skelett/erzeugen.js` aus Jörns Datei; ersetzt werden die Hüftbeine (eigene Form, `tools/skelett/becken.js`), ergänzt Schambeinfuge und Stege zu lose schwebenden Teilen. `skelett-form.js`: Umrechnung der Achsen, Entpacken, Drehung der Arme im Körper (`ARM`) und eine leichte Fassung (ca. 60 000 Dreiecke) für den Körper; nur die Zeilen `KOERPER_META`/`KOERPER_DATEN` sind erzeugt. `skelett-daten.js` (1,6 MB, nie lesen): volle Auflösung, wird erst beim Öffnen des Skeletts geladen (Form `skelettdaten`). Fehlt die Form, zeigt der Körper sein altes einfaches Skelett.
 
 ## `organe/gehirn/gehirn.js`, `organe/gehirn/gehirn.css`
 
