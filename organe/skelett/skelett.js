@@ -1,6 +1,6 @@
 /* =====================================================================
    Skelett - Knochen, Knochenarten und Regionen
-   App-Code zur Adresse #skelett, übernommen aus Jörns Einzeldatei skelett-knochenarten.html (Version 2.0): 228 Teile (180 Knochen, 48 Knorpel und Bandscheiben; die Schambeinfuge ist ergänzt, Lücken im Knochen sind geschlossen),
+   App-Code zur Adresse #skelett, übernommen aus Jörns Einzeldatei skelett-knochenarten.html (Version 2.0): 228 Teile (180 Knochen, 48 Knorpel und Bandscheiben; Hüftbeine und Schambeinfuge aus tools/skelett/becken.js und erzeugen.js),
    sechs Knochenarten, Körperregionen, Üben (10 Fragen je Runde). Texte aus der Datei wörtlich, neue Texte von Jörn freigegeben: docs/freigaben/skelett-1-texte.md.
    Der Knochenaufbau (Lupe der Datei) und die Gelenke folgen in eigenen Schritten; die Felder lupe und ex der Knochenarten sind dafür schon da.
    Koordinaten wie im Körper (cm, Fußsohle bei y = 0): organ.start liefert dem Körper die Startansicht für die Kamerafahrt. Modelldaten: Kern.Formen.skelettdaten

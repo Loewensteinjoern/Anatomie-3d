@@ -1,7 +1,7 @@
 /* ==========================================================================
    Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
    Kein Teil der App. Liest die eingebetteten Daten (Script-Elemente "m-skel" und "d-skel") und schreibt
-     organe/skelett/skelett-daten.js  volle Auflösung für das Detailmodell (Daten übernommen, dazu Schambeinfuge und Stege)
+     organe/skelett/skelett-daten.js  volle Auflösung für das Detailmodell (Daten übernommen, dazu eigenes Hüftbein, Schambeinfuge und Stege)
      organe/skelett/skelett-form.js   leichte Fassung für den Körper (KOERPER_META, KOERPER_DATEN), je Knochen vereinfacht
    Aufruf: NODE_PATH=<ordner>/node_modules node tools/skelett/erzeugen.js <skelett-knochenarten.html>
    Braucht das npm-Paket meshoptimizer 0.22.0 (MIT, nur Werkzeug, nicht in der App).
@@ -9,6 +9,8 @@
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { MeshoptSimplifier } = require('meshoptimizer');
+const { hueftbein } = require('./becken.js');
+const HUEFTE = 6500;   /* Dreiecke des Hüftbeins im Detailmodell (wie in der Datei) */
 const ZIEL = path.join(__dirname, '..', '..', 'organe', 'skelett');
 const ANTEIL = 0.34;   /* Anteil der Dreiecke, der im Körper bleibt */
 
@@ -18,7 +20,7 @@ const STRUKTUR = { 'Schädel': 'schaedel', 'Wirbelsaeule': 'wirbelsaeule', 'Brus
 
 /* Schambeinfuge: fehlt in Jörns Datei (dort bleibt vorn zwischen den Schambeinen 1 cm frei) und wird hier ergänzt.
    Abgerundete Scheibe aus Faserknorpel; ihre Seiten stecken in den beiden Hüftbeinen. Maße in cm in den Koordinaten der Datei. */
-const FUGE = { mitte: [0, -8.05, 88.75], halb: [1.05, 0.82, 1.95], ringe: 14, teile: 28 };
+const FUGE = { mitte: [0, -8.05, 88.75], halb: [0.5, 0.72, 1.95], ringe: 14, teile: 28 };
 function schambeinfuge() {
   const P = [], I = [], n = FUGE.ringe, m = FUGE.teile, e = 0.5;   /* e < 1: kantiger als ein Ellipsoid */
   const pot = function (w) { return Math.sign(w) * Math.pow(Math.abs(w), e); };
@@ -36,9 +38,8 @@ function schambeinfuge() {
   return { P: P, I: I };
 }
 /* Stege: In Jörns Datei schweben einzelne Teile eines Knochens frei (Gelenkfortsätze, Sitzbeinstachel, Außenknöchel, Steißbein, Zähne),
-   der untere Schambeinast endet 1,8 cm vor dem Sitzbein, kleiner Rollhügel und Höcker des 5. Mittelfußknochens hängen nur an einem dünnen Hals. Kurze Rohre, deren Enden im Knochen stecken, schließen diese Lücken. */
+   kleiner Rollhügel und Höcker des 5. Mittelfußknochens hängen nur an einem dünnen Hals. Kurze Rohre, deren Enden im Knochen stecken, schließen diese Lücken. */
 const FEST = {   /* [x, y, z, Radius] der linken Seite; rechts gespiegelt */
-  hueftbein: [[4.1, -4, 84.47, 0.3], [4.35, -3.5, 84.2, 0.55], [4.68, -2.75, 83.97, 0.74], [5.05, -1.8, 83.87, 0.82], [5.5, -0.7, 83.95, 0.92], [5.95, 0.4, 84.2, 1], [6.2, 1.1, 84.5, 0.6]],
   oberschenkel: [[11, 0.35, 87.4, 0.45], [11.5, 0, 87.1, 0.85], [12.2, -0.5, 86.2, 1.1], [12.7, -0.9, 84.6, 0.95], [12.8, -1, 83, 0.5]],   /* kleiner Rollhügel */
   mittelfuss_5: [[13.4, -4.5, 1.8, 0.25], [13.05, -4.65, 1.9, 0.42], [12.6, -5, 2, 0.45], [12.4, -5.7, 2.1, 0.3]]
 };
@@ -118,8 +119,21 @@ function zusammensetzen(meta, T) {
   const u16 = function (k) { return Buffer.from(Uint16Array.from(T.flatMap(function (t) { return t[k]; })).buffer); };
   return Buffer.concat([u16('q'), Buffer.from(T.flatMap(function (t) { return t.f; })), Buffer.alloc(meta.nv * 7 % 2), u16('I')]);
 }
+/* Hüftbein der Datei durch die eigene Form ersetzen (becken.js), rechts gespiegelt */
+function huefte(meta, t) {
+  const g = hueftbein(), s = t.def.id.slice(-1) === 'r' ? -1 : 1, neu = new Map(), P = [], I = [];
+  MeshoptSimplifier.simplify(Uint32Array.from(g.I), Float32Array.from(g.P), 3, HUEFTE * 3, 1, [])[0].forEach(function (v) {
+    if (!neu.has(v)) { neu.set(v, P.length / 3); P.push(s * g.P[v * 3], g.P[v * 3 + 1], g.P[v * 3 + 2]); }
+    I.push(neu.get(v));
+  });
+  if (s < 0) for (let i = 0; i < I.length; i += 3) { const a = I[i]; I[i] = I[i + 1]; I[i + 1] = a; }
+  t.q = []; t.f = []; t.I = []; t.def.lo = [1e3, 1e3, 1e3]; t.def.hi = [-1e3, -1e3, -1e3];
+  anfuegen(meta, t, { P: P, I: I });
+}
 function ergaenzen(meta, roh) {
-  const T = zerlegen(meta, roh), sp = [0, 1, 2].map(function (j) { return (meta.hi[j] - meta.lo[j]) / 65535; });
+  const T = zerlegen(meta, roh);
+  T.forEach(function (t) { if (/^hueftbein_/.test(t.def.id)) huefte(meta, t); });
+  const sp = [0, 1, 2].map(function (j) { return (meta.hi[j] - meta.lo[j]) / 65535; });
   T.forEach(function (t) {
     const f = FEST[t.def.id.slice(0, -2)], s = t.def.id.slice(-1) === 'r' ? -1 : 1, P = t.q.map(function (w, i) { return meta.lo[i % 3] + w * sp[i % 3]; }), S = stege(P, t.I);
     if (f) anfuegen(meta, t, rohr(f.map(function (p) { return [s * p[0], p[1], p[2], p[3]]; })));
