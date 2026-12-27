@@ -11,7 +11,7 @@ Vorlage: Jörns Datei `skelett-knochenarten.html` (nicht im Repository; Jörn l�
 
 ## Technik
 
-- Daten: `tools/skelett/erzeugen.js` (mit Schambeinfuge).
+- Daten: `tools/skelett/erzeugen.js` (ergänzt Fuge, Stege).
 - `skelett.js`: Felder `lupe` und `ex` der Knochenarten sind für PR 2 schon da; Wissensfragen (`MCQ`) nur vier von zwölf.
 - Körper: `skelettBauen`, `skelettStellen` (Arme und Schädel bei der Kamerafahrt), Rückenmark folgt dem Wirbelkanal, Hülle an Kopf, Händen, Schulterblättern, Beinen und Füßen angepasst.
 

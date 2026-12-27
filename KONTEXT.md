@@ -333,7 +333,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 ## tools/nachweis.js (374 Zeilen) – Nachweis: Atmungs-Schema der App gegen das Original-Modell
 - 196: Alveole: Schema des Gasaustauschs gegen das Original-Modell
 
-## tools/skelett/erzeugen.js (95 Zeilen) – Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
+## tools/skelett/erzeugen.js (180 Zeilen) – Skelett: Modelldaten aus Jörns Skelett-Datei (skelett-knochenarten.html, Version 2.0) erzeugen
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
