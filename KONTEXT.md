@@ -4,13 +4,13 @@ Erzeugt mit `node tools/kontext.js` – nicht von Hand ändern. Abschnitte je Da
 Gebrauch: `grep -n -A40 "^## organe/leber/leber.js" KONTEXT.md`, dann im Code nur den Abschnitt lesen (`Read` mit `offset`/`limit`, ca. 100–200 Zeilen).
 Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `grep`).
 
-## sw.js (66 Zeilen) – Gemeinsamer Kern - Service Worker: Offline-Speicher der App
+## sw.js (67 Zeilen) – Gemeinsamer Kern - Service Worker: Offline-Speicher der App
 
 ## core/ar.js (224 Zeilen) – Gemeinsamer Kern - AR: WebXR-Sitzung (Android), USDZ-Erzeugung und AR Quick Look (iPhone/iPad)
 
 ## core/atlas.css (42 Zeilen)
 
-## core/atlas.js (135 Zeilen) – Gemeinsamer Kern - Atlas: Adresssteuerung der Rahmenseite index.html
+## core/atlas.js (139 Zeilen) – Gemeinsamer Kern - Atlas: Adresssteuerung der Rahmenseite index.html
 
 ## core/export.js (306 Zeilen) – Gemeinsamer Kern - Export: STL (3D-Druck, im ZIP), GLB (statisch) und
 
@@ -355,11 +355,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2455 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+## tools/vergleich.js (2489 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
 - 174: 1. Im Browser (vor allen Skripten der Seite)
 - 368: 2. Abläufe je Modell
-- 2093: 3. Aufnehmen
-- 2277: 4. Vergleichen
-- 2439: 5. Aufruf
+- 2127: 3. Aufnehmen
+- 2311: 4. Vergleichen
+- 2473: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)
