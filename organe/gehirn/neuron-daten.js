@@ -191,7 +191,7 @@ Kern.form('neuron', {
     { karte: 'Batrachotoxin', art: 'bad', text: 'Gift aus der Haut des Schrecklichen Pfeilgiftfroschs (Phyllobates terribilis) aus Kolumbien. Es wirkt an den Natriumkanälen von Nerven- und Muskelzellen. Im Körper ist die Wirkung nicht umkehrbar – im Modell kannst du das Gift zum Üben wieder ausschalten.' }
   ],
   verstanden: [
-    { karte: 'Modellbild', art: 'warn', text: 'Schaufelrad und Blitze sind Bilder, keine echten Teile der Zelle. Sie zeigen, wo Energie aus dem Ionengefälle freigesetzt wird.' }
+    { karte: 'Modellbild', art: 'warn', text: 'Schaufelrad und Blitze sind Bilder, keine echten Teile der Zelle. Sie zeigen, wo Energie aus dem Ionengefälle freigesetzt wird. Im Endknöpfchen zeigen die Blitze das ankommende Signal.' }
   ],
   /* id, Frage q, Hilfen h1 und h2, show: Knopf und Voreinstellung */
   fragen: [
