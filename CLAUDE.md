@@ -13,6 +13,7 @@ Jörn möchte geduzt werden. Zielgruppe der App: Pflege und Gesundheitsberufe.
 ## Vorgehen (wie bei der Leber, von Jörn so gewünscht)
 
 - Jörn zuerst fragen: Fragen mit Optionen, Empfehlung zuerst, in Runden (Grundsätzliches, dann vor jedem PR Einzelheiten und Texte). Alle Texte entwirft Claude, legt sie wörtlich zur Freigabe vor; freigegebene Texte unverändert übernehmen; spätere Textänderungen nur mit Jörns Zustimmung. Zielgruppe Pflege und Gesundheitsberufe.
+- Alle Krankheitsbilder eines Organs stehen gesammelt in einem Reiter „Krankheiten“ (Jörn, Dezember 2026). Braucht eines eine eigene Ansicht, öffnet es sich von dort (Vorbild: Gehirn → Parkinson).
 - Planen und Prüfen im Hauptgespräch; Umsetzung durch den Executor (Subagent `executor`) mit genauen Aufträgen (Dateien, Vorbilder, wörtliche Texte aus der freigegebenen Datei, Regeln, Prüfung mit Bildern im Scratchpad, Bericht). Der Executor bricht ab und berichtet, statt zu improvisieren. Er ändert `executor.md` und `PLAN.md` nicht; die pflegt Claude im Hauptgespräch.
 - Commit, Push und PR macht Claude selbst; ein PR je Schritt nach `main`; Zwischenstände dürfen auf den Arbeitszweig; PR erst nach vollständiger Prüfung. Erst weiterpushen, wenn klar ist, dass Jörn den PR noch nicht gemergt hat (bei PR #43 kam eine Korrektur nach dem Merge nicht mehr nach `main` und musste in PR C nachgezogen werden).
 

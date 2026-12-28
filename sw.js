@@ -8,7 +8,7 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = '2b2db557337c';
+var VERSION = 'a615ee3f784f';
 var SPEICHER = 'anatomie-' + VERSION;
 
 /* Dateien der App (relativ zum Ordner von sw.js) */
@@ -20,7 +20,7 @@ var DATEIEN = [
   'vendor/three.min.js', 'vendor/GLTFExporter.js',
   'organe/koerper/koerper.js', 'organe/koerper/koerper.css',
   'organe/herz/herz.js', 'organe/herz/herz.css',
-  'organe/gehirn/gehirn-form.js', 'organe/gehirn/gehirn-daten.js', 'organe/gehirn/gehirn.js', 'organe/gehirn/gehirn.css', 'organe/gehirn/neuron-daten.js', 'organe/gehirn/neuron-schema.js', 'organe/gehirn/neuron.js', 'organe/gehirn/neuron.css',
+  'organe/gehirn/gehirn-form.js', 'organe/gehirn/gehirn-daten.js', 'organe/gehirn/gehirn.js', 'organe/gehirn/gehirn.css', 'organe/gehirn/neuron-daten.js', 'organe/gehirn/neuron-schema.js', 'organe/gehirn/neuron.js', 'organe/gehirn/neuron.css', 'organe/gehirn/parkinson-daten.js', 'organe/gehirn/parkinson.js', 'organe/gehirn/parkinson.css',
   'organe/skelett/skelett-form.js', 'organe/skelett/skelett-daten.js', 'organe/skelett/skelett.js', 'organe/skelett/skelett.css',
   'organe/leber/leber-form.js', 'organe/leber/leber.js', 'organe/leber/leber.css', 'organe/leber/laeppchen.js', 'organe/leber/laeppchen.css',
   'organe/verdauung/verdauung-form.js', 'organe/verdauung/magen.js', 'organe/verdauung/magen.css', 'organe/verdauung/darm.js', 'organe/verdauung/darm.css', 'organe/verdauung/zotte.js', 'organe/verdauung/zotte.css',

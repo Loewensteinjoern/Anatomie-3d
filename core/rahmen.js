@@ -34,6 +34,7 @@ var Kern = window.Kern = window.Kern || {};
     laeppchen: { titel: 'Leberl\u00e4ppchen', seitentitel: 'Leberl\u00e4ppchen \u2013 Sinusoide, Leberzellen und Galle', skript: 'organe/leber/laeppchen.js', css: 'organe/leber/laeppchen.css', adresse: 'leber/laeppchen' },
     gehirn: { titel: 'Gehirn', seitentitel: 'Gehirn \u2013 Aufbau, Blutversorgung und Schlaganfall', skript: 'organe/gehirn/gehirn.js', css: 'organe/gehirn/gehirn.css' },
     neuron: { titel: 'Neuron', seitentitel: 'Neuron \u2013 Nervenzelle und Erregungsleitung', skript: 'organe/gehirn/neuron.js', css: 'organe/gehirn/neuron.css', adresse: 'gehirn/neuron' },
+    parkinson: { titel: 'Parkinson', seitentitel: 'Parkinson \u2013 Gehirn, Nervenzellen und Mensch', skript: 'organe/gehirn/parkinson.js', css: 'organe/gehirn/parkinson.css', adresse: 'gehirn/parkinson' },
     skelett: { titel: 'Skelett', seitentitel: 'Skelett \u2013 Knochen und Knochenarten', skript: 'organe/skelett/skelett.js', css: 'organe/skelett/skelett.css' },
     koerper: { titel: 'K\u00f6rper', seitentitel: 'K\u00f6rper \u2013 Organe und Organsysteme', skript: 'organe/koerper/koerper.js', css: 'organe/koerper/koerper.css' }
   };
@@ -86,6 +87,7 @@ var Kern = window.Kern = window.Kern || {};
     verdauung: { titel: 'Verdauung', form: 'organe/verdauung/verdauung-form.js' },
     gehirn: { titel: 'Gehirn', form: 'organe/gehirn/gehirn-form.js' },
     neuron: { titel: 'Neuron (Texte)', form: 'organe/gehirn/neuron-daten.js' },
+    parkinson: { titel: 'Parkinson (Texte)', form: 'organe/gehirn/parkinson-daten.js' },
     neuronschema: { titel: 'Neuron (Schema)', form: 'organe/gehirn/neuron-schema.js' },
     skelett: { titel: 'Skelett', form: 'organe/skelett/skelett-form.js' },
     skelettdaten: { titel: 'Skelett (Modelldaten)', form: 'organe/skelett/skelett-daten.js' },   /* gross: erst beim Oeffnen des Skeletts */
