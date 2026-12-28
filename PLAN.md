@@ -8,7 +8,7 @@ Erledigtes, Bauplan-Tabelle, Ebenen und Architektur: `docs/plan-archiv.md` (nur 
 
 | Organ | Adresse | Stand |
 |---|---|---|
-| Körper | `index.html` | Atlas mit Organsystemen, Kamerafahrten, AR, offline |
+| Körper | `index.html` | Atlas mit Organsystemen, Kamerafahrten, AR, offline; davor Startbildschirm „Löwenstein Education“ (`start/`) |
 | Herz | `#herz` | Bauplan komplett; Form noch über `organ.form` in `herz.js` |
 | Niere mit Nephron | `#niere`, `#niere/nephron` | Bauplan komplett |
 | Lunge mit Alveole | `#lunge`, `#lunge/alveole` | Bauplan komplett |
