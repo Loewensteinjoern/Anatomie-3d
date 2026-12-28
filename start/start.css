@@ -1,15 +1,15 @@
-/* Startbildschirm "Löwenstein Education" (Version 3.10), siehe start/start.js.
+/* Startbildschirm "Leolith" (Version 3.11), siehe start/start.js.
    Liegt ueber allem, auch ueber Ladeanzeige und Update-Hinweis. */
 #le-intro{position:fixed;font-family:var(--sans);inset:0;z-index:2147483000;background:radial-gradient(ellipse at 50% 40%,#03171f 0%,#020c12 45%,#01070b 100%);overflow:hidden;cursor:pointer;touch-action:none;opacity:1;transition:opacity .55s ease-in;-webkit-tap-highlight-color:transparent}
 #le-intro.le-weg{opacity:0;pointer-events:none}
 #le-szene{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
-#le-marke{position:absolute;left:50%;bottom:7%;width:min(52vw,50vh,440px);transform:translateX(-50%)}
+#le-marke{position:absolute;left:50%;bottom:5.5%;width:min(62vw,55vh,460px);transform:translateX(-50%)}
 #le-marke svg{display:block;width:100%;height:auto;overflow:visible}
 #le-marke g{fill:none;stroke-linecap:round;stroke-linejoin:round}#le-marke g path{visibility:hidden}
 #le-marke [class^=le-hof]{stroke:#37b4e6;opacity:.045}.le-hofd{stroke-width:27}.le-hofc{stroke-width:20}.le-hofb{stroke-width:14}.le-hofa{stroke-width:9}.le-linie{stroke:#dff6fe;stroke-width:4.6}.le-linie .le-punkt{stroke-width:7}
 .le-spitze{fill:#fff;opacity:0}#le-marke .le-zwei{fill:#8fc9dc;opacity:0}
 .le-nurname #le-marke{bottom:auto;top:50%;transform:translate(-50%,-50%)}
-@media (max-aspect-ratio:4/5){#le-marke{bottom:17.5%}}
+@media (max-aspect-ratio:4/5){#le-marke{bottom:14%;width:min(84vw,460px)}}
 @media (prefers-reduced-motion:reduce){#le-intro,#le-szene{transition-duration:.01s}}
 /* Knopf zum Ueberspringen: unauffaellig, fuer Finger gross genug */
 #le-weiter{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border:1px solid rgba(143,201,220,.28);border-radius:22px;background:rgba(3,23,31,.55);color:#8fc9dc;font-size:13px;font-weight:500;letter-spacing:0;opacity:0;transition:opacity .4s}
