@@ -8,13 +8,14 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = '2b2db557337c';
+var VERSION = '592206c79771';
 var SPEICHER = 'anatomie-' + VERSION;
 
 /* Dateien der App (relativ zum Ordner von sw.js) */
 var DATEIEN = [
   './', 'index.html', 'nephron.html', 'atlas.html', 'app.webmanifest',
   'icons/symbol-180.png', 'icons/symbol-192.png', 'icons/symbol-512.png', 'icons/symbol-maskable-512.png',
+  'start/start.css', 'start/start.js', 'start/start-daten.js',
   'core/kern.css', 'core/atlas.css',
   'core/kern.js', 'core/rahmen.js', 'core/export.js', 'core/ar.js', 'core/szenarien.js', 'core/sdf.js', 'core/atlas.js', 'core/offline.js',
   'vendor/three.min.js', 'vendor/GLTFExporter.js',

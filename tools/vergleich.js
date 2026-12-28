@@ -2032,6 +2032,40 @@ MODELLE.atlas.kontexte['update-handy'] = { opt: HANDY, braucht: 'sw.js', bereit:
   t.erg.updateHandy = { schritte: s, ok };
   process.stdout.write('  update-handy: ' + (ok ? 'Hinweis sichtbar und im Bild' : 'ABWEICHUNG ' + JSON.stringify(s)) + '\n');
 } };
+/* Kontexte start, start-handy: Startbildschirm (start/start.js). Er zeigt sich in automatischen Pruefungen sonst nicht (navigator.webdriver);
+   hier gibt sich die Seite als normaler Besuch aus. Bilder: Sprung, Schriftzug, App danach. Geprueft wird: Die App baut erst nach dem Schriftzug auf,
+   der Startbildschirm geht von selbst zu, beim Neuladen kommt er nicht, „Überspringen“ und Taste fuehren sofort in die App (auch bei #herz). */
+const initMensch = () => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); };
+const START_DA = () => !!document.getElementById('le-intro');
+const START_BEREIT = () => { const e = document.getElementById('le-intro'); return !!e && e.getAttribute('data-bereit') === '1'; };
+async function startPruefen(t, kurz) {
+  const s = {};
+  await t.gehe('index.html'); await echtWarten(t, START_BEREIT, 'Startbildschirm');
+  await t.weiter(3000); await t.bild('sprung');
+  await t.weiter(4000);
+  s.appWartet = await t.js(() => !(window.KoerperApp && window.KoerperApp.ready) && !!Kern.Start);
+  await t.weiter(1000); await t.bild('schriftzug');
+  await t.warteAuf(ATLAS_BEREIT('koerper'), 'koerper');
+  await t.warteAuf(() => !document.getElementById('le-intro'));
+  s.organFertig = await t.js(ATLAS_BEREIT('koerper')) === true;
+  await t.weiter(1500); await t.bild('app');
+  if (!kurz) {
+    await t.neuLaden(); s.neuladenOhne = !(await t.js(START_DA)); await KOERPER_BEREIT(t);
+    await t.gehe('index.html#herz'); await echtWarten(t, START_BEREIT, 'Startbildschirm');
+    await t.weiter(1500); await t.klick('#le-weiter'); await t.weiter(700);
+    s.knopf = !(await t.js(START_DA));
+    await t.warteAuf(ATLAS_BEREIT('herz'), 'herz'); s.herz = true;
+    await t.gehe('index.html'); await echtWarten(t, START_BEREIT, 'Startbildschirm');
+    await t.weiter(500); await t.taste('Escape'); await t.weiter(700);
+    s.taste = !(await t.js(START_DA));
+    await KOERPER_BEREIT(t);
+  }
+  const ok = Object.values(s).every((v) => v === true);
+  t.erg[kurz ? 'startHandy' : 'start'] = { schritte: s, ok };
+  process.stdout.write('  ' + t.kname + ': ' + (ok ? 'alle Schritte in Ordnung' : 'ABWEICHUNG ' + JSON.stringify(s)) + '\n');
+}
+MODELLE.atlas.kontexte.start = { opt: DESKTOP, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch], ablauf: (t) => startPruefen(t) };
+MODELLE.atlas.kontexte['start-handy'] = { opt: HANDY, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch], ablauf: (t) => startPruefen(t, true) };
 /* Kontext offline-datei: per file:// keine Anmeldung, kein Hinweis, keine Konsolenfehler (die Konsole wird aufgezeichnet) */
 MODELLE.atlas.kontexte['offline-datei'] = { opt: DESKTOP, lokal: true, bereit: ATLAS_BEREIT('koerper'), async ablauf(t) {
   await t.weiter(500);
@@ -2322,7 +2356,7 @@ async function vergleichen(va, vb) {
       else if (a.weiterleitung && a.weiterleitung[k] && JSON.stringify(a.weiterleitung[k].ziele) !== JSON.stringify(w.ziele)) probleme.push(m + ' Weiterleitung ' + k + ': Ziele anders');
       else ok.push(m + ' Weiterleitung ' + k + ': Ziele stimmen');
     }
-    for (const [k, tx] of [['offline', 'Offline'], ['update', 'Update'], ['updateHandy', 'Update (Handy)'], ['offlineDatei', 'Offline (file://)']]) {
+    for (const [k, tx] of [['offline', 'Offline'], ['update', 'Update'], ['updateHandy', 'Update (Handy)'], ['offlineDatei', 'Offline (file://)'], ['start', 'Startbildschirm'], ['startHandy', 'Startbildschirm (Handy)']]) {
       if (!b[k]) continue;
       if (!b[k].ok) probleme.push(m + ' ' + tx + ': ' + JSON.stringify(b[k]));
       else ok.push(m + ' ' + tx + ': in Ordnung');
