@@ -9,7 +9,7 @@ Alle Texte stammen wörtlich aus Jörns Datei `parkinson-modell.html` (Version 2
 - Gehirn, Reiter „Krankheiten“, neuer Satz „Wählt das Krankheitsbild. Parkinson öffnet eine eigene Ansicht mit Gehirn, Nervenzellen und Mensch.“
 - Bild, nicht Text: Schaufelrad der Axon-Lupe mit geraden Schaufeln (Vorgabe von Jörn, wie beim Neuron)
 
-## Neu, Freigabe durch Jörn offen (im Pull Request genannt)
+## Neu, von Jörn freigegeben (28. Dezember 2026)
 
 - Gehirn, Reiter „Krankheiten“: Überschrift „Krankheitsbild“, Knöpfe „Schlaganfall“ und „Parkinson“
 - Gehirn: In fünf Hinweisen steht „im Reiter „Krankheiten““ statt „im Reiter „Schlaganfall““.
