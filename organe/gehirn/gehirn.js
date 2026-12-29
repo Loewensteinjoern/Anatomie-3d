@@ -852,6 +852,9 @@ var REITER = `<div class="gpane" id="tabAnsicht" hidden>
   <div class="blk"><button id="reset" style="width:100%">Ansicht zurücksetzen</button></div>
 </div>
 <div class="gpane" id="tabSA" hidden>
+  <div class="blk"><h4>Krankheitsbild</h4><p class="s">Wählt das Krankheitsbild. Parkinson öffnet eine eigene Ansicht mit Gehirn, Nervenzellen und Mensch.</p>
+    <div class="seg" id="krankheit"><button data-v="schlaganfall" aria-pressed="true">Schlaganfall</button><button data-v="parkinson" aria-pressed="false">Parkinson</button></div>
+  </div>
   <div class="task" id="aufgabeAktiv" hidden><p id="aufgBanner"></p><button id="pruefen2">Prüfen</button><p class="erg" id="aufgErg2" hidden></p></div>
   <div class="blk"><h4>1. Ereignis wählen</h4><p class="s">Wählt, was im Gefäß passiert. Danach eine Arterie im Modell antippen.</p>
     <div class="seg"><button id="wVerschluss" aria-pressed="false">Verschluss (Infarkt)</button><button id="wBlutung" aria-pressed="false">Blutung</button></div>
@@ -909,7 +912,7 @@ var REITER = `<div class="gpane" id="tabAnsicht" hidden>
   <div id="prophylaxe" class="s"></div>
 </div>
 <div class="gpane" id="tabAufg" hidden>
-  <p class="s">Aufgabe wählen, im Reiter „Schlaganfall“ das passende Ereignis auslösen, dann „Prüfen“.</p>
+  <p class="s">Aufgabe wählen, im Reiter „Krankheiten“ das passende Ereignis auslösen, dann „Prüfen“.</p>
   <div class="liste" id="aufgListe"></div>
   <div class="kasten" id="aufgKarte" hidden style="margin-top:12px">
     <b id="aufgTitel"></b>
@@ -924,7 +927,7 @@ var REITER = `<div class="gpane" id="tabAnsicht" hidden>
   <p><b>Infos:</b> auf eine Stelle tippen. Die Karte zeigt Name, Aufgabe, Ausfälle bei Schädigung und die versorgende Arterie.</p>
   <p><b>Puzzle:</b> „Auseinander“ wählen und die Teile nacheinander antippen, bis das Gehirn wieder vollständig ist.</p>
   <p><b>Schnitt:</b> Die Schnittfläche zeigt graue Substanz (Rinde, Kerne), weiße Substanz (Mark) und die Kerne in Lehrfarben: Thalamus grün, Putamen orange, Pallidum hellorange, Nucleus caudatus violett, Capsula interna gelb, Hippocampus rosa.</p>
-  <p><b>Schlaganfall:</b> Im Reiter „Schlaganfall“ Verschluss oder Blutung wählen und eine Arterie antippen. Mit „Start“ läuft der Zeitraffer: Violett ist das bedrohte Gewebe (Penumbra), schwarz das abgestorbene. Je weiter am Anfang eines Gefäßes der Verschluss sitzt, desto größer das Gebiet. Der Befund zeigt die Ausfälle und den Verlauf. Für Gefäße an der Innenfläche die andere Hirnhälfte ausblenden, für die Gefäße der Hirnbasis das Modell von unten ansehen.</p>
+  <p><b>Schlaganfall:</b> Im Reiter „Krankheiten“ Verschluss oder Blutung wählen und eine Arterie antippen. Mit „Start“ läuft der Zeitraffer: Violett ist das bedrohte Gewebe (Penumbra), schwarz das abgestorbene. Je weiter am Anfang eines Gefäßes der Verschluss sitzt, desto größer das Gebiet. Der Befund zeigt die Ausfälle und den Verlauf. Für Gefäße an der Innenfläche die andere Hirnhälfte ausblenden, für die Gefäße der Hirnbasis das Modell von unten ansehen.</p>
   <p><b>Zeit ist Hirn:</b> Die Zeiten im Zeitraffer sind vereinfachte Richtwerte. Beim echten Menschen hängt das Absterben stark von den Umgehungskreisläufen ab.</p>
   <p class="muted">Lernmodell für die Pflegeausbildung, kein Medizinprodukt. Gefäßverläufe und Versorgungsgebiete sind vereinfacht; bei echten Menschen gibt es viele Varianten.</p>
 </div>`;
@@ -1105,7 +1108,7 @@ var MARKUP = `<div id="title">
 <div class="tabs" id="reiter"></div>
 <div class="gpane" id="tabStrukturen"></div>
 @@REITER@@
-<div class="gpane" id="tabBefund" hidden><p class="s">Zuerst im Reiter „Schlaganfall“ einen Verschluss oder eine Blutung auslösen.</p></div>
+<div class="gpane" id="tabBefund" hidden><p class="s">Zuerst im Reiter „Krankheiten“ einen Verschluss oder eine Blutung auslösen.</p></div>
 </div>
 
 <div class="panel" id="befund" hidden aria-label="Befund"></div>
@@ -1733,7 +1736,7 @@ var MASSNAHMEN = {
   }
 };
 function massnahme(m) {
-  $('thErkl').textContent = d ? THERAPIE[m] : 'Zuerst im Reiter „Schlaganfall“ einen Verschluss oder eine Blutung auslösen.';
+  $('thErkl').textContent = d ? THERAPIE[m] : 'Zuerst im Reiter „Krankheiten“ einen Verschluss oder eine Blutung auslösen.';
   if (!d) return;
   MASSNAHMEN[m]();
   if (schmal()) { var l = d.log[d.log.length - 1]; $('thErkl').textContent += ' ▸ ' + uhrText(l.t) + ': ' + l.text; }   /* Handy: der Verlauf steht in einem anderen Reiter */
@@ -1806,7 +1809,7 @@ function pruefWerte() {
     gebiet: function (t, s) { return Array.from(d.isch).some(function (i) { var a = META.arteries[i]; return a.terr === t && (a.side === s || a.side === 'M'); }); } };
 }
 function pruefen() {
-  var e = !aufgabe ? { ok: false, text: 'Wähle zuerst eine Aufgabe.' } : d ? aufgabe.check(pruefWerte()) : { ok: false, text: 'Löse zuerst im Reiter „Schlaganfall“ einen Verschluss oder eine Blutung aus.' };
+  var e = !aufgabe ? { ok: false, text: 'Wähle zuerst eine Aufgabe.' } : d ? aufgabe.check(pruefWerte()) : { ok: false, text: 'Löse zuerst im Reiter „Krankheiten“ einen Verschluss oder eine Blutung aus.' };
   ['aufgErg', 'aufgErg2'].forEach(function (id) { var n = $(id); n.textContent = (e.ok ? 'Richtig. ' : 'Noch nicht. ') + e.text; n.className = 'erg ' + (e.ok ? 'ok' : 'bad'); n.hidden = false; });
 }
 function bannerZeigen() { $('aufgabeAktiv').hidden = !aufgabe; if (aufgabe) $('aufgBanner').textContent = aufgabe.titel + ': ' + aufgabe.auftrag; }
@@ -2091,7 +2094,7 @@ function kreuzt(a, b, x) {
 /* =====================================================================
    13. Leiste: Reiter und Knoepfe
    ===================================================================== */
-var REITERNAMEN = [['tabStrukturen', 'Strukturen'], ['tabAnsicht', 'Ansicht'], ['tabSA', 'Schlaganfall'], ['tabSym', 'Symptome'], ['tabTh', 'Therapie'], ['tabBefund', 'Befund'], ['tabAufg', 'Aufgaben'], ['tabHilfe', 'Hilfe']];
+var REITERNAMEN = [['tabStrukturen', 'Strukturen'], ['tabAnsicht', 'Ansicht'], ['tabSA', 'Krankheiten'], ['tabSym', 'Symptome'], ['tabTh', 'Therapie'], ['tabBefund', 'Befund'], ['tabAufg', 'Aufgaben'], ['tabHilfe', 'Hilfe']];
 function reiter(id) {
   REITERNAMEN.forEach(function (r) { $(r[0]).hidden = r[0] !== id; });
   Array.prototype.forEach.call($('reiter').children, function (b) { var an = b.dataset.tab === id; b.classList.toggle('on', an); b.setAttribute('aria-selected', String(an)); });
@@ -2331,6 +2334,13 @@ function neOeffnen() {
 }
 $('bNeuron').onclick = neOeffnen;
 $('iOpen').onclick = neOeffnen;
+/* Reiter "Krankheiten": Schlaganfall steht im Reiter selbst, Parkinson ist ein eigenes Modul (#gehirn/parkinson). Ein laufendes Ereignis kommt nach der Rückkehr wieder (neMerker). */
+$('krankheit').querySelector('[data-v="parkinson"]').onclick = function () {
+  if (fz || abgebaut || neWartet || !App.ready) return;
+  laufen(false); werkzeug(null);
+  neMerker = neMerken();
+  location.hash = Kern.organAdresse('parkinson');
+};
 /* Rückkehr aus dem Neuron: Nahbild an der Stelle, alles andere ausgeblendet; die Fahrt zur Startansicht beginnt nach 450 ms */
 function neRueckkehr() {
   var m = neMerker; neMerker = null;
@@ -2447,11 +2457,13 @@ organ.abbauen = function () {
   delete window.GehirnApp;
 };
 /* kommt man von woanders (Körper, Adresse), zählen Merker und mitgenommener Schlaganfall nicht mehr */
-if (umg.von !== 'neuron') { neMerker = null; Kern.Szenarien.wahl.neuron = null; }
+if (umg.von !== 'neuron' && umg.von !== 'parkinson') neMerker = null;
+if (umg.von !== 'neuron') { Kern.Szenarien.wahl.neuron = null; }
 return bauen().then(function () {
   if (abgebaut) return;
   neP = Kern.organLaden('neuron', { ohneCss: true }).then(function (o) { return o; }, function (e) { neFehl = true; console.warn(e && e.message || e); return null; });   /* nur das Skript, im Hintergrund */
   if (umg.von === 'neuron') { neP.then(function () { if (!abgebaut) { neRueckkehr(); bereitMerker = true; } }); return; }
+  if (umg.von === 'parkinson') { if (neMerker) neWiederherstellen(neMerker); neMerker = null; reiter('tabSA'); }
   bereitMerker = true;
 }).catch(function (e) { if (abgebaut) return; console.error(e); $('bootSt').textContent = 'Fehler beim Aufbau: ' + e.message; });
 }

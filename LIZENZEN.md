@@ -39,6 +39,10 @@ Diese Teile sind eigener Code nach allgemein bekannten Verfahren; Verfahren selb
 - **Weiches Minimum „smin“** (runde Übergänge zwischen Formen): bekannte Formel, verbreitet durch Inigo Quilez.
 - **CRC32** (Prüfsumme im ZIP-Format für STL-Export und USDZ; `core/export.js`, `core/ar.js`): Standardverfahren des ZIP-Formats.
 
+## Startbildschirm „Leolith“ (`start/`)
+
+Version 3.11, mit Claude für Jörn Löwenstein selbst gebaut (Dezember 2026): Löwe, Fell, Stein und Bewegung sind berechnet, Fotos von Löwen dienten nur zum Vergleich der Proportionen und sind nicht enthalten. Das Gehirn stammt aus Jörns eigenem Gehirnmodell. Der Schriftzug „Leolith“ ist selbst gezeichnet; die Zeile „Education Tools by Jörn Löwenstein“ sind Umrisse aus der Schrift Fira Sans Regular (SIL Open Font License 1.1, https://github.com/mozilla/Fira), die Schriftdatei selbst ist nicht enthalten. Kein fremder Code.
+
 ## Gehirn-Modell (`organe/gehirn/`)
 
 Übernommen aus der Datei `gehirn-3d.html` (Version 3.0) von Jörn Löwenstein. Nach Angabe von Jörn (Dezember 2026) wurde das Modell mit Claude in Blender selbst gebaut, modelliert nach Fotos, die Jörn bereitgestellt hat. Die Datei selbst nennt keine Quelle; die Fotos sind nicht Teil der App.

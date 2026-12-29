@@ -8,19 +8,20 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = 'b48490c3aaf2';
+var VERSION = 'a9f0ecc8b2d5';
 var SPEICHER = 'anatomie-' + VERSION;
 
 /* Dateien der App (relativ zum Ordner von sw.js) */
 var DATEIEN = [
   './', 'index.html', 'nephron.html', 'atlas.html', 'app.webmanifest',
   'icons/symbol-180.png', 'icons/symbol-192.png', 'icons/symbol-512.png', 'icons/symbol-maskable-512.png',
+  'start/start.css', 'start/start.js', 'start/start-daten.js',
   'core/kern.css', 'core/atlas.css',
   'core/kern.js', 'core/rahmen.js', 'core/export.js', 'core/ar.js', 'core/szenarien.js', 'core/sdf.js', 'core/atlas.js', 'core/offline.js',
   'vendor/three.min.js', 'vendor/GLTFExporter.js',
   'organe/koerper/koerper.js', 'organe/koerper/koerper.css',
   'organe/herz/herz.js', 'organe/herz/herz.css',
-  'organe/gehirn/gehirn-form.js', 'organe/gehirn/gehirn-daten.js', 'organe/gehirn/gehirn.js', 'organe/gehirn/gehirn.css', 'organe/gehirn/neuron-daten.js', 'organe/gehirn/neuron-schema.js', 'organe/gehirn/neuron.js', 'organe/gehirn/neuron.css',
+  'organe/gehirn/gehirn-form.js', 'organe/gehirn/gehirn-daten.js', 'organe/gehirn/gehirn.js', 'organe/gehirn/gehirn.css', 'organe/gehirn/neuron-daten.js', 'organe/gehirn/neuron-schema.js', 'organe/gehirn/neuron.js', 'organe/gehirn/neuron.css', 'organe/gehirn/parkinson-daten.js', 'organe/gehirn/parkinson.js', 'organe/gehirn/parkinson.css',
   'organe/skelett/skelett-form.js', 'organe/skelett/skelett-daten.js', 'organe/skelett/skelett.js', 'organe/skelett/skelett.css',
   'organe/leber/leber-form.js', 'organe/leber/leber.js', 'organe/leber/leber.css', 'organe/leber/laeppchen.js', 'organe/leber/laeppchen.css',
   'organe/verdauung/verdauung-form.js', 'organe/verdauung/magen.js', 'organe/verdauung/magen.css', 'organe/verdauung/darm.js', 'organe/verdauung/darm.css', 'organe/verdauung/zotte.js', 'organe/verdauung/zotte.css',

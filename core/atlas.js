@@ -13,6 +13,8 @@
    zum vorigen Organ). Beim Wechsel zwischen Organen bleibt das letzte Bild des
    alten Organs als Standbild (#uebergang) stehen, bis das neue aufgebaut ist,
    und wird dann weich ausgeblendet.
+   Laeuft der Startbildschirm (Kern.Start, start/start.js), wartet der erste
+   Aufbau, bis er das Zeichen gibt; das fertige Organ wird ihm gemeldet.
    ========================================================================== */
 (function (K) {
   'use strict';
@@ -59,6 +61,7 @@
   function fehler(e, nr) {
     if (nr !== zaehler) return;
     console.error(e);
+    if (K.Start) K.Start.bereit();   /* Fehlertext nicht hinter dem Startbildschirm warten lassen */
     beenden();
     standbildWeg();
     $('boot').classList.remove('leise');
@@ -108,6 +111,7 @@
       if (nr !== zaehler) return;
       $('boot').classList.add('gone');
       ausblenden();
+      if (K.Start) K.Start.bereit();
     }).catch(function (err) { fehler(err, nr); });
   }
 
@@ -130,5 +134,5 @@
   $('atlasFehlerZurueck').addEventListener('click', zumKoerper);
   window.addEventListener('hashchange', route);
   K.Atlas = { route: route };
-  route();
+  if (K.Start) K.Start.dann(route); else route();
 })(Kern);
