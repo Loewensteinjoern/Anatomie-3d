@@ -66,11 +66,11 @@ App-Code Magen (`#magen`, Körper-Koordinaten, lädt die Formen von Lunge, Leber
 
 ## `organe/skelett/skelett.js`, `organe/skelett/skelett.css`
 
-App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 227 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`.
+App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 228 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`.
 
 ## `organe/skelett/skelett-form.js`, `organe/skelett/skelett-daten.js`
 
-Erzeugt mit `tools/skelett/erzeugen.js` aus Jörns Datei. `skelett-form.js`: Umrechnung der Achsen, Entpacken, Drehung der Arme im Körper (`ARM`) und eine leichte Fassung (ca. 60 000 Dreiecke) für den Körper; nur die Zeilen `KOERPER_META`/`KOERPER_DATEN` sind erzeugt. `skelett-daten.js` (1,6 MB, nie lesen): volle Auflösung, wird erst beim Öffnen des Skeletts geladen (Form `skelettdaten`). Fehlt die Form, zeigt der Körper sein altes einfaches Skelett.
+Erzeugt mit `tools/skelett/erzeugen.js` aus Jörns Datei; ersetzt werden die Hüftbeine (eigene Form, `tools/skelett/becken.js`), ergänzt Schambeinfuge und Stege zu lose schwebenden Teilen. `skelett-form.js`: Umrechnung der Achsen, Entpacken, Drehung der Arme im Körper (`ARM`) und eine leichte Fassung (ca. 60 000 Dreiecke) für den Körper; nur die Zeilen `KOERPER_META`/`KOERPER_DATEN` sind erzeugt. `skelett-daten.js` (1,6 MB, nie lesen): volle Auflösung, wird erst beim Öffnen des Skeletts geladen (Form `skelettdaten`). Fehlt die Form, zeigt der Körper sein altes einfaches Skelett.
 
 ## `organe/gehirn/gehirn.js`, `organe/gehirn/gehirn.css`
 

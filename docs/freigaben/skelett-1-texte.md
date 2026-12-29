@@ -34,3 +34,8 @@ Merke: Links und rechts gelten immer aus Sicht des Körpers, nicht aus deiner.
 - „Alle Knochenarten einfärben“: „Die **Legende** nennt die Farben.“ statt „Die Legende unter dem Skelett nennt die Farben.“
 - Üben: 10 Fragen je Runde (3 im Skelett finden, 3 Knochenart zuordnen, 4 Wissensfragen); im Lob nur „Du kennst die Knochenarten.“
 - Fragen zum Knochenaufbau folgen mit PR 2, Fragen zu Gelenken mit PR 3.
+
+## Ergänzung: Becken (27. Dezember 2026)
+
+- Neues Teil **Schambeinfuge** (Symphysis pubica): **Kein Knochen:** Die Schambeinfuge ist eine Scheibe aus Faserknorpel. Sie verbindet vorn die beiden Schambeine und schließt so den Beckenring.
+- Form des neuen Hüftbeins (breite Beckenschaufeln) von Jörn freigegeben.

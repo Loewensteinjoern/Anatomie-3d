@@ -1,6 +1,6 @@
 # Übergabe: Bewegungsapparat (Stand PR 1 Skelett, Dezember 2026)
 
-Vorlage: Jörns Datei `skelett-knochenarten.html` (liegt nicht im Repository; Jörn lädt sie im Chat hoch). Texte dürfen wörtlich übernommen werden.
+Vorlage: Jörns Datei `skelett-knochenarten.html` (nicht im Repository; Jörn lädt sie hoch). Texte dürfen wörtlich übernommen werden.
 
 ## Mit Jörn abgestimmt
 
@@ -11,13 +11,13 @@ Vorlage: Jörns Datei `skelett-knochenarten.html` (liegt nicht im Repository; J�
 
 ## Technik
 
-- Daten erzeugen: `tools/skelett/erzeugen.js`. 
+- Daten: `tools/skelett/erzeugen.js` (Becken, Fuge, Stege).
 - `skelett.js`: Felder `lupe` und `ex` der Knochenarten sind für PR 2 schon da; Wissensfragen (`MCQ`) nur vier von zwölf.
 - Körper: `skelettBauen`, `skelettStellen` (Arme und Schädel bei der Kamerafahrt), Rückenmark folgt dem Wirbelkanal, Hülle an Kopf, Händen, Schulterblättern, Beinen und Füßen angepasst.
 
 ## Offen
 
 - Das Lungenmodell zeigt weiter seine einfachen Rippen.
-- Darm und Oberschenkelkopf überschneiden sich im Körper bis ca. 2 cm.
+- Körper: Harnblase und Darm zu tief; nicht heben, Jörn baut sie in Blender neu.
 - Hilfekarten „Druckstellen“ und „Knochenbruch“ aus Fachwissen ohne Quelle.
 - Auf echten Geräten testen: Ladezeit am Handy, AR des Körpers (USDZ ca. 18 MB).

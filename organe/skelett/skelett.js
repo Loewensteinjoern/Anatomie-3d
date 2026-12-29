@@ -1,6 +1,6 @@
 /* =====================================================================
    Skelett - Knochen, Knochenarten und Regionen
-   App-Code zur Adresse #skelett, übernommen aus Jörns Einzeldatei skelett-knochenarten.html (Version 2.0): 227 Teile (180 Knochen, 47 Knorpel und Bandscheiben),
+   App-Code zur Adresse #skelett, übernommen aus Jörns Einzeldatei skelett-knochenarten.html (Version 2.0): 228 Teile (180 Knochen, 48 Knorpel und Bandscheiben; Hüftbeine und Schambeinfuge aus tools/skelett/becken.js und erzeugen.js),
    sechs Knochenarten, Körperregionen, Üben (10 Fragen je Runde). Texte aus der Datei wörtlich, neue Texte von Jörn freigegeben: docs/freigaben/skelett-1-texte.md.
    Der Knochenaufbau (Lupe der Datei) und die Gelenke folgen in eigenen Schritten; die Felder lupe und ex der Knochenarten sind dafür schon da.
    Koordinaten wie im Körper (cm, Fußsohle bei y = 0): organ.start liefert dem Körper die Startansicht für die Kamerafahrt. Modelldaten: Kern.Formen.skelettdaten
@@ -174,7 +174,9 @@ var ASSIGN=['oberschenkel_l','oberarm_l','schienbein_r','handwurzel_kahnbein_l',
 /* ---- Ende der Texte aus Jörns Datei ---- */
 /* Rippen 11 und 12 enden frei: eigener Text für ihren Knorpel (mit Jörn abgestimmte Korrektur, steht vor dem allgemeinen Eintrag rippenknorpel) */
 BONE_TXT.unshift(['rippenknorpel_11', '**Kein Knochen:** Die Rippen 11 und 12 enden frei in der Bauchwand. Ihre Spitzen sind mit Knorpel überzogen.'],
-  ['rippenknorpel_12', '**Kein Knochen:** Die Rippen 11 und 12 enden frei in der Bauchwand. Ihre Spitzen sind mit Knorpel überzogen.']);
+  ['rippenknorpel_12', '**Kein Knochen:** Die Rippen 11 und 12 enden frei in der Bauchwand. Ihre Spitzen sind mit Knorpel überzogen.'],
+  /* fehlt in Jörns Datei, ergänzt in tools/skelett/erzeugen.js */
+  ['schambeinfuge', '**Kein Knochen:** Die Schambeinfuge ist eine Scheibe aus Faserknorpel. Sie verbindet vorn die beiden Schambeine und schließt so den Beckenring.']);
 
 /* Farben der Datei; DUNKEL = Hintergrund der App (dorthin verblassen die nicht gewählten Knochen) */
 var FARBE = { bone: 0xE6DAC2, cart: 0xA9C6D6, disc: 0x9CBDD0 }, F_WAHL = 0xF2C230, F_REGION = 0x3E9A9E, DUNKEL = 0x16262D;
@@ -233,7 +235,7 @@ function rich(e, t) { t.split('**').forEach(function (s, i) { if (s) e.appendChi
 function knopf(txt, fn, cls) { var b = el('button', cls || 'gh', txt); b.addEventListener('click', fn); return b; }
 
 /* =====================================================================
-   1. Modell: 227 Teile aus den Modelldaten
+   1. Modell: 228 Teile aus den Modelldaten
    ===================================================================== */
 var root = new THREE.Group(); root.name = 'Skelett'; scene.add(root);
 var OB = [], OI = {}, tris = { gesamt: 0 };
@@ -677,7 +679,7 @@ var LAB_REGION = [['Schädel', 'schaedel'], ['Wirbelsaeule', 'wirbel_L3'], ['Bru
 var LISTEN = [null,
   ['schaedel', 'unterkiefer', 'zungenbein'],
   ['brustbein', 'rippe_1_r', 'rippe_5_r', 'rippenknorpel_6_l', 'schluesselbein_l', 'schulterblatt_l', 'wirbel_T12', 'rippe_11_r'],
-  ['hueftbein_r', 'kreuzbein', 'steissbein', 'wirbel_L5'],
+  ['hueftbein_r', 'kreuzbein', 'steissbein', 'wirbel_L5', 'schambeinfuge'],
   ['speiche_l', 'elle_l', 'handwurzel_kahnbein_l', 'handwurzel_mondbein_l', 'handwurzel_kopfbein_l', 'handwurzel_erbsenbein_l', 'mittelhand_1_l', 'mittelhand_3_l', 'finger_2_0_l', 'finger_5_0_l'],
   ['fusswurzel_sprungbein_l', 'fusswurzel_fersenbein_l', 'fusswurzel_wuerfelbein_l', 'fusswurzel_kahnbein_fuss_l', 'mittelfuss_1_l', 'mittelfuss_5_l', 'zehe_1_0_l']
 ];
