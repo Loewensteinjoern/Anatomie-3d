@@ -14,7 +14,7 @@ Rahmenseite des Anatomie-Atlas (Start der App): Rahmen-Elemente (stage, leaders,
 
 ## `start/start.js`, `start/start.css`, `start/start-daten.js`
 
-Startbildschirm „Löwenstein Education“ (eigenes WebGL2, ohne three.js; rund 11 s): erstes Skript in `<body>`, lädt seine Modelldaten nach. `Kern.Start.dann(fn)` startet den ersten Aufbau in `core/atlas.js`, sobald der Name geschrieben ist; `Kern.Start.bereit()` meldet das fertige Organ. Kein Startbildschirm beim Neuladen, bei Vor/Zurück und in automatischen Prüfungen (`navigator.webdriver`), dann fehlt `Kern.Start`; Prüfung mit `atlas:start` und `atlas:start-handy`. `start-daten.js` ist erzeugt, nicht von Hand ändern.
+Startbildschirm „Leolith“ (eigenes WebGL2, ohne three.js; rund 11 s): erstes Skript in `<body>`, lädt seine Modelldaten nach. `Kern.Start.dann(fn)` startet den ersten Aufbau in `core/atlas.js`, sobald der Name geschrieben ist; `Kern.Start.bereit()` meldet das fertige Organ. Kein Startbildschirm beim Neuladen, bei Vor/Zurück und in automatischen Prüfungen (`navigator.webdriver`), dann fehlt `Kern.Start`; Prüfung mit `atlas:start` und `atlas:start-handy`. `start-daten.js` ist erzeugt, nicht von Hand ändern.
 
 ## `nephron.html`, `atlas.html`
 
