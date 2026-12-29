@@ -41,7 +41,7 @@ Diese Teile sind eigener Code nach allgemein bekannten Verfahren; Verfahren selb
 
 ## Startbildschirm „Leolith“ (`start/`)
 
-Version 3.11, mit Claude für Jörn Löwenstein selbst gebaut (Dezember 2026): Löwe, Fell, Stein und Bewegung sind berechnet, Fotos von Löwen dienten nur zum Vergleich der Proportionen und sind nicht enthalten. Das Gehirn stammt aus Jörns eigenem Gehirnmodell. Der Schriftzug „Leolith“ ist selbst gezeichnet; die Zeile „Education Tools by Jörn Löwenstein“ sind Umrisse aus der Schrift Fira Sans Regular (SIL Open Font License 1.1, https://github.com/mozilla/Fira), die Schriftdatei selbst ist nicht enthalten. Kein fremder Code.
+Version 3.20, mit Claude für Jörn Löwenstein selbst gebaut (Dezember 2026): Löwe, Fell, Stein, Bewegung und Ton (Herzschläge, Summen) sind berechnet, es gibt keine Tondatei; Fotos von Löwen dienten nur zum Vergleich der Proportionen und sind nicht enthalten. Das Gehirn stammt aus Jörns eigenem Gehirnmodell. Der Schriftzug „Leolith“ ist selbst gezeichnet; die Zeile „Education Tools by Jörn Löwenstein“ sind Umrisse aus der Schrift Fira Sans Regular (SIL Open Font License 1.1, https://github.com/mozilla/Fira), die Schriftdatei selbst ist nicht enthalten. Kein fremder Code.
 
 ## Gehirn-Modell (`organe/gehirn/`)
 

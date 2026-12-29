@@ -1,4 +1,4 @@
-/* Startbildschirm "Leolith" (Version 3.11), siehe start/start.js.
+/* Startbildschirm "Leolith" (Version 3.20), siehe start/start.js.
    Liegt ueber allem, auch ueber Ladeanzeige und Update-Hinweis. */
 #le-intro{position:fixed;font-family:var(--sans);inset:0;z-index:2147483000;background:radial-gradient(ellipse at 50% 40%,#03171f 0%,#020c12 45%,#01070b 100%);overflow:hidden;cursor:pointer;touch-action:none;opacity:1;transition:opacity .55s ease-in;-webkit-tap-highlight-color:transparent}
 #le-intro.le-weg{opacity:0;pointer-events:none}
@@ -16,3 +16,10 @@
 #le-weiter.an{opacity:1}
 #le-weiter:hover{background:rgba(24,48,58,.8);color:#dff6fe}
 #le-weiter:focus-visible{opacity:1;outline:2px solid #dff6fe;outline-offset:2px}
+/* Startknopf (der Browser erlaubt Ton erst nach einem Tippen) und Ton-Knopf */
+#le-los{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:56px;padding:0 30px;border:1px solid rgba(143,201,220,.55);border-radius:28px;background:rgba(3,23,31,.6);color:#dff6fe;font-size:17.6px;font-weight:500;letter-spacing:.02em;white-space:nowrap;animation:le-atem 2.1s ease-in-out infinite}
+#le-los[hidden],#le-ton[hidden]{display:none}
+@keyframes le-atem{50%{border-color:#dff6fe;box-shadow:0 0 34px rgba(55,180,230,.38)}}
+#le-ton{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:44px;padding:0 16px;border:1px solid rgba(143,201,220,.28);border-radius:22px;background:rgba(3,23,31,.55);color:#8fc9dc;font-size:13px;font-weight:500;letter-spacing:0}
+#le-los:hover,#le-ton:hover{background:rgba(24,48,58,.8);color:#dff6fe}
+#le-los:focus-visible,#le-ton:focus-visible{outline:2px solid #dff6fe;outline-offset:2px}
