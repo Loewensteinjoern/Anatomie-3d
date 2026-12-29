@@ -1,0 +1,225 @@
+/* Parkinson (#gehirn/parkinson): Aufteilung aus Jörns Datei parkinson-modell.html, Farben der App.
+   Leisten, Knöpfe und Karten dunkel, die drei Grafiken (.bild) auf hellem Grund. Alles unter #pk. */
+#pk{position:fixed;inset:0;padding-bottom:24px;z-index:6;display:flex;flex-direction:column;overflow:hidden;background:var(--bg-deep);color:var(--ink);font-size:16px;line-height:1.45;
+  --card:#122229;--feld:#0F1D24;--feld2:#0F1D24;--muted:#9DB4BD;--accent:#E0A94A;--auf:#14222A;--gewaehlt:rgba(224,169,74,.14);--ok:#4cb86b;--warn:#F0A640;--bad:#E4695A;--bg:#0B171C}
+#pk [hidden]{display:none!important}
+#pk button{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#pk .row{padding:0;border:0;cursor:auto;user-select:auto;background:none}
+#pk .info,#pk .sw{flex:none}
+#pk header{width:100%;max-width:1500px;margin:0 auto;padding:6px 12px 0;display:flex;align-items:center;gap:4px 12px}
+#pk h1{font-size:1.15rem;margin:0;white-space:nowrap}
+#pk .sub{margin:0;color:var(--muted);font-size:.85rem;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pk .ctrls,#pk .seg{display:flex;flex-wrap:wrap;gap:4px}
+#pk .ctrls{flex:none;flex-wrap:nowrap}
+#pk .btn,#pk .seg button{min-height:40px;padding:5px 11px;border:1px solid var(--line);border-radius:3px;background:var(--feld);font-size:.92rem}
+#pk .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--auf)}
+#pk .btn[aria-pressed="true"]{background:var(--gewaehlt);border-color:var(--accent)}
+#pk .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--auf)}
+#pk button:focus-visible,#pk input:focus-visible,#pk [tabindex]:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+#pk main{flex:1 1 0;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:6px 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) clamp(300px,35vw,470px)}
+#pk .card{background:var(--card);border:1px solid var(--line);border-radius:3px;min-width:0;min-height:0}
+#pk #pk-stage{display:grid;gap:8px;min-width:0;min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"h k" "n k"}
+#pk #pk-cHirn{grid-area:h}
+#pk #pk-cNeuron{grid-area:n}
+#pk #pk-cKoerper{grid-area:k}
+#pk #pk-stage[data-big="hirn"]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 27%;grid-template-areas:"h h" "n k"}
+#pk #pk-stage[data-big="neuron"]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 25%;grid-template-areas:"n n" "h k"}
+#pk #pk-stage[data-big="koerper"]{grid-template-columns:minmax(0,1fr) 24%;grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"k h" "k n"}
+#pk .gk{position:relative;display:flex;flex-direction:column;padding:5px 8px 6px;overflow:hidden}
+#pk .gh{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;flex:none}
+#pk .gh h2{font-size:.98rem;margin:0;flex:1 1 auto;min-width:0}
+#pk .gh .btn,#pk .gh .seg button{min-height:40px;padding:3px 9px;font-size:.84rem}
+#pk .gross{min-width:40px}
+#pk .gh .gross{order:2}
+#pk .gh .seg{order:3}
+#pk #pk-pCor{flex-grow:1.22}
+#pk #pk-cKoerper.offen .lab{display:none}
+#pk .gk.mini .nurgross{display:none!important}
+#pk .gk.mini{cursor:pointer}
+#pk .gk.klein .gross{display:none}
+#pk .gk.klein h2{font-size:.82rem}
+#pk .gk.klein .gh{min-height:20px}
+#pk .gk.klein .nichtklein{display:none!important}
+#pk .bild{flex:1 1 0;min-height:0;position:relative;display:flex;gap:6px}
+#pk .pane{flex:1 1 0;min-width:0;position:relative}
+#pk .pane svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pk .pane svg.stat{will-change:transform}
+#pk .pane svg.dyn{pointer-events:none}
+#pk .pane svg.dyn .tip{pointer-events:auto;cursor:pointer}
+#pk svg{touch-action:manipulation}
+#pk svg text{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif}
+#pk .gk.mini .lab{display:none}
+#pk #pk-neuBild{flex-direction:column;gap:2px}
+#pk #pk-neuBild{justify-content:center}
+#pk #pk-neuBild .reihe{flex:0 1 auto;aspect-ratio:1000/280;max-height:50%}
+#pk #pk-neuBild .pane.lupe{flex:1 1 0;border-top:1px dashed var(--line)}
+#pk .unter{flex:none;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:.78rem;color:var(--muted)}
+#pk .unter span{display:inline-flex;align-items:center;gap:4px}
+#pk #pk-kErkl{flex:none;display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+#pk #pk-kErkl .btn{flex:none;font-size:.84rem;padding:3px 10px}
+#pk #pk-kText{margin:0;font-size:.95rem;font-weight:600;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+#pk .phases{display:flex;flex-wrap:wrap;gap:3px}
+#pk .phases span{font-size:.76rem;padding:1px 6px;border-radius:999px;border:1px solid var(--line);background:var(--feld)}
+#pk .phases span.on{background:var(--ink);border-color:var(--ink);color:var(--auf)}
+#pk .blase{position:absolute;z-index:3;width:min(50%,350px);max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--feld);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:3px;box-shadow:0 4px 18px rgba(34,48,58,.18);padding:6px 10px 8px;font-size:.88rem;line-height:1.38;top:0}
+#pk .blase.re{right:0}
+#pk .blase.li{left:0}
+#pk #pk-cKoerper.offen #pk-pMensch.li{margin-left:min(50%,350px)}
+#pk #pk-cKoerper.offen #pk-pMensch.re{margin-right:min(50%,350px)}
+#pk .blase.k{border-left-color:var(--bad)}
+#pk .blase{hyphens:auto;overflow-wrap:break-word}
+#pk .blase h3{margin:0;font-size:.98rem;padding-right:38px}
+#pk .blase .art{color:var(--muted);font-size:.8rem;margin:0 0 3px}
+#pk .blase p{margin:4px 0}
+#pk .blase .zu{position:sticky;float:right;top:0;margin:-2px -6px 0 0;width:40px;height:40px;border:0;background:var(--feld);border-radius:3px;font-size:1.1rem}
+#pk .blase svg{display:block;width:100%;height:auto;background:#fbf8f2;border-radius:3px;margin:4px 0}
+#pk #pk-panel{display:flex;flex-direction:column;overflow:hidden}
+#pk #pk-fest{flex:none;padding:7px 12px 6px;border-bottom:1px solid var(--line);background:var(--feld2)}
+#pk .artname{display:flex;align-items:center;gap:8px;font-size:.92rem;margin-bottom:2px}
+#pk .artname b{flex:1;min-width:0}
+#pk .sl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+#pk .sl label,#pk .sl .lb{font-weight:600;font-size:.92rem}
+#pk .sl .val{font-size:.84rem;color:var(--accent);font-weight:600;text-align:right}
+#pk .sl input{grid-column:1/3;width:100%;height:40px;margin:-5px 0;accent-color:var(--accent);touch-action:pan-x}
+#pk #pk-dopa{accent-color:#d9871f}
+#pk .skala{grid-column:1/3;position:relative;height:13px;border-radius:7px;margin:3px 0 1px;background:linear-gradient(90deg,#d9654f 0 22%,#ecb287 42%,#bfe0cb 54% 74%,#dcc3ea 80%,#9a6cc0 100%)}
+#pk .skala i{position:absolute;top:-3px;width:5px;height:19px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left .3s}
+#pk .skt{grid-column:1/3;display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+#pk .hint{margin:1px 0 6px;font-size:.84rem;color:var(--muted)}
+#pk #pk-hinweis{font-size:.82rem;margin:3px 0 0;color:var(--ink);min-height:1.4em}
+#pk .tabs{flex:none;display:flex;gap:3px;padding:6px 8px 5px;border-bottom:1px solid var(--line)}
+#pk .tab{flex:1 1 auto;min-height:40px;padding:4px 5px;border:1px solid var(--line);border-radius:3px;background:var(--feld);font-size:.86rem}
+#pk .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--auf)}
+#pk .tabbody{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 12px 14px}
+#pk h3{font-size:.98rem;margin:12px 0 4px}
+#pk .tabbody>h3:first-child,#pk .tabbody>div>h3:first-child{margin-top:0}
+#pk .wahl{display:block;width:100%;text-align:left;min-height:44px;padding:7px 11px;margin:5px 0 0;border:1px solid var(--line);border-left:5px solid #3a5a68;border-radius:3px;background:var(--feld);font-size:.93rem}
+#pk .wahl[aria-pressed="true"],#pk .wahl[aria-expanded="true"]{border-color:var(--accent);border-left-color:var(--accent);background:var(--gewaehlt);font-weight:600}
+#pk .wahl.k{border-left-color:var(--bad)}
+#pk .wahl .st{float:right;font-weight:400;font-size:.8rem;color:var(--muted)}
+#pk .info{border:1px solid var(--line);border-top:0;border-radius:0 0 3px 3px;margin:0 6px 6px;padding:7px 10px;font-size:.89rem;background:var(--feld2)}
+#pk .info p{margin:0 0 6px}
+#pk .info p:last-child{margin-bottom:0}
+#pk .sw{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;background:var(--feld);border:1px solid var(--line);border-radius:3px;padding:5px 10px;text-align:left;margin-top:8px}
+#pk .sw .track{width:42px;height:24px;border-radius:3px;background:#3a5a68;position:relative;flex:none}
+#pk .sw .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--feld);transition:left .15s}
+#pk .sw[aria-pressed="true"] .track{background:var(--accent)}
+#pk .sw[aria-pressed="true"] .track::after{left:21px}
+#pk .sw.rot[aria-pressed="true"] .track{background:var(--bad)}
+#pk .sw .state{margin-left:auto;font-size:.82rem;color:var(--muted)}
+#pk .sw small{display:block;color:var(--muted);font-size:.8rem;line-height:1.25}
+#pk .balken{display:inline-block;vertical-align:middle;width:54px;height:8px;border-radius:4px;background:#0c1a20;overflow:hidden}
+#pk .balken i{display:block;height:100%;background:var(--accent)}
+#pk .k .balken i{background:var(--bad)}
+#pk .ecard{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:3px;padding:8px 10px;margin:8px 0;font-size:.89rem}
+#pk .ecard b{display:block;margin-bottom:2px}
+#pk .ecard.warn{border-left-color:var(--warn)}
+#pk .ecard.bad{border-left-color:var(--bad)}
+#pk .ecard .btn{margin-top:6px}
+#pk .prog{font-size:.88rem;color:var(--muted);margin:6px 0}
+#pk .chk{border:1px solid var(--line);border-left:5px solid #3a5a68;border-radius:3px;padding:8px 10px;margin:8px 0}
+#pk .chk.ok{border-left-color:var(--ok)}
+#pk .chk.open{border-left-color:var(--warn)}
+#pk .chk .q{font-weight:600;font-size:.92rem}
+#pk .chk .badge{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;margin-left:6px;background:var(--feld2);color:var(--muted)}
+#pk .chk.ok .badge{background:rgba(76,184,107,.16);color:#7CD69B}
+#pk .chk.open .badge{background:rgba(240,166,64,.14);color:#F0C080}
+#pk .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#pk .help{background:var(--feld2);border-radius:3px;padding:8px 10px;margin-top:8px;font-size:.89rem}
+#pk .help p{margin:0 0 6px}
+#pk .antw{display:block;width:100%;text-align:left;margin-top:5px;min-height:44px;border:1px solid var(--line);border-radius:3px;background:var(--feld);padding:6px 10px;font-size:.9rem}
+#pk .antw.richtig{border-color:var(--ok);background:rgba(76,184,107,.16)}
+#pk .antw.falsch{border-color:var(--bad);background:rgba(240,138,126,.14)}
+#pk .fb{margin:6px 0 0;font-size:.88rem;padding:6px 10px;border-radius:3px;background:var(--feld2)}
+#pk .fb.ok{background:rgba(76,184,107,.16)}
+#pk .fb.no{background:rgba(240,166,64,.14)}
+@media (max-height:640px){
+  #pk header{padding-top:3px}
+  #pk .btn,#pk .seg button{padding-top:3px;padding-bottom:3px}
+  #pk main{padding:4px 10px}
+  #pk #pk-fest{padding:4px 10px 3px}
+  #pk .sl input{height:40px;margin:-8px 0}
+  #pk .hint{margin-bottom:4px}
+  #pk .tabs{padding:4px 6px}
+  #pk .skt{display:none}
+  #pk .skala{margin:4px 0 2px}
+  #pk #pk-hinweis{margin-top:1px;font-size:.78rem;min-height:1.3em}
+  #pk .artname .btn{min-height:40px;font-size:.84rem}
+  #pk .unter.nurgross{font-size:.72rem}
+  #pk #pk-stage[data-big="neuron"]{grid-template-rows:minmax(0,1fr) 19%}
+  #pk #pk-stage[data-big="neuron"] #pk-cNeuron h2,#pk #pk-stage[data-big="neuron"] #pk-kErkl:not([hidden])~#pk-neuUnter{display:none}
+  #pk #pk-cNeuron .gh .btn,#pk #pk-cNeuron .gh .seg button{padding:3px 6px;font-size:.78rem}
+  #pk #pk-cNeuron .gh{gap:3px;flex-wrap:nowrap}
+  #pk #pk-cNeuron .gh .seg{gap:3px;flex-wrap:nowrap}
+  #pk #pk-kText{font-size:.86rem}
+  #pk #pk-pKette.loop{display:none}
+}
+@media (max-width:1000px) and (min-width:701px){
+  #pk main{grid-template-columns:minmax(0,1fr) clamp(290px,37vw,360px)}
+  #pk .sub{display:none}
+  #pk header{justify-content:space-between}
+  #pk .tab{font-size:.8rem;padding:4px 3px}
+  #pk .gk.mini #pk-aktSeg{gap:2px;flex-wrap:nowrap}
+  #pk .gk.mini #pk-aktSeg button{padding:3px 6px;font-size:.78rem}
+}
+@media (orientation:portrait) and (min-width:701px){
+  #pk .tabs{flex-wrap:wrap}
+  #pk .tab{flex-basis:30%}
+  #pk #pk-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.8fr) minmax(0,.85fr) minmax(0,1.35fr);grid-template-areas:"h" "n" "k"}
+  #pk #pk-stage[data-big="hirn"],#pk #pk-stage[data-big="neuron"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 24%}
+  #pk #pk-stage[data-big="koerper"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 20%;grid-template-areas:"k k" "h n"}
+  #pk .blase{width:min(60%,350px)}
+  #pk #pk-cKoerper.offen #pk-pMensch.li{margin-left:min(60%,350px)}
+  #pk #pk-cKoerper.offen #pk-pMensch.re{margin-right:min(60%,350px)}
+}
+@media (max-width:700px){
+  #pk .sub{display:none}
+  #pk header{padding:4px 8px 0;justify-content:space-between}
+  #pk h1{font-size:.88rem}
+  #pk main{grid-template-columns:minmax(0,1fr);grid-template-rows:47% minmax(0,1fr);padding:4px 6px;gap:5px}
+  #pk #pk-stage{gap:5px}
+  #pk #pk-stage[data-big="koerper"]{grid-template-columns:minmax(0,1fr) 30%}
+  #pk .blase{width:60%;font-size:.84rem}
+  #pk #pk-cKoerper.offen #pk-pMensch.li{margin-left:60%}
+  #pk #pk-cKoerper.offen #pk-pMensch.re{margin-right:60%}
+  #pk .tab{font-size:.8rem;padding:4px 2px}
+  #pk .ctrls .btn{font-size:.74rem;padding:3px 6px}
+  #pk .gk.mini #pk-aktSeg{display:none}
+  #pk #pk-cKoerper.offen .gh .seg,#pk #pk-cKoerper.offen .unter{display:none}
+  #pk #pk-fest{padding:4px 10px}
+  #pk .skt{display:none}
+  #pk .gk.klein h2{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #pk *{transition:none!important}
+}
+
+/* Anpassungen an die App */
+#pk h1{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+#pk .bild{background:#fbf9f4;color:#22303a;border-radius:3px;padding:4px;margin-top:4px}
+#pk .blase{color:var(--ink);background:var(--card)}
+#pk .blase .zu{background:var(--card)}
+#pk .phases span.on{color:var(--bg)}
+#pk button:hover{border-color:var(--brass-dim)}
+#pk .btn:not(.primary):not([aria-pressed="true"]):hover,#pk .wahl:hover,#pk .sw:hover{background:var(--panel-hi)}
+@media (max-width:1000px){
+  /* unterste Zeile: Zurück-Knopf des Atlas links, Urheberzeile rechts daneben */
+  #pk{padding-bottom:38px}
+  #atlasZurueck{top:auto;bottom:3px;left:6px;right:auto;height:32px}
+  #wm{left:auto;right:8px;bottom:8px;transform:none;white-space:normal;text-align:right;width:calc(100vw - 120px);font-size:9.5px}
+}
+@media (max-width:700px){
+  #pk h1{font-size:1rem}
+  /* große Grafik: eine Zeile Knöpfe zum Wischen, mehr Höhe für das Bild; bei einer Lupe entfällt die Kette darüber */
+  #pk main:has(#pk-stage:not([data-big=""])){grid-template-rows:56% minmax(0,1fr)}
+  #pk #pk-neuSeg,#pk #pk-hirnSeg{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #pk #pk-neuSeg button,#pk #pk-hirnSeg button{flex:none}
+  #pk #pk-stage[data-big="hirn"]{grid-template-rows:minmax(0,1fr) 20%}
+  #pk #pk-stage[data-big="neuron"]{grid-template-rows:minmax(0,1fr);grid-template-areas:"n n"}
+  #pk #pk-stage[data-big="neuron"] .klein{display:none}
+  #pk .phases{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #pk .phases span{flex:none}
+  #pk #pk-kText{font-size:.86rem}
+  #pk #pk-neuBild:has(#pk-pLupe:not([hidden])) #pk-pKette{display:none}
+  #pk #pk-neuBild .pane.lupe{border-top:0}
+}

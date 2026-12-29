@@ -6,7 +6,7 @@
    funktionieren wie vorher. Es gibt keine Einzelseiten mehr: Körper, Herz, Niere und
    Nephron werden im Atlas aufgenommen (index.html ohne Adresse, #herz, #niere, #niere/nephron).
 
-     node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|skelett|atlas[:kontext]]
+     node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|parkinson|skelett|atlas[:kontext]]
      node tools/vergleich.js vergleichen <vorher> <nachher>
 
    Die Seiten laufen in headless Chromium (Playwright) mit virtueller Zeit:
@@ -124,6 +124,7 @@
    „schema-gefaesse“ (45 s), „info-lymphe“), handy (Übersicht, Info, Dünndarm, Schema, Hilfekarte, Üben, Wege-Start, am Ende „schema-gefaesse“), datei (file://) und abbau (Ausschnitt wechseln, Infokarte offen lassen); keine Exporte, kein AR. Atlas-Kontexte
    uebergaenge-darm (Körper, Dünndarm wählen, Infokarte „Darm öffnen“, Kamerafahrt „fahrt-darm“, Darm, Browser-Zurück mit Rückfahrt „rueckfahrt-darm“; dann die Adresse #darm direkt, Zurück-Knopf
    „← Körper“; Endzustand in erg.uebergaengeDarm) und uebergaenge-darm-handy („fahrt-darm“, „darm“).
+   Modell parkinson (index.html#gehirn/parkinson): desktop (Übersicht, Reiter, 13 Einstellungen, Symptomwerte aller Arten, zweimal pause), handy, datei, abbau. Atlas: uebergaenge-parkinson.
    Modell neuron (index.html#gehirn/neuron): desktop (Übersicht, Seitentext, Ausschnitte, Durchsicht, ohne Beschriftung, ohne Umgebung, Info, Reiter „Reiz“ und „Myelin & MS“, Strömung an festen
    Zeiten und zweimal pause, Üben, MS leicht/mittel/schwer, beide Medikamente, Schlaganfall bedroht/abgestorben/gesund), handy (Auswahl), datei, abbau. Atlas: uebergaenge-neuron (Gehirn → Knopf
    „Neuron“ → Browser-Zurück; dann mit Verschluss der A. cerebri media rechts hin und mit „← Gehirn“ zurück; Endzustand in erg.uebergaengeNeuron) und uebergaenge-neuron-handy.
@@ -395,6 +396,7 @@ async function abbauAblauf(t, name, bedienung) {
     if (n === 'magen') m.magenApp = typeof window.MagenApp !== 'undefined';   /* nur beim Modell magen */
     if (n === 'darm') m.darmApp = typeof window.DarmApp !== 'undefined';   /* nur beim Modell darm */
     if (n === 'zotte') m.zotteApp = typeof window.ZotteApp !== 'undefined';   /* nur beim Modell zotte */
+    if (n === 'parkinson') m.parkinsonApp = typeof window.ParkinsonApp !== 'undefined';   /* nur beim Modell parkinson */
     if (n === 'neuron') m.neuronApp = typeof window.NeuronApp !== 'undefined';   /* nur beim Modell neuron */
     return m;
   }, name);
@@ -1477,6 +1479,31 @@ const MODELLE = {
       }) }
     }
   },
+  parkinson: {
+    datei: 'index.html',
+    bereit: () => !!(window.ParkinsonApp && window.ParkinsonApp.ready),
+    kontexte: {
+      desktop: { opt: DESKTOP, timeout: 120000, async ablauf(t) {
+        const tab = async (k) => { await t.klick('#pk [data-tab="' + k + '"]'); };
+        await t.weiter(1500); await t.bild('uebersicht'); await t.text();
+        for (const k of ['medis', 'symp', 'karten', 'ueben']) { await tab(k); await t.weiter(300); await t.bild('reiter-' + k); }
+        for (const k of ['mittel', 'kreis', 'frueh', 'spaet', 'tremor', 'greifen', 'takt', 'endplatte', 'ldopa', 'agonist', 'medi', 'off', 'krise']) { await t.js((x) => window.ParkinsonApp.zeige(x), k); await t.weiter(1500); await t.bild('zeige-' + k); }
+        t.erg.arten = await t.js(() => { const A = window.ParkinsonApp, o = {}; for (const a of Kern.Formen.parkinson.ARTEN) { A.art(a.id); o[a.id] = JSON.parse(JSON.stringify(A.werte().s)); } return o; });
+        await t.js(() => { window.ParkinsonApp.zeige('gesund'); }); await t.klick('#pk-btnPause'); await t.weiter(500); await t.bild('pause'); await t.weiter(500); await t.bild('pause-2');
+      } },
+      handy: { opt: HANDY, timeout: 120000, async ablauf(t) {
+        await t.weiter(1500); await t.bild('uebersicht');
+        for (const k of ['mittel', 'tremor', 'ldopa']) { await t.js((x) => window.ParkinsonApp.zeige(x), k); await t.weiter(1500); await t.bild('zeige-' + k); }
+        await t.klick('#pk [data-tab="ueben"]'); await t.weiter(300); await t.bild('ueben');
+      } },
+      datei: { opt: DESKTOP, lokal: true, async ablauf(t) {
+        await t.weiter(1500); await t.bild('uebersicht');
+      } },
+      abbau: { opt: DESKTOP, init: [initListener], ablauf: (t) => abbauAblauf(t, 'parkinson', async (t) => {
+        await t.js(() => window.ParkinsonApp.zeige('ldopa')); await t.weiter(1500); await t.bild('synapse');
+      }) }
+    }
+  },
   skelett: {
     datei: 'index.html',
     bereit: () => !!(window.SkelettApp && window.SkelettApp.ready),
@@ -1547,7 +1574,7 @@ const MODELLE = {
 };
 
 /* Adresse je Modell im Atlas (Teil von index.html ab #): koerper ohne Adresse, nephron gestuft unter der Niere */
-const ATLAS_ADRESSE = { koerper: '', herz: '#herz', niere: '#niere', nephron: '#niere/nephron', lunge: '#lunge', alveole: '#lunge/alveole', leber: '#leber', laeppchen: '#leber/laeppchen', magen: '#magen', darm: '#darm', zotte: '#darm/zotte', gehirn: '#gehirn', neuron: '#gehirn/neuron', skelett: '#skelett' };
+const ATLAS_ADRESSE = { koerper: '', herz: '#herz', niere: '#niere', nephron: '#niere/nephron', lunge: '#lunge', alveole: '#lunge/alveole', leber: '#leber', laeppchen: '#leber/laeppchen', magen: '#magen', darm: '#darm', zotte: '#darm/zotte', gehirn: '#gehirn', neuron: '#gehirn/neuron', parkinson: '#gehirn/parkinson', skelett: '#skelett' };
 /* Bereitschaft im Atlas; koerper läuft auf index.html (leere Adresse), herz, niere und nephron auf #herz / #niere / #niere/nephron */
 const ATLAS_BEREIT = (organ) => ({
   koerper: () => !!(window.KoerperApp && window.KoerperApp.ready) && document.getElementById('boot').classList.contains('gone'),
@@ -1562,6 +1589,7 @@ const ATLAS_BEREIT = (organ) => ({
   skelett: () => !!(window.SkelettApp && window.SkelettApp.ready) && document.getElementById('boot').classList.contains('gone'),
   gehirn: () => !!(window.GehirnApp && window.GehirnApp.ready) && document.getElementById('boot').classList.contains('gone'),
   zotte: () => !!(window.ZotteApp && window.ZotteApp.ready) && document.getElementById('boot').classList.contains('gone'),
+  parkinson: () => !!(window.ParkinsonApp && window.ParkinsonApp.ready) && document.getElementById('boot').classList.contains('gone'),
   neuron: () => !!(window.NeuronApp && window.NeuronApp.ready) && document.getElementById('boot').classList.contains('gone'),
   nephron: () => document.getElementById('boot').classList.contains('gone') && !!Kern.Organe.nephron && document.getElementById('organ').childElementCount > 0
 })[organ];
@@ -1570,7 +1598,7 @@ const ATLAS_FEHLER = () => !document.getElementById('atlasFehler').hidden;
 /* Schnelltest für jedes Organ-Modell (tools/betroffen.js wählt ihn für nicht betroffene Modelle): laden, ein Bild,
    Seitentext; Konsole, Ladefehler und Abbrüche zählen wie bei jedem Kontext */
 for (const M of Object.values(MODELLE)) M.kontexte.kurz = { opt: DESKTOP, timeout: 90000, async ablauf(t) { await t.weiter(1500); await t.bild('uebersicht'); await t.text(); } };
-for (const organ of ['koerper', 'herz', 'niere', 'nephron', 'lunge', 'alveole', 'leber', 'laeppchen', 'magen', 'darm', 'zotte', 'gehirn', 'neuron', 'skelett']) {
+for (const organ of ['koerper', 'herz', 'niere', 'nephron', 'lunge', 'alveole', 'leber', 'laeppchen', 'magen', 'darm', 'zotte', 'gehirn', 'neuron', 'parkinson', 'skelett']) {
   MODELLE[organ].bereit = ATLAS_BEREIT(organ);
   for (const K of Object.values(MODELLE[organ].kontexte)) { K.adresse = ATLAS_ADRESSE[organ]; K.organ = organ; K.init = (K.init || []).concat([initAtlasZurueckAus]); }
 }
@@ -1887,6 +1915,22 @@ MODELLE.atlas.kontexte['uebergaenge-neuron'] = { opt: DESKTOP, adresse: '#gehirn
   const ok = ATLAS_ENDZUSTAND_OK(z1) && ATLAS_ENDZUSTAND_OK(z2) && /Gehirn/.test(knopf) && b1 === b2 && b1.length > 0 && zustand[0] === 'schlaganfall' && zustand[1] === 2;
   t.erg.uebergaengeNeuron = { endzustand: [z1, z2], knopf, zustand, befundGleich: b1 === b2, ok };
   process.stdout.write('  uebergaenge-neuron: ' + (ok ? 'Endzustand gleich (Standbild weg, keine inline-Styles), Ereignis nach der Rückkehr gleich, Zurück-Knopf „' + knopf + '“' : 'ABWEICHUNG Endzustand: ' + JSON.stringify([z1, z2, knopf, zustand, b1 === b2])) + '\n');
+} };
+/* Kontext uebergaenge-parkinson: Gehirn mit Verschluss, Reiter „Krankheiten“, Parkinson (#gehirn/parkinson), mit „← Gehirn“ zurück; das Ereignis muss wieder da sein */
+MODELLE.atlas.kontexte['uebergaenge-parkinson'] = { opt: DESKTOP, adresse: '#gehirn', timeout: 300000, init: [initListener], bereit: ATLAS_GEHIRN_NEURON_BEREIT, async ablauf(t) {
+  const befund = () => t.js(() => { const a = document.getElementById('antikoag'); a.click(); a.click(); return document.getElementById('befund').textContent; });
+  await t.weiter(1500); await t.klick('#rail [data-tab="tabSA"]'); await t.weiter(300); await t.bild('krankheiten');
+  await t.js(() => { const A = window.GehirnApp; A.ausloesen('isch', A.stelle('A. cerebri media M1', 'R', 0.5)); A.zeitSchritt(60); });
+  await t.weiter(1500); await t.klick('#startStop'); const b1 = await befund();
+  await t.klick('#krankheit [data-v="parkinson"]'); await t.bisAdresse('#gehirn/parkinson');
+  await t.echt(100); await t.warteAuf(ATLAS_ORGAN_FERTIG, 'parkinson', 'parkinson'); await t.weiter(1500); await t.bild('parkinson');
+  const knopf = await t.js(() => document.getElementById('atlasZurueck').textContent.trim());
+  await t.klick('#atlasZurueck'); await t.echt(100); await t.warteAuf(ATLAS_GEHIRN_NEURON_BEREIT); await t.weiter(2500);
+  const b2 = await befund(), z = await t.js(ATLAS_ENDZUSTAND), reiter = await t.js(() => !document.getElementById('tabSA').hidden);
+  await t.js(() => window.GehirnApp.stand(0)); await t.weiter(1500); await t.bild('gehirn-zurueck');
+  const ok = ATLAS_ENDZUSTAND_OK(z) && /Gehirn/.test(knopf) && b1 === b2 && b1.length > 0 && reiter;
+  t.erg.uebergaengeParkinson = { endzustand: z, knopf, reiter, befundGleich: b1 === b2, ok };
+  process.stdout.write('  uebergaenge-parkinson: ' + (ok ? 'Endzustand gleich, Ereignis nach der Rückkehr gleich, Reiter „Krankheiten“ offen' : 'ABWEICHUNG Endzustand: ' + JSON.stringify([z, knopf, reiter, b1 === b2])) + '\n');
 } };
 MODELLE.atlas.kontexte['uebergaenge-neuron-handy'] = { opt: HANDY, adresse: '#gehirn', timeout: 300000, init: [initListener], bereit: ATLAS_GEHIRN_NEURON_BEREIT, async ablauf(t) {
   const organ = async (n) => { await t.echt(100); await t.warteAuf(ATLAS_ORGAN_FERTIG, n, n); };
@@ -2437,7 +2481,7 @@ if (require.main === module) (async () => {
   if (cmd === 'aufnehmen' && rest[0]) process.exitCode = await aufnehmen(path.resolve(rest[0]), quelle, nur);
   else if (cmd === 'vergleichen' && rest[1]) process.exitCode = await vergleichen(path.resolve(rest[0]), path.resolve(rest[1]));
   else {
-    console.log('node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|skelett|atlas[:kontext]]');
+    console.log('node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|parkinson|skelett|atlas[:kontext]]');
     console.log('node tools/vergleich.js vergleichen <vorher> <nachher>');
     process.exitCode = 2;
   }
