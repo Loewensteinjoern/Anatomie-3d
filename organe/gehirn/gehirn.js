@@ -852,9 +852,10 @@ var REITER = `<div class="gpane" id="tabAnsicht" hidden>
   <div class="blk"><button id="reset" style="width:100%">Ansicht zurücksetzen</button></div>
 </div>
 <div class="gpane" id="tabSA" hidden>
-  <div class="blk"><h4>Krankheitsbild</h4><p class="s">Wählt das Krankheitsbild. Parkinson öffnet eine eigene Ansicht mit Gehirn, Nervenzellen und Mensch.</p>
+  <div class="blk"><h4>Krankheitsbild</h4><p class="s">Wählt das Krankheitsbild, das im Modell gezeigt wird.</p>
     <div class="seg" id="krankheit"><button data-v="schlaganfall" aria-pressed="true">Schlaganfall</button><button data-v="parkinson" aria-pressed="false">Parkinson</button></div>
   </div>
+  <div id="saBlock">
   <div class="task" id="aufgabeAktiv" hidden><p id="aufgBanner"></p><button id="pruefen2">Prüfen</button><p class="erg" id="aufgErg2" hidden></p></div>
   <div class="blk"><h4>1. Ereignis wählen</h4><p class="s">Wählt, was im Gefäß passiert. Danach eine Arterie im Modell antippen.</p>
     <div class="seg"><button id="wVerschluss" aria-pressed="false">Verschluss (Infarkt)</button><button id="wBlutung" aria-pressed="false">Blutung</button></div>
@@ -881,6 +882,23 @@ var REITER = `<div class="gpane" id="tabAnsicht" hidden>
     <div class="leg"><span class="sw" style="background:#cfd8de"></span><span>Katheter der Thrombektomie</span></div>
   </div>
   <div class="blk"><button id="saNeu" style="width:100%">Neu beginnen</button></div>
+  </div>
+  <div id="pkBlock" hidden>
+  <div class="blk"><h4>Parkinson im Gehirn</h4><p>Die Substantia nigra („schwarze Substanz“) im Mittelhirn stellt Dopamin her. Über lange Fortsätze gelangt es ins Striatum (Putamen und Nucleus caudatus). Das Striatum braucht Dopamin, um Bewegungen auszuwählen und zu dosieren.</p></div>
+  <div class="blk"><div class="pkz"><b>Substantia nigra</b><span id="pkNigra"></span></div><p class="s">Stellt ein, wie viele Nervenzellen noch da sind.</p>
+    <div class="rng"><input type="range" id="pkRegler" min="0" max="100" step="5" value="100" aria-label="Substantia nigra"></div>
+    <div class="seg"><button id="pkVerlauf" aria-pressed="false">Verlauf abspielen</button></div>
+    <div class="pkz"><b>Dopamin im Striatum</b><span id="pkDopamin"></span></div>
+    <p id="pkText" aria-live="polite"></p>
+  </div>
+  <div class="blk"><h4>Legende</h4>
+    <div class="leg"><span class="sw" style="background:linear-gradient(90deg,#3b2118,#d9cdc1);outline:1px solid #e8dccb"></span><span>Substantia nigra: je blasser, desto weniger Nervenzellen</span></div>
+    <div class="leg"><span class="sw" style="background:linear-gradient(90deg,#ffd45e 50%,#7f8b91 50%);height:4px;margin-top:8px"></span><span>Weg zum Striatum (nigrostriatale Bahn); grau: untergegangen</span></div>
+    <div class="leg"><span class="sw" style="background:#f0801a;border-radius:50%"></span><span>Dopamin auf dem Weg ins Striatum</span></div>
+    <p class="s">Vereinfacht: Das Modell zeigt beide Seiten gleich. Meist beginnt Parkinson auf einer Körperseite.</p>
+  </div>
+  <div class="blk"><button id="pkOeffnen" style="width:100%">Parkinson-Ansicht öffnen</button><p class="s" style="margin-top:6px">Eigene Ansicht mit Gehirn, Nervenzellen und Mensch, dazu Arten, Medikamente, Symptome und Üben.</p></div>
+  </div>
 </div>
 <div class="gpane" id="tabSym" hidden>
   <p class="s">Ein Symptom antippen: Das Programm setzt den passenden Gefäßverschluss, dreht das Modell in die richtige Ansicht und lässt den Zeitraffer bis 3 Stunden laufen. Die rote gestrichelte Linie umrandet das Gebiet, das ausfällt.</p>
@@ -929,6 +947,7 @@ var REITER = `<div class="gpane" id="tabAnsicht" hidden>
   <p><b>Schnitt:</b> Die Schnittfläche zeigt graue Substanz (Rinde, Kerne), weiße Substanz (Mark) und die Kerne in Lehrfarben: Thalamus grün, Putamen orange, Pallidum hellorange, Nucleus caudatus violett, Capsula interna gelb, Hippocampus rosa.</p>
   <p><b>Schlaganfall:</b> Im Reiter „Krankheiten“ Verschluss oder Blutung wählen und eine Arterie antippen. Mit „Start“ läuft der Zeitraffer: Violett ist das bedrohte Gewebe (Penumbra), schwarz das abgestorbene. Je weiter am Anfang eines Gefäßes der Verschluss sitzt, desto größer das Gebiet. Der Befund zeigt die Ausfälle und den Verlauf. Für Gefäße an der Innenfläche die andere Hirnhälfte ausblenden, für die Gefäße der Hirnbasis das Modell von unten ansehen.</p>
   <p><b>Zeit ist Hirn:</b> Die Zeiten im Zeitraffer sind vereinfachte Richtwerte. Beim echten Menschen hängt das Absterben stark von den Umgehungskreisläufen ab.</p>
+  <p><b>Parkinson:</b> Im Reiter „Krankheiten“ Parkinson wählen. Mit dem Regler „Substantia nigra“ oder mit „Verlauf abspielen“ gehen Nervenzellen unter: Die Substantia nigra wird blasser, der Weg zum Striatum erlischt nach und nach.</p>
   <p class="muted">Lernmodell für die Pflegeausbildung, kein Medizinprodukt. Gefäßverläufe und Versorgungsgebiete sind vereinfacht; bei echten Menschen gibt es viele Varianten.</p>
 </div>`;
 
@@ -1326,7 +1345,7 @@ function stellen() {
   KERNE.forEach(function (K) {
     var T = TEIL.filter(function (x) { return x.teil === K.teil && x.seite === K.seite; })[0];
     K.netz.position.copy(T.versatz);
-    K.netz.visible = I.innen && I[K.seite] && (O || I.zerlegt > 0.02 || s);
+    K.netz.visible = (I.innen || !!pk && !!PK_KERN[K.id]) && I[K.seite] && (O || I.zerlegt > 0.02 || s);
     ebenen(K.netz.material, E);
   });
   gefaesse.visible = I.arterien && ganz; ebenen(gefaesse.material, E); gefaesse.renderOrder = 3;
@@ -1335,6 +1354,7 @@ function stellen() {
   gerinnsel.visible = !!d && d.typ === 'isch' && !d.offen && ganz;
   haematom.visible = !!d && d.typ === 'blut' && d.art !== 'sab' && ganz;
   U.uHideL.value = I.L ? 0 : 1; U.uHideR.value = I.R ? 0 : 1;
+  if (PK) pkStellen(ganz, E);
   lv++;
 }
 function deckendSetzen(v) { I.deckend = v; $('durch').value = String(Math.round(v * 100)); $('durchWert').textContent = Math.round(v * 100) + ' %'; }
@@ -1790,7 +1810,7 @@ function wegLoeschen() {
    9. Symptome (Vorfuehrung) und Aufgaben
    ===================================================================== */
 function vorfuehren(s) {
-  werkzeug(null); waehle(null); zuruecksetzen();
+  pkAus(); werkzeug(null); waehle(null); zuruecksetzen();
   if (I.zerlegt > 0.02) zerlegen(0);
   schnittAus();
   var k = s.kollat || 'gut'; if (I.kollat !== k) $('kollat').querySelector('[data-v="' + k + '"]').click();
@@ -1814,6 +1834,170 @@ function pruefen() {
 }
 function bannerZeigen() { $('aufgabeAktiv').hidden = !aufgabe; if (aufgabe) $('aufgBanner').textContent = aufgabe.titel + ': ' + aufgabe.auftrag; }
 function einer(box, b) { Array.prototype.forEach.call(box.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }
+
+/* =====================================================================
+   9b. Parkinson im 3D-Gehirn (Reiter "Krankheiten"): Blick von innen auf die rechte Haelfte, Substantia nigra und Striatum, dazwischen der Weg
+   (nigrostriatale Bahn) mit Dopamin. Der Regler laesst Zellen untergehen: Die Substantia nigra wird blasser, die Fasern erloeschen nacheinander, zuerst
+   die zum hinteren Putamen. Ein Schlaganfall wird gemerkt (neMerken, Abschnitt 13b) und ist beim Zurueckschalten wieder da. Texte freigegeben:
+   docs/freigaben/parkinson-3d-texte.md. Knopf "Parkinson-Ansicht öffnen": #gehirn/parkinson, der Wert geht mit (Kern.Szenarien.wahl.parkinson).
+   Three.js-Objekte entstehen erst beim ersten Aufruf; kein Zufall, die Punkte folgen der Uhr der Stroemung.
+   ===================================================================== */
+var PK_KERN = { Substantia_nigra: 'nigra', Putamen: 'putamen', Nucleus_caudatus: 'caudatus' };
+/* Enden der Fasern rechts (mm, x rechts, y vorn, z oben; links gespiegelt), in der Reihenfolge, in der sie erloeschen: hinteres Putamen, vorderes Putamen, Nucleus caudatus */
+var PK_ZIELE = [[25.5, -2, 1], [26, 1, 5], [25, 3, -2], [26, 5, 8], [25.5, 7, 2], [24.5, 10, 9], [25, 12, -2], [25, 15, 5], [24, 19, 8], [24, 21, 0], [12, 16, 14], [13, 21, 10], [13, 24, 2], [13, 28, 6]];
+var PK_N = PK_ZIELE.length, PK_TEILE = 48;                 /* Fasern je Seite, Abschnitte je Faser */
+var PK_EXT = [9.4, 7.4], PK_MITTE = [12, 7, 1], PK_BLICK = [-PI / 2 - 0.1, 1.42], PK_DECKEND = 0.15;   /* Ausschnitt (cm), Blickpunkt (mm), Richtung, Hirnoberflaeche */
+var PK_RAND = 0.4 / 127;                                   /* Rand 0,4 mm; die Normalen sind ganze Zahlen bis 127 */
+/* Zellen -> Dopamin und die Worte dazu wie in parkinson.js (KOP, nigraWort, dopaWort): bei Aenderungen beide anpassen */
+var PK_KOP = [[0, 3], [20, 24], [35, 46], [50, 70], [70, 88], [100, 100]];
+function pkDopa(n) { for (var i = 1; i < PK_KOP.length; i++) if (n <= PK_KOP[i][0]) { var a = PK_KOP[i - 1], b = PK_KOP[i]; return (a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0])) / 100; } return 1; }
+function pkNigraWort(n) { return n >= 95 ? 'vollständig' : n >= 75 ? 'etwas weniger' : n >= 55 ? 'deutlich weniger' : n >= 25 ? 'stark geschrumpft' : n > 0 ? 'nur noch Reste' : 'keine Zellen mehr'; }
+function pkDopaWort(x) { return x >= 0.86 ? 'normal' : x >= 0.66 ? 'etwas zu wenig' : x >= 0.4 ? 'zu wenig' : x >= 0.15 ? 'sehr wenig' : 'fast keines'; }
+var PK_TEXT = {
+  gesund: ['Gesund:', ' Alle Nervenzellen der Substantia nigra arbeiten. Sie schicken gleichmäßig Dopamin ins Striatum.'],
+  ausgleich: ['', 'Nervenzellen gehen unter. Mit ihnen verschwindet der dunkle Farbstoff Neuromelanin, die Substantia nigra wird blasser. Die übrigen Zellen gleichen den Verlust noch aus.'],
+  mangel: ['', 'Der Ausgleich reicht nicht mehr: Im Striatum fehlt Dopamin, zuerst im hinteren Putamen. Bewegungen werden langsamer und kleiner (Bradykinese), die Muskeln steif (Rigor), oft zittert eine Hand in Ruhe (Ruhetremor).']
+};
+var pk = null;                                             /* { n: Zellen in %, lauf: Stand von "Verlauf abspielen" oder null, merk: Stand des Gehirns davor }; null = Schlaganfall */
+var PK = null, pkNeu = false, pkM = new THREE.Matrix4();
+function pkBauen() {
+  if (PK) return;
+  var leucht = Kern.srgb(0xFFD45E), dunkel = Kern.srgb(0x3B2118);
+  PK = { seite: {}, fasern: [], kern: [], leucht: leucht, grau: Kern.srgb(0x7F8B91), dunkel: dunkel, blass: Kern.srgb(0xD9CDC1).multiplyScalar(HELL), rand: null, punkte: null };
+  PK.rand = new THREE.MeshBasicMaterial({ color: Kern.srgb(0xE8DCCB), side: THREE.BackSide, transparent: true, clippingPlanes: [] });
+  KERNE.forEach(function (K) { if (PK_KERN[K.id]) PK.kern.push({ K: K, farbe: K.netz.material.color.clone() }); });
+  ['R', 'L'].forEach(function (s) {
+    var v = s === 'R' ? 1 : -1, g = PK.seite[s] = new THREE.Group(); root.add(g);
+    /* heller Rand: dasselbe Netz, entlang der Normalen etwas groesser, nur Rueckseiten */
+    PK.kern.forEach(function (x) {
+      if (x.K.id !== 'Substantia_nigra' || x.K.seite !== s) return;
+      var q = x.K.netz.geometry, p = q.attributes.position, n = q.attributes.normal, pos = new Float32Array(p.count * 3), i;
+      for (i = 0; i < p.count; i++) { pos[i * 3] = p.getX(i) + n.getX(i) * PK_RAND; pos[i * 3 + 1] = p.getY(i) + n.getY(i) * PK_RAND; pos[i * 3 + 2] = p.getZ(i) + n.getZ(i) * PK_RAND; }
+      var h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.BufferAttribute(pos, 3)); h.setIndex(q.index.clone());
+      var r = new THREE.Mesh(h, PK.rand); r.renderOrder = 3; g.add(r);
+    });
+    PK_ZIELE.forEach(function (z, nr) {
+      var j = nr * 5 % PK_N / (PK_N - 1) - 0.5, f = z[0] < 20 ? 0.75 : 1;   /* Fasern leicht aufgefaechert, zum Nucleus caudatus steiler */
+      var c = new THREE.CatmullRomCurve3([V(v * (6.6 + j * 3.4), -7.5 + j * 0.8, -7.9), V(v * (9 + j * 1.6) * f, -4 + j, -4.6 - j), V(v * (14.5 + j * 1.4) * f, 1 + z[1] * 0.16, -1.6 + z[2] * 0.22), V(v * z[0], z[1], z[2])]);
+      var m = std(leucht, 0.5, { transparent: true }), h = new THREE.MeshBasicMaterial({ color: leucht, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, clippingPlanes: [] });
+      var a = new THREE.Mesh(new THREE.TubeGeometry(c, PK_TEILE, 0.3, 6), m), b = new THREE.Mesh(new THREE.TubeGeometry(c, PK_TEILE, 0.85, 8), h);
+      a.renderOrder = 6; b.renderOrder = 5; g.add(a); g.add(b);
+      PK.fasern.push({ seite: s, nr: nr, m: m, h: h, schein: b, pts: c.getSpacedPoints(PK_TEILE), k: 1 });
+    });
+  });
+  var pm = std(0xF0801A, 0.35, { transparent: true }); pm.emissive = Kern.srgb(0xF0801A).multiplyScalar(0.45);
+  PK.punkte = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), pm, 2 * PK_N * 8); PK.punkte.frustumCulled = false; PK.punkte.count = 0; PK.punkte.renderOrder = 7; root.add(PK.punkte);
+}
+/* Sichtbarkeit und Schnitt, aus stellen() */
+function pkStellen(ganz, E) {
+  var an = !!pk && ganz && (I.deckend < 0.999 || I.schnitt !== 'aus');
+  PK.seite.L.visible = an && I.L; PK.seite.R.visible = an && I.R; PK.punkte.visible = an;
+  ebenen(PK.rand, E); ebenen(PK.punkte.material, E); PK.fasern.forEach(function (F) { ebenen(F.m, E); ebenen(F.h, E); });
+  pkNeu = true;
+}
+/* Putamen und Nucleus caudatus durchscheinend (der Weg endet in ihnen), Substantia nigra in ihrer Farbe; an = false: wie im uebrigen Modell */
+function pkKerne(an) {
+  PK.kern.forEach(function (x) {
+    var m = x.K.netz.material, nigra = x.K.id === 'Substantia_nigra', g = an && !nigra;
+    glas(m, an); m.opacity = g ? 0.42 : 1; m.depthWrite = !g; x.K.netz.renderOrder = an && nigra ? 4 : 0;   /* nach der Hirnoberflaeche gezeichnet: kein Schleier darueber */
+    if (!an) m.color.copy(x.farbe);
+  });
+}
+/* Zellen in der Substantia nigra (0..100): Farbe, Fasern, Worte */
+function pkWert(n) {
+  if (!pk) return;
+  pk.n = n = Math.max(0, Math.min(100, Math.round(n)));
+  PK.kern.forEach(function (x) { if (x.K.id === 'Substantia_nigra') x.K.netz.material.color.copy(PK.dunkel).lerp(PK.blass, Math.pow(1 - n / 100, 1.4)); });
+  PK.fasern.forEach(function (F) {
+    var k = F.k = Math.max(0, Math.min(1, n / 100 * PK_N - (PK_N - 1 - F.nr)));
+    F.m.color.copy(PK.grau).lerp(PK.leucht, k); F.m.emissive.copy(PK.leucht).multiplyScalar(0.55 * k); F.m.opacity = 0.35 + 0.65 * k; F.h.opacity = 0.16 * k; F.schein.visible = k > 0.01;
+  });
+  var t = PK_TEXT[n >= 95 ? 'gesund' : n >= 50 ? 'ausgleich' : 'mangel'], x = $('pkText'), w = pkNigraWort(n), r = $('pkRegler');
+  if (x.textContent !== t[0] + t[1]) { leeren(x); if (t[0]) x.appendChild(el('b', null, t[0])); x.appendChild(document.createTextNode(t[1])); }
+  $('pkNigra').textContent = w; $('pkDopamin').textContent = pkDopaWort(pkDopa(n)); r.value = String(n); r.setAttribute('aria-valuetext', w);
+  pkNeu = true;
+}
+/* Dopamin: Je lebender Faser wandern Punkte zum Striatum. Zusammen sind es so viele, wie dort Dopamin ankommt; die uebrigen Fasern tragen also mehr (Ausgleich) */
+function pkBild() {
+  if (!pk || !PK.punkte.visible || !(spielt || pkNeu)) return;
+  pkNeu = false;
+  var z = 0, je = pk.n > 0 ? Math.max(1, Math.min(8, Math.round(3 * pkDopa(pk.n) / (pk.n / 100)))) : 0;
+  PK.fasern.forEach(function (F) {
+    if (F.k < 0.5 || !I[F.seite]) return;
+    for (var j = 0; j < je; j++) {
+      var p = uhr * 0.2 + j / je + F.nr * 0.382; p -= Math.floor(p);
+      var x = p * PK_TEILE, a = Math.min(PK_TEILE - 1, Math.floor(x)), f = x - a, A = F.pts[a], B = F.pts[a + 1], g = Math.max(0.01, 0.7 * Math.min(1, p / 0.06, (1 - p) / 0.08));
+      pkM.makeScale(g, g, g); pkM.setPosition(A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f, A.z + (B.z - A.z) * f);
+      PK.punkte.setMatrixAt(z++, pkM);
+    }
+  });
+  PK.punkte.count = z; PK.punkte.instanceMatrix.needsUpdate = true;
+}
+function pkNamen(an) {
+  if (!an) { Object.keys(ANKER).forEach(function (id) { if (id.indexOf('pk_') === 0) delete ANKER[id]; }); return; }
+  Object.keys(PK_KERN).forEach(function (id) { ANKER['pk_' + PK_KERN[id]] = { art: 'innen', k: ANKER['i_' + id].k }; });
+  ANKER.pk_weg = { art: 'innen', k: PK.fasern.filter(function (F) { return F.nr === 11; }).map(function (F) { var p = F.pts[Math.round(PK_TEILE * 0.45)].clone().applyMatrix4(root.matrixWorld); return { p: p, n: null, s: F.seite, m: p }; }) };
+  if (LAB.pk_weg) return;
+  [['pk_nigra', 'Substantia nigra', 'schwarze Substanz'], ['pk_weg', 'Weg zum Striatum', ''], ['pk_putamen', 'Putamen', ''], ['pk_caudatus', 'Nucleus caudatus', 'Schweifkern']].forEach(function (x) { LAB[x[0]] = Kern.beschriftung(labelBox, leaderSvg, x[1], x[2]); LAB[x[0]].h = true; });
+}
+/* Reiter "Krankheiten": Bereich des gewaehlten Krankheitsbilds */
+function pkLeiste(an) {
+  einer($('krankheit'), $('krankheit').querySelector('[data-v="' + (an ? 'parkinson' : 'schlaganfall') + '"]'));
+  $('saBlock').hidden = an; $('pkBlock').hidden = !an;
+  var r = $('rail'); r.scrollTop = 0;
+  if (an && schmal() && !$('tabSA').hidden) r.scrollTop = $('pkBlock').getBoundingClientRect().top - $('reiter').getBoundingClientRect().bottom - 8;   /* Handy: der Regler ist gleich zu sehen */
+}
+/* Blick von innen auf die rechte Haelfte; sofort: ohne Fahrt (Rueckkehr aus der Parkinson-Ansicht) */
+function pkAnsicht(sofort) {
+  var w = window.innerWidth, h = window.innerHeight, dth = PK_BLICK[0] - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI;
+  schnittAus(); if (I.zerlegt > 0.02) zerlegen(0);
+  I.innen = false; druck('innen', false); I.arterien = false; druck('art', false); deckendSetzen(PK_DECKEND);
+  haelfte('L', false); haelfte('R', true); halbAuto = true; stromNeu = true; ausschnitt(null); stellen();
+  ext = PK_EXT; fitDist = abstandFuer(ext, bereich(w, h), camera.fov, h);
+  var z = { theta: view.theta + dth, phi: PK_BLICK[1], dist: fitDist, target: V(PK_MITTE[0], PK_MITTE[1], PK_MITTE[2]).applyMatrix4(root.matrixWorld) };
+  if (sofort) { orbit.anim = null; view.theta = z.theta; view.phi = z.phi; view.dist = z.dist; view.target.copy(z.target); } else orbit.anim = Kern.fahrt(view, z, sparsam ? 1 : 900);
+}
+/* Wer am Regler zieht, soll die Wirkung sehen: Hirnoberflaeche wieder durchscheinend (z. B. nach der Auswahl eines Rindenfelds) */
+function pkSichtbar() { if (I.deckend > 0.5 && I.schnitt === 'aus') { deckendSetzen(PK_DECKEND); stellen(); } }
+/* merk: Stand aus neMerken (Rueckkehr aus der Parkinson-Ansicht), sonst wird er hier gemerkt */
+function pkAn(n, merk) {
+  if (fz || abgebaut || !META) return;
+  if (pk) { pkAnsicht(); return; }
+  var zurueck = umg.von === 'parkinson' && !bereit;
+  if (!merk) {
+    laufen(false); werkzeug(null); waehle(null);
+    var a = orbit.anim ? orbit.anim.t : view;
+    merk = neMerken(); merk.blick = { theta: a.theta, phi: a.phi, zoom: fitDist ? a.dist / fitDist : 1, ziel: a.target.toArray(), L: I.L, R: I.R, halb: halbAuto, aktiv: aktiv };
+    if (d) zuruecksetzen();
+  }
+  if (I.farbe !== 'natur') $('farbe').querySelector('[data-v="natur"]').click();
+  pkBauen(); pk = { n: 100, lauf: null, merk: merk };
+  pkKerne(true); pkNamen(true); pkLeiste(true); pkWert(n); pkAnsicht(zurueck);
+}
+/* zurueck zum Schlaganfall: Ansicht und Ereignis wie vorher */
+function pkAus() {
+  if (!pk) return;
+  var m = pk.merk, b = m.blick, w = window.innerWidth, h = window.innerHeight;
+  pkStopp(); waehle(null); pk = null; pkKerne(false); pkNamen(false); pkLeiste(false);
+  schnittAus(); if (I.zerlegt > 0.02) zerlegen(0);
+  haelfte('L', b.L); haelfte('R', b.R); halbAuto = b.halb;
+  var dth = b.theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI;
+  ext = EXT; fitDist = abstandFuer(ext, bereich(w, h), camera.fov, h); ausschnitt(b.aktiv);
+  orbit.anim = Kern.fahrt(view, { theta: view.theta + dth, phi: b.phi, dist: fitDist * b.zoom, target: V(b.ziel[0], b.ziel[1], b.ziel[2]) }, sparsam ? 1 : 900);
+  neWiederherstellen(m);
+}
+/* "Verlauf abspielen" wie in der Parkinson-Ansicht: von vollstaendig bis auf Reste, 5 % je Sekunde */
+function pkStopp() { if (pk) pk.lauf = null; $('pkVerlauf').textContent = 'Verlauf abspielen'; druck('pkVerlauf', false); }
+function pkVerlauf() { if (!pk) return; if (pk.lauf !== null) { pkStopp(); return; } pkSichtbar(); pkWert(100); pk.lauf = 100; $('pkVerlauf').textContent = 'Anhalten'; druck('pkVerlauf', true); }
+function pkVerlaufSchritt(dt) { pk.lauf -= dt * 5; var n = Math.max(8, Math.round(pk.lauf)); if (n !== pk.n) pkWert(n); if (n <= 8) pkStopp(); }
+function pkOeffnen() {
+  if (!pk || fz || abgebaut || neWartet || !App.ready) return;
+  pkStopp(); neMerker = pk.merk; Kern.Szenarien.wahl.parkinson = { n: pk.n };
+  location.hash = Kern.organAdresse('parkinson');
+}
+function pkStand() { return pk ? { n: pk.n, dopamin: pkDopa(pk.n), nigra: pkNigraWort(pk.n), wort: pkDopaWort(pkDopa(pk.n)), fasern: PK.fasern.filter(function (F) { return F.seite === 'R' && F.k >= 0.5; }).length, punkte: PK.punkte.count, laeuft: pk.lauf !== null } : null; }
+$('krankheit').querySelector('[data-v="parkinson"]').onclick = function () { if (!fz && !neWartet && App.ready) pkAn(pk ? pk.n : 100); };
+$('krankheit').querySelector('[data-v="schlaganfall"]').onclick = function () { if (!fz && App.ready) pkAus(); };
 
 /* =====================================================================
    10. Auswahl: Antippen, Infokarte, Liste der Strukturen
@@ -1848,11 +2032,12 @@ function strahlAn(cx, cy) { var r = canvas.getBoundingClientRect(); ndc.set((cx 
 function trefferAn(cx, cy) {
   strahlAn(cx, cy);
   var liste = []; TEIL.forEach(function (T) { if (T.netz.visible) liste.push(T.netz); }); KERNE.forEach(function (K) { if (K.netz.visible) liste.push(K.netz); }); if (gefaesse.visible) liste.push(gefaesse);
-  return strahl.intersectObjects(liste, false).filter(function (t) {
+  var alle = strahl.intersectObjects(liste, false).filter(function (t) {
     if (I.schnitt !== 'aus' && ebene.distanceToPoint(t.point) < -0.2 * SK) return false;
     if (t.object !== gefaesse) return true;
     var s = arterieBei(t).side; return !(s === 'L' && !I.L || s === 'R' && !I.R);
-  })[0] || null;
+  });
+  return pk && I.deckend < 0.999 && alle.filter(function (t) { return PK_KERN[t.object.userData.innen]; })[0] || alle[0] || null;   /* Parkinson: Substantia nigra und Striatum durch die Hirnoberflaeche hindurch antippen */
 }
 function arterieBei(t) { return META.arteries[NETZ.zu[gefaesse.userData.knoten[t.face.a]]]; }
 /* Knoten des Gefaessnetzes nahe am Bildschirmpunkt (auch duenne Aeste lassen sich mit dem Finger treffen) */
@@ -1959,10 +2144,11 @@ function keinMenue(e) { e.preventDefault(); }
 var ZEIGER = [['pointerdown', zeigerAb], ['pointermove', zeigerZug], ['pointerup', zeigerAuf], ['pointercancel', zeigerAuf], ['contextmenu', keinMenue]];
 ZEIGER.forEach(function (z) { canvas.addEventListener(z[0], z[1]); });
 var orbit = Kern.orbit(canvas, view, { minDist: 6, maxDist: 110 });
+var ext = EXT;                                             /* gezeigter Ausschnitt (cm): ganzes Gehirn oder PK_EXT (Abschnitt 9b) */
 function bereich(w, h) { var t = $('tools').getBoundingClientRect(); return bereichFuer(w, h, t.top, t.bottom, !!d); }
 function fahre(theta, phi) {
   var dt = theta - view.theta; dt -= Math.round(dt / (2 * PI)) * 2 * PI;
-  fitDist = abstandFuer(EXT, bereich(window.innerWidth, window.innerHeight), camera.fov, window.innerHeight);
+  ext = EXT; fitDist = abstandFuer(EXT, bereich(window.innerWidth, window.innerHeight), camera.fov, window.innerHeight);
   orbit.anim = Kern.fahrt(view, { theta: view.theta + dt, phi: phi, dist: fitDist, target: V(ZIEL[0], ZIEL[1], ZIEL[2]) }, sparsam ? 1 : 700);
 }
 /* Ansichten: [theta, phi, linke Haelfte, rechte Haelfte] */
@@ -1991,7 +2177,7 @@ function wzLoeschen() { document.body.style.removeProperty('--wz'); if (!documen
 var wzBeob = window.ResizeObserver ? new ResizeObserver(wzMessen) : null; if (wzBeob) wzBeob.observe($('tools'));
 function groesse(w, h, nurBereich) {
   if (!nurBereich) { platz(); return; }
-  var r = bereich(w, h), x = abstandFuer(EXT, r, camera.fov, h);
+  var r = bereich(w, h), x = abstandFuer(ext, r, camera.fov, h);
   camera.setViewOffset(w, h, w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2, w, h); camera.updateProjectionMatrix();
   if (!fitDist || !orbit.anim && Math.abs(view.dist - fitDist) < 1e-6) view.dist = x; else if (orbit.anim && orbit.anim.t.dist === fitDist) orbit.anim.t.dist = x;
   fitDist = x;
@@ -2030,6 +2216,7 @@ function ankerSammeln() {
 function namenJetzt() {   /* welche Namen in dieser Ansicht gezeigt werden sollen */
   if (!zeigeNamen || !bereit || I.zerlegt > 0.02 || schmal() && $('info').classList.contains('show')) return [];
   var innen = I.innen && (I.deckend < 0.999 || I.schnitt !== 'aus');
+  if (pk && (I.deckend < 0.999 || I.schnitt !== 'aus')) return Object.keys(ANKER).filter(function (id) { return id.indexOf('pk_') === 0 || innen && ANKER[id].art === 'innen' && !PK_KERN[id.slice(2)]; });
   if (innen) return Object.keys(ANKER).filter(function (id) { return ANKER[id].art === 'innen'; });
   if (I.schnitt !== 'aus') return [];
   return NAMEN.filter(function (N) { return N.art !== 'arterie' || I.arterien; }).map(function (N) { return N.id; });
@@ -2061,7 +2248,7 @@ function sichtPruefen(now) {
 }
 function namenSetzen(w, h) {
   var key = blick() + '|' + sichtVer; if (key === letzt) return; letzt = key;
-  var eng = schmal(), r = bereich(w, h), cx = (r.x0 + r.x1) / 2, px = h / (2 * view.dist * Math.tan(camera.fov * PI / 360)), halb = EXT[0] / 2 * px, da = {}, items = [];
+  var eng = schmal(), r = bereich(w, h), cx = (r.x0 + r.x1) / 2, px = h / (2 * view.dist * Math.tan(camera.fov * PI / 360)), halb = ext[0] / 2 * px, da = {}, items = [];
   var L = Math.min(cx - 20, Math.max(r.x0 + r.labW, cx - halb - 14)), R = Math.max(cx + 20, Math.min(r.x1 - r.labW, cx + halb + 14));
   namenJetzt().forEach(function (id) {
     if (!VIS[id] || eng && !LAB[id].h) return;
@@ -2110,7 +2297,7 @@ function reiter(id) {
   auswahl('farbe', function (v) { I.farbe = v; if (META) faerben(); legende(); });
   auswahl('schnitt', function (v) { I.schnitt = v; $('schnittRegler').hidden = v === 'aus'; stellen(); if (v !== 'aus') { fahre.apply(null, SCHNITT_BLICK[v]); ausschnitt(null); } });   /* Blick auf die Schnittflaeche */
   schalter('art', function () { I.arterien = !I.arterien; druck('art', I.arterien); stromNeu = true; stellen(); });
-  schalter('innen', function () { I.innen = !I.innen; druck('innen', I.innen); if (I.innen && I.deckend > 0.999 && I.zerlegt < 0.02 && I.schnitt === 'aus') deckendSetzen(0.3); else if (!I.innen && !d) deckendSetzen(1); stellen(); });   /* hinter der deckenden Oberflaeche waeren sie nicht zu sehen */
+  schalter('innen', function () { I.innen = !I.innen; druck('innen', I.innen); if (I.innen && I.deckend > 0.999 && I.zerlegt < 0.02 && I.schnitt === 'aus') deckendSetzen(0.3); else if (!I.innen && !d && !pk) deckendSetzen(1); stellen(); });   /* hinter der deckenden Oberflaeche waeren sie nicht zu sehen */
   schalter('links', function () { halbAuto = false; haelfte('L', !I.L); stromNeu = true; stellen(); });
   schalter('rechts', function () { halbAuto = false; haelfte('R', !I.R); stromNeu = true; stellen(); });
   schalter('bLab', function () { zeigeNamen = !zeigeNamen; this.classList.toggle('on', zeigeNamen); lv++; });
@@ -2118,12 +2305,14 @@ function reiter(id) {
   regler('durch', 'durchWert', function (v) { I.deckend = v; stellen(); });
   regler('schnittPos', 'schnittWert', function (v) { I.lage = v; stellen(); });
   schalter('zusammen', function () { zerlegen(0); }); schalter('auseinander', function () { zerlegen(1); });
-  schalter('reset', function () { schnittAus(); if (I.zerlegt > 0.02) zerlegen(0); if (I.innen) { I.innen = false; druck('innen', false); } deckendSetzen(1); waehle(null); gehe('rechts'); });
+  schalter('reset', function () { if (pk) { waehle(null); pkAnsicht(); return; } schnittAus(); if (I.zerlegt > 0.02) zerlegen(0); if (I.innen) { I.innen = false; druck('innen', false); } deckendSetzen(1); waehle(null); gehe('rechts'); });
   schalter('bCls', function () { waehle(null); });
   schalter('wVerschluss', function () { werkzeug(I.werkzeug === 'isch' ? null : 'isch'); }); schalter('wBlutung', function () { werkzeug(I.werkzeug === 'blut' ? null : 'blut'); });
   auswahl('kollat', function (v) { I.kollat = v; U.uColF.value = v === 'gut' ? 1.3 : 0.55; if (d) ausloesen(d.typ, d.knoten); else if (META) stromSetzen(wege(false)); });
   schalter('antikoag', function () { I.antikoag = !I.antikoag; druck('antikoag', I.antikoag); if (d) befund(); });
   auswahl('tempo', function (v) { zeit.tempo = Number(v); });
+  schalter('pkVerlauf', pkVerlauf); schalter('pkOeffnen', pkOeffnen);
+  $('pkRegler').addEventListener('input', function () { pkStopp(); pkSichtbar(); pkWert(Number(this.value)); });
   ['startStop', 'startStop2'].forEach(function (id) { schalter(id, function () { if (!d) { hinweis('Zuerst einen Verschluss oder eine Blutung auslösen.'); return; } laufen(!zeit.laeuft); }); });
   schalter('saNeu', function () { werkzeug(null); zuruecksetzen(); });
   schalter('pruefen', pruefen); schalter('pruefen2', pruefen);
@@ -2136,7 +2325,7 @@ function reiter(id) {
   PROPHYLAXE.forEach(function (x) { var p = el('p'); p.appendChild(el('b', null, x[0] + ': ')); p.appendChild(document.createTextNode(x[1])); $('prophylaxe').appendChild(p); });
   function liste(id, eintraege, tu) { eintraege.forEach(function (x, i) { var b = el('button', null, (id === 'aufgListe' ? i + 1 + '. ' : '') + x.titel); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { einer($(id), b); tu(x); }); $(id).appendChild(b); }); }
   liste('symListe', SYMPTOME, function (s) { if (bereit) vorfuehren(s); });
-  liste('aufgListe', AUFGABEN, function (a) { aufgabe = a; $('aufgKarte').hidden = false; $('aufgTitel').textContent = a.titel; $('aufgAuftrag').textContent = a.auftrag; $('aufgHinter').textContent = a.hinter; $('aufgErg').hidden = true; $('aufgErg2').hidden = true; bannerZeigen(); });
+  liste('aufgListe', AUFGABEN, function (a) { pkAus(); aufgabe = a; $('aufgKarte').hidden = false; $('aufgTitel').textContent = a.titel; $('aufgAuftrag').textContent = a.auftrag; $('aufgHinter').textContent = a.hinter; $('aufgErg').hidden = true; $('aufgErg2').hidden = true; bannerZeigen(); });
   legende();
 })();
 
@@ -2291,7 +2480,7 @@ function neWiederherstellen(m) {
   if (I.farbe !== m.farbe) knopf('farbe', m.farbe);
   if (I.kollat !== m.kollat) knopf('kollat', m.kollat);
   if (I.antikoag !== m.antikoag) $('antikoag').click();
-  PFLEGE.forEach(function (p, i) { if (m.pflege.indexOf(p.id) >= 0) $('pflege').children[i].click(); });
+  PFLEGE.forEach(function (p, i) { if (m.pflege.indexOf(p.id) >= 0 && !pflege.has(p.id)) $('pflege').children[i].click(); });
   var E = m.ereignis;
   if (E) {
     ausloesen(E.typ, E.knoten);
@@ -2313,7 +2502,7 @@ function neWiederherstellen(m) {
 function neOeffnen() {
   if (fz || abgebaut || neWartet || !App.ready) return;
   if (neP && !neModul() && !neFehl) { neWartet = true; neP.then(function () { neWartet = false; if (!abgebaut) neOeffnen(); }); return; }
-  laufen(false); werkzeug(null); waehle(null);
+  pkAus(); laufen(false); werkzeug(null); waehle(null);
   delete lauf.zerlegen; delete lauf.teil;
   if (I.zerlegt > 0) { I.zerlegt = 0; TEIL.forEach(function (T) { T.zurueck = 1; }); $('expl').value = '0'; $('explWert').textContent = '0 %'; }
   schnittAus();
@@ -2334,13 +2523,6 @@ function neOeffnen() {
 }
 $('bNeuron').onclick = neOeffnen;
 $('iOpen').onclick = neOeffnen;
-/* Reiter "Krankheiten": Schlaganfall steht im Reiter selbst, Parkinson ist ein eigenes Modul (#gehirn/parkinson). Ein laufendes Ereignis kommt nach der Rückkehr wieder (neMerker). */
-$('krankheit').querySelector('[data-v="parkinson"]').onclick = function () {
-  if (fz || abgebaut || neWartet || !App.ready) return;
-  laufen(false); werkzeug(null);
-  neMerker = neMerken();
-  location.hash = Kern.organAdresse('parkinson');
-};
 /* Rückkehr aus dem Neuron: Nahbild an der Stelle, alles andere ausgeblendet; die Fahrt zur Startansicht beginnt nach 450 ms */
 function neRueckkehr() {
   var m = neMerker; neMerker = null;
@@ -2416,7 +2598,7 @@ var App = window.GehirnApp = { neuron: neOeffnen, ready: false, aufbauMs: 0, dre
   /* fuer die Pruefung: Arterie nach Name und Seite an der Stelle anteil (0..1) */
   stelle: function (name, seite, anteil) { var i = META.arteries.findIndex(function (a) { return a.name === name && a.side === seite; }); return NETZ.off[i] + Math.round(anteil * (NETZ.off[i + 1] - NETZ.off[i] - 1)); },
   strom: function () { return { uhr: uhr, teilchen: blutNetz.count, strecken: STR.length, spielt: spielt, tempo: tempo }; },
-  stand: function (t) { spielt = false; uhr = t; stromNeu = true; }, ereignis: function () { return d; }, zeit: zeit, meta: function () { return META; },
+  stand: function (t) { spielt = false; uhr = t; stromNeu = pkNeu = true; }, parkinson: { an: pkAn, aus: pkAus, wert: pkWert, stand: pkStand }, ereignis: function () { return d; }, zeit: zeit, meta: function () { return META; },
   pruefeAufgabe: function (nr) { return AUFGABEN[nr].check(pruefWerte()); }, aufgaben: AUFGABEN, symptome: SYMPTOME };
 var bereitMerker = false;
 function loop(now) {
@@ -2427,7 +2609,8 @@ function loop(now) {
     if (U.uLyse.value > 0.5) U.uFlowT.value += dt;
     Object.keys(lauf).forEach(function (k) { if (lauf[k](now)) delete lauf[k]; });
     if (d && zeit.laeuft && !fz) { zeitSchritt(dt * zeit.tempo); if (now - letzterBefund > 700) { befund(); letzterBefund = now; } }
-    if (!fz) stroemungBild();
+    if (pk && pk.lauf !== null) pkVerlaufSchritt(dt);
+    if (!fz) { stroemungBild(); pkBild(); }
   }
   if (orbit.anim) orbit.anim = Kern.fahrtSchritt(view, orbit.anim, now);
   var weiter = fz ? neFahrtBild(now) : false;
@@ -2443,7 +2626,7 @@ function loop(now) {
 organ.bild = loop; organ.groesse = groesse;
 canvas.addEventListener('click', canvasKlick);
 organ.abbauen = function () {
-  abgebaut = true; bereit = false; bereitMerker = false; fz = null; canvas.style.pointerEvents = ''; clearTimeout(Kern.toast._t);
+  abgebaut = true; bereit = false; bereitMerker = false; fz = null; pk = null; canvas.style.pointerEvents = ''; clearTimeout(Kern.toast._t);
   canvas.removeEventListener('click', canvasKlick); ZEIGER.forEach(function (z) { canvas.removeEventListener(z[0], z[1]); }); canvas.style.cursor = '';
   orbit.loesen(); if (wzBeob) wzBeob.disconnect(); wzLoeschen();
   scene.children.filter(function (o) { return !o.isLight; }).forEach(function (o) { Kern.entsorgen(o, envTex); });
@@ -2459,11 +2642,12 @@ organ.abbauen = function () {
 /* kommt man von woanders (Körper, Adresse), zählen Merker und mitgenommener Schlaganfall nicht mehr */
 if (umg.von !== 'neuron' && umg.von !== 'parkinson') neMerker = null;
 if (umg.von !== 'neuron') { Kern.Szenarien.wahl.neuron = null; }
+if (umg.von !== 'parkinson') Kern.Szenarien.wahl.parkinson = null;
 return bauen().then(function () {
   if (abgebaut) return;
   neP = Kern.organLaden('neuron', { ohneCss: true }).then(function (o) { return o; }, function (e) { neFehl = true; console.warn(e && e.message || e); return null; });   /* nur das Skript, im Hintergrund */
   if (umg.von === 'neuron') { neP.then(function () { if (!abgebaut) { neRueckkehr(); bereitMerker = true; } }); return; }
-  if (umg.von === 'parkinson') { if (neMerker) neWiederherstellen(neMerker); neMerker = null; reiter('tabSA'); }
+  if (umg.von === 'parkinson') { var pw = Kern.Szenarien.wahl.parkinson, pm = neMerker; neMerker = null; reiter('tabSA'); pkAn(pw ? pw.n : 100, pm); }
   bereitMerker = true;
 }).catch(function (e) { if (abgebaut) return; console.error(e); $('bootSt').textContent = 'Fehler beim Aufbau: ' + e.message; });
 }

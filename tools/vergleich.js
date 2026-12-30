@@ -1566,6 +1566,21 @@ const MODELLE = {
       datei: { opt: DESKTOP, lokal: true, async ablauf(t) {
         await t.weiter(1500); await t.bild('uebersicht');
       } },
+      /* Parkinson im 3D-Gehirn: Regler, Pause, Verlauf, Blick von vorn, davor und danach derselbe Schlaganfall */
+      parkinson: { opt: DESKTOP, timeout: 120000, async ablauf(t) {
+        await t.weiter(1500); await t.klick('#rail [data-tab="tabSA"]');
+        await t.js(() => { const A = window.GehirnApp; A.ausloesen('isch', A.stelle('A. cerebri media M1', 'L', 0.5)); A.zeitSchritt(60); A.gehe('links'); });
+        await t.weiter(1500); await t.js(() => window.GehirnApp.stand(0)); await t.weiter(300); await t.bild('schlaganfall');
+        await t.klick('#krankheit [data-v="parkinson"]'); await t.weiter(1500); await t.bild('gesund'); await t.text(); t.erg.parkinson = [];
+        for (const n of [70, 45, 20, 0]) { await t.js((x) => window.GehirnApp.parkinson.wert(x), n); await t.weiter(600); await t.bild('zellen-' + n); t.erg.parkinson.push(await t.js(() => window.GehirnApp.parkinson.stand())); }
+        await t.js(() => window.GehirnApp.parkinson.wert(100)); await t.weiter(500); await t.bild('pause'); await t.weiter(500); await t.bild('pause-2');
+        await t.klick('#bPlay'); await t.klick('#pkVerlauf'); await t.weiter(6000); await t.bild('verlauf'); await t.klick('#pkVerlauf'); await t.klick('#camvorn'); await t.weiter(1500); await t.bild('vorn');
+        await t.js(() => window.GehirnApp.stand(0)); await t.klick('#krankheit [data-v="schlaganfall"]'); await t.weiter(1500); await t.bild('schlaganfall-wieder');
+      } },
+      'parkinson-handy': { opt: HANDY, timeout: 120000, async ablauf(t) {
+        await t.weiter(1500); await t.klick('#rail [data-tab="tabSA"]'); await t.klick('#krankheit [data-v="parkinson"]'); await t.weiter(1500); await t.bild('gesund');
+        await t.js(() => window.GehirnApp.parkinson.wert(30)); await t.weiter(600); await t.bild('zellen-30');
+      } },
       abbau: { opt: DESKTOP, init: [initListener], ablauf: (t) => abbauAblauf(t, 'gehirn', async (t) => {
         await t.klick('#rail [data-tab="tabAnsicht"]'); await t.klick('#schnitt [data-v="horizontal"]'); await t.weiter(900); await t.bild('schnitt');
       }) }
@@ -1922,10 +1937,13 @@ MODELLE.atlas.kontexte['uebergaenge-parkinson'] = { opt: DESKTOP, adresse: '#geh
   await t.weiter(1500); await t.klick('#rail [data-tab="tabSA"]'); await t.weiter(300); await t.bild('krankheiten');
   await t.js(() => { const A = window.GehirnApp; A.ausloesen('isch', A.stelle('A. cerebri media M1', 'R', 0.5)); A.zeitSchritt(60); });
   await t.weiter(1500); await t.klick('#startStop'); const b1 = await befund();
+  /* seit PR 3b bleibt „Parkinson“ im 3D-Gehirn; der Klick danach öffnet gleich die eigene Ansicht (ältere Stände haben den Knopf nicht) */
+  await t.js(() => { const o = document.getElementById('pkOeffnen'), b = document.querySelector('#krankheit [data-v="parkinson"]'), vorher = b.onclick; if (o) b.onclick = () => { vorher(); o.click(); }; });
   await t.klick('#krankheit [data-v="parkinson"]'); await t.bisAdresse('#gehirn/parkinson');
   await t.echt(100); await t.warteAuf(ATLAS_ORGAN_FERTIG, 'parkinson', 'parkinson'); await t.weiter(1500); await t.bild('parkinson');
   const knopf = await t.js(() => document.getElementById('atlasZurueck').textContent.trim());
   await t.klick('#atlasZurueck'); await t.echt(100); await t.warteAuf(ATLAS_GEHIRN_NEURON_BEREIT); await t.weiter(2500);
+  if (await t.js(() => !!document.getElementById('pkOeffnen'))) { await t.bild('gehirn-3d-parkinson'); await t.klick('#krankheit [data-v="schlaganfall"]'); await t.weiter(1500); }   /* zurück im 3D-Gehirn: erst Parkinson, dann das Ereignis */
   const b2 = await befund(), z = await t.js(ATLAS_ENDZUSTAND), reiter = await t.js(() => !document.getElementById('tabSA').hidden);
   await t.js(() => window.GehirnApp.stand(0)); await t.weiter(1500); await t.bild('gehirn-zurueck');
   const ok = ATLAS_ENDZUSTAND_OK(z) && /Gehirn/.test(knopf) && b1 === b2 && b1.length > 0 && reiter;

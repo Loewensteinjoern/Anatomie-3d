@@ -820,6 +820,8 @@ let lz=null;
 function frame(ts){if(lz==null)lz=ts;const r=Math.min(.1,(ts-lz)/1000);if(r<.028)return;lz=ts;if(S.paused)return;
   const d=r*(S.slow?.3:1);verlaufDyn(r);const dn=d*.72,n=Math.max(1,Math.ceil(dn/.012));for(let i=0;i<n;i++)neuLauf(dn/n);
   hirnDyn(d);neuDyn();menschDyn(d);if(SL)SL();}
+/* aus dem 3D-Gehirn: der dort eingestellte Wert der Substantia nigra (gehirn.js, Abschnitt 9b), wie am Regler */
+const vonGehirn=umg.von==='gehirn'&&Kern.Szenarien.wahl.parkinson;if(vonGehirn){S.n=vonGehirn.n;if(S.n<95)S.art='pk_aequ';}
 rechne();buildHirn();buildNeuron();buildMensch();buildUI();bind();setBig('');neu();syncPause();
 
 /* =====================================================================
@@ -828,7 +830,8 @@ rechne();buildHirn();buildNeuron();buildMensch();buildUI();bind();setBig('');neu
 const App = window.ParkinsonApp = { ready: false, zustand: S, werte: () => R, gross: setBig, art: setArt, zeige: preset, symptom: zeigSym, neu: neu, aufgabe: i => AUFG[i].ok() };
 organ.bild = function (now) { frame(now); App.ready = true; };
 organ.groesse = function () {};
-organ.abbauen = function () { umg.bereich.innerHTML = ''; delete window.ParkinsonApp; };
+organ.abbauen = function () { if (S.art === 'gesund' || S.art.indexOf('pk_') === 0) Kern.Szenarien.wahl.parkinson = { n: S.n };   /* fuer das 3D-Gehirn */
+  umg.bereich.innerHTML = ''; delete window.ParkinsonApp; };
 }
 Kern.organ('parkinson', organ);
 })();
