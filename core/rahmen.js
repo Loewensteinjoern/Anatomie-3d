@@ -36,6 +36,7 @@ var Kern = window.Kern = window.Kern || {};
     neuron: { titel: 'Neuron', seitentitel: 'Neuron \u2013 Nervenzelle und Erregungsleitung', skript: 'organe/gehirn/neuron.js', css: 'organe/gehirn/neuron.css', adresse: 'gehirn/neuron' },
     parkinson: { titel: 'Parkinson', seitentitel: 'Parkinson \u2013 Gehirn, Nervenzellen und Mensch', skript: 'organe/gehirn/parkinson.js', css: 'organe/gehirn/parkinson.css', adresse: 'gehirn/parkinson' },
     skelett: { titel: 'Skelett', seitentitel: 'Skelett \u2013 Knochen und Knochenarten', skript: 'organe/skelett/skelett.js', css: 'organe/skelett/skelett.css' },
+    knochen: { titel: 'Knochenaufbau', seitentitel: 'Knochenaufbau \u2013 Kompakta, Spongiosa und Knochenmark', skript: 'organe/skelett/knochen.js', css: 'organe/skelett/knochen.css', adresse: 'skelett/knochen' },
     koerper: { titel: 'K\u00f6rper', seitentitel: 'K\u00f6rper \u2013 Organe und Organsysteme', skript: 'organe/koerper/koerper.js', css: 'organe/koerper/koerper.css' }
   };
 
@@ -91,6 +92,7 @@ var Kern = window.Kern = window.Kern || {};
     neuronschema: { titel: 'Neuron (Schema)', form: 'organe/gehirn/neuron-schema.js' },
     skelett: { titel: 'Skelett', form: 'organe/skelett/skelett-form.js' },
     skelettdaten: { titel: 'Skelett (Modelldaten)', form: 'organe/skelett/skelett-daten.js' },   /* gross: erst beim Oeffnen des Skeletts */
+    knochendaten: { titel: 'Knochenaufbau (Schnittmodelle)', form: 'organe/skelett/knochen-daten.js' },
     gehirndaten: { titel: 'Gehirn (Modelldaten)', form: 'organe/gehirn/gehirn-daten.js' }   /* gross: erst beim Oeffnen des Gehirns */
   };
 

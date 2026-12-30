@@ -66,7 +66,11 @@ App-Code Magen (`#magen`, Körper-Koordinaten, lädt die Formen von Lunge, Leber
 
 ## `organe/skelett/skelett.js`, `organe/skelett/skelett.css`
 
-App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 228 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`.
+App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 228 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`. Abschnitt 4b: Kamerafahrt zum Knochenaufbau (`aufbauOeffnen`, Tabelle `MUSTER`: Musterknochen, Lage und Maßstab je Schnittmodell) und zurück (`rueckkehr`); die Schnittmodelle lädt das Skelett nach dem Aufbau im Hintergrund.
+
+## `organe/skelett/knochen.js`, `organe/skelett/knochen.css`, `organe/skelett/knochen-daten.js`
+
+App-Code Knochenaufbau (`#skelett/knochen`, Organ `knochen`), Zoomstufe des Skeletts: sieben Schnittmodelle (Röhrenknochen, Osteon, platter und kurzer Knochen, Wirbel, Sesambein, lufthaltiger Knochen) mit anwählbaren und ausblendbaren Schichten, Fahrt Kompakta ↔ Osteon, vier Hilfekarten, Üben (10 Aufgaben: 6 von 8 Fragen, 4 von 12 Antipp-Aufgaben). Für das Skelett: `organ.laden`, `organ.netze`, `organ.start(w, h, modell)`, `organ.wahl`. Prüfzugang `window.KnochenApp`. `knochen-daten.js` (Form `knochendaten`, 0,7 MB, nie lesen) erzeugt `tools/skelett/schnitte.js` aus Jörns Datei: gleiche Dreiecke, kleiner abgelegt; Volkmann-Kanal, Kniescheibenband und Öffnung zur Nasenhöhle sind als eigene Teile abgetrennt.
 
 ## `organe/skelett/skelett-form.js`, `organe/skelett/skelett-daten.js`
 

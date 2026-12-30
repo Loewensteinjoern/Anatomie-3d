@@ -15,7 +15,8 @@ Erledigtes, Bauplan-Tabelle, Ebenen und Architektur: `docs/plan-archiv.md` (nur 
 | Leber mit Leberläppchen | `#leber`, `#leber/laeppchen` | Bauplan komplett |
 | Magen | `#magen` | PR A fertig (#45); PR C1: Krankheitsbilder, Medikamente, Lupe, Export, AR |
 | Darm mit Dünndarmzotte | `#darm`, `#darm/zotte` | PR B fertig (#46); Aufnahme ins Blut fertig; C2a Krankheitsbilder und Medikamente fertig; Lupen, Export, AR folgen in C2b |
-| Skelett | `#skelett` | Modell von Jörn (Knochen, Knochenarten, Regionen, Üben), auch im Körper; Knochenaufbau, Gelenke, Krankheitsbilder, Export, AR offen |
+| Skelett | `#skelett` | Modell von Jörn (Knochen, Knochenarten, Regionen, Üben), auch im Körper; Gelenke, Krankheitsbilder, Export, AR offen |
+| Knochenaufbau | `#skelett/knochen` | Zoomstufe des Skeletts: sieben Schnittmodelle mit Schichten, Kamerafahrt, Hilfe, Üben |
 | Gehirn mit Neuron und Parkinson | `#gehirn`, `#gehirn/neuron`, `#gehirn/parkinson` | Modell von Jörn (Schlaganfall, Symptome, Therapie, Aufgaben, Blutfluss); Neuron mit Erregungsleitung, MS, Schlaganfall, Psyche, Sucht, Demenz und Schmerz, Schema (Lupe, Wirkort); Parkinson (`#gehirn/parkinson`) mit Gehirn, Nervenzellen und Mensch; Parkinson im 3D-Gehirn, Export, AR offen |
 
 Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem Merge nach `docs/plan-archiv.md`.
@@ -41,7 +42,7 @@ Je Organ nur eine Zeile. Einzelheiten eines fertigen Schritts wandern nach dem M
     - [ ] C2b Darm und Zotte: Lupen (Analkanal, Saumzelle), Export, AR (Übergabe `pr-c.md`)
 - [ ] AR auf Pico-Brillen: kleiner Test, sobald die Brillen da sind (frühestens Januar 2027), voller Ausbau und APK erst nach den Organen (`docs/plan-pico-ar.md`)
 - [ ] Gehirn mit Neuron und Synapse – Gehirn fertig nach Jörns eigenem 3D-Modell (Dezember 2026; Einzelheiten `docs/dateien.md`), PR 1 Neuron und PR 2 Schema mit Psyche und Schmerz, PR 3 Parkinson-Ansicht mit Reiter „Krankheiten“ fertig; offen: PR 3b Parkinson im 3D-Gehirn, PR 4 Export und AR (`.claude/uebergabe/gehirn.md`). Weitere Organe ersetzt Jörn nach und nach durch solche genaueren Modelle.
-- [ ] Bewegungsapparat nach Jörns Datei: PR 1 Skelett fertig; offen: PR 2 Knochenaufbau, PR 3 Gelenke, PR 4 Muskel mit Sarkomer, danach Krankheitsbilder, Medikamente, Export, AR (`.claude/uebergabe/skelett.md`)
+- [ ] Bewegungsapparat nach Jörns Datei: PR 1 Skelett und PR 2 Knochenaufbau fertig; offen: PR 3 Gelenke, PR 4 Muskel mit Sarkomer, danach Krankheitsbilder, Medikamente, Export, AR (`.claude/uebergabe/skelett.md`)
 - [ ] Auge, Ohr, Haut, Hormondrüsen
 
 ## Offene Punkte

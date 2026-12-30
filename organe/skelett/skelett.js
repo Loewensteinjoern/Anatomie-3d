@@ -2,7 +2,8 @@
    Skelett - Knochen, Knochenarten und Regionen
    App-Code zur Adresse #skelett, übernommen aus Jörns Einzeldatei skelett-knochenarten.html (Version 2.0): 228 Teile (180 Knochen, 48 Knorpel und Bandscheiben; Hüftbeine und Schambeinfuge aus tools/skelett/becken.js und erzeugen.js),
    sechs Knochenarten, Körperregionen, Üben (10 Fragen je Runde). Texte aus der Datei wörtlich, neue Texte von Jörn freigegeben: docs/freigaben/skelett-1-texte.md.
-   Der Knochenaufbau (Lupe der Datei) und die Gelenke folgen in eigenen Schritten; die Felder lupe und ex der Knochenarten sind dafür schon da.
+   Knochenaufbau (Lupe der Datei): eigene Ansicht #skelett/knochen (knochen.js), Kamerafahrt dorthin und zurück in Abschnitt 4b; Feld lupe der Knochenarten = Schnittmodell.
+   Die Gelenke folgen in einem eigenen Schritt.
    Koordinaten wie im Körper (cm, Fußsohle bei y = 0): organ.start liefert dem Körper die Startansicht für die Kamerafahrt. Modelldaten: Kern.Formen.skelettdaten
    (organe/skelett/skelett-daten.js), ausgepackt von Kern.Formen.skelett.voll. Jeder Knochen hat ein eigenes Material; der Schädel zusätzlich Farben je Knoten, weil er
    platter und lufthaltiger Knochen zugleich ist. Prüfzugang window.SkelettApp.
@@ -38,6 +39,7 @@ var MARKUP = `<div id="title">
     <span class="sep"></span>
     <button id="bLab" class="gh on">Beschriftung</button>
     <button id="bSpin" class="gh">Drehen</button>
+    <button id="bAufbau" class="gh">Knochenaufbau</button>
   </div>
 </div>
 
@@ -87,7 +89,7 @@ var TYPES=[
   ex:['oberschenkel_l','oberarm_r','schienbein_l','mittelhand_3_r']},
  {id:'kurz',n:'Kurze Knochen',lat:'Ossa brevia',c:'#3b78c2',short:'würfelförmig, in Hand- und Fußwurzel',lupe:'kurz',
   form:'Etwa so lang wie breit und hoch – **würfel- oder quaderförmig**.',
-  aufbau:'Außen nur eine **dünne Schicht Kompakta**, innen **Spongiosa** mit rotem Knochenmark. Eine Markhöhle gibt es nicht.',
+  aufbau:'Außen nur eine **dünne Schicht Kompakta**, innen **Spongiosa** mit Knochenmark. Eine Markhöhle gibt es nicht.',
   fkt:'Sie liegen dicht gepackt in **Hand- und Fußwurzel**. Zusammen sind sie stabil, erlauben aber viele kleine Bewegungen und federn Stöße ab.',
   bsp:'Handwurzelknochen (z. B. Kahnbein, Mondbein, Kopfbein) und Fußwurzelknochen (z. B. Sprungbein, Fersenbein, Würfelbein, Keilbeine).',
   pflege:'Bei einem Sturz auf die ausgestreckte Hand bricht oft das **Kahnbein**. Der Bruch ist im Röntgenbild anfangs manchmal nicht zu sehen – Schmerzen im Handgelenk nach einem Sturz immer ernst nehmen.',
@@ -338,6 +340,9 @@ function knochenKarte() {
   K.appendChild(knopf('Heranzoomen', function () { zuKnochen([o], { minR: 6 }); }));
   K.appendChild(knopf(S.iso ? 'Alle Knochen zeigen' : 'Nur diesen Knochen zeigen', function () { S.iso = !S.iso; einfaerben(); knochenKarte(); if (S.iso) zuKnochen([o], { minR: 6 }); }, S.iso ? 'gh on' : 'gh'));
   K.appendChild(knopf('Auswahl aufheben', function () { selectBone(-1); }));
+  if (o.id === 'schaedel') {
+    K.appendChild(knopf('Aufbau: platter Knochen', function () { aufbauOeffnen('platt'); })); K.appendChild(knopf('Aufbau: lufthaltiger Knochen', function () { aufbauOeffnen('luft'); }));
+  } else if (o.t) K.appendChild(knopf('Aufbau ansehen', function () { aufbauOeffnen(TI[o.t].lupe); }));
   $('info').classList.add('show'); $('info').scrollTop = 0;
 }
 /* ---- Knochenarten ---- */
@@ -352,10 +357,11 @@ function setType(tid) {
   zuKnochen(F[0].map(function (id) { return OI[id]; }), { az: F[1], minR: F[2] });
 }
 function typKarte(t) {
-  var L = $('sLead'), A;
+  var L = $('sLead'), A, au = el('div', 'knoepfe auf');
   karte(t.lat, t.n);
   function blk(h, txt) { var d = el('div', 'blk'); d.appendChild(el('h5', '', h)); d.appendChild(rich(el('p'), txt)); L.appendChild(d); return d; }
-  blk('Form', t.form); blk('Aufbau', t.aufbau); blk('Aufgabe', t.fkt);
+  blk('Form', t.form); blk('Aufbau', t.aufbau).appendChild(au); blk('Aufgabe', t.fkt);
+  au.appendChild(knopf('Aufbau ansehen', function () { aufbauOeffnen(t.lupe); }));
   var b = blk('Beispiele', t.bsp), ex = el('div', 'knoepfe');
   t.ex.forEach(function (id) { var o = OI[id]; ex.appendChild(knopf(id === 'schaedel' ? 'Schädeldach' : o.nt.de + (o.nt.seite ? ' (' + o.nt.seite + ')' : ''), function () { selectBone(o.k, true); })); });
   if (ex.firstChild) b.appendChild(ex);
@@ -576,6 +582,7 @@ function platz() {
 }
 function versatzSetzen(w, h) { camera.setViewOffset(w, h, versatz[0], versatz[1], w, h); camera.updateProjectionMatrix(); }
 function groesse(w, h) {
+  if (fz) { Kern.linienFlaeche($('leaders'), w, h); railHoehe(w); wzMessen(); return; }   /* während der Kamerafahrt; danach neu gerechnet (rueckEnde) */
   var r = bereich(w, h);
   vZiel = [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2]; versatz = vZiel.slice(); versatzSetzen(w, h);
   if (aktiv >= 0) {
@@ -610,6 +617,103 @@ function wzMessen() {
 }
 wzMessen();
 if (window.ResizeObserver) { wzBeob = new ResizeObserver(wzMessen); wzBeob.observe($('tools')); }
+
+/* =====================================================================
+   4b. Kamerafahrt zum Knochenaufbau (#skelett/knochen) und zurück, wie Lunge <-> Alveole: Das übrige Skelett blendet aus, am Musterknochen erscheint das Schnittmodell
+   (organ.netze aus knochen.js) in passender Größe; die Kamera landet genau in dessen Startansicht, dann wechselt die Adresse. Beim Zurückkommen (umg.von === 'knochen')
+   steht das zuletzt gezeigte Schnittmodell im Bild, nach 450 ms fährt die Kamera zum ganzen Skelett.
+   ===================================================================== */
+/* Schnittmodell -> Musterknochen k, Lage p (cm) und Maßstab s (cm je Einheit des Schnittmodells) */
+var MUSTER = {
+  roehre: { k: 'oberschenkel_l', p: [12.6, 87.4, 1], s: 0.93 }, osteon: { k: 'oberschenkel_l', p: [12.6, 82, 2.2], s: 0.1 }, platt: { k: 'schaedel', p: [0, 172.8, -1], s: 0.7 },
+  kurz: { k: 'handwurzel_kopfbein_l', p: [21.8, 82.3, 0.1], s: 0.38 }, unregel: { k: 'wirbel_L3', p: [0, 110, -0.55], s: 0.61 }, sesam: { k: 'kniescheibe_l', p: [10.2, 52.25, 3.9], s: 0.95 },
+  luft: { k: 'schaedel', p: [2.7, 161.6, 7.6], s: 0.5 }
+};
+var fz = null;                                     /* laufende Fahrt */
+var aufbauP = null, aufbauStand = 0, aufbauWartet = false;   /* Schnittmodelle im Hintergrund laden; Stand: 0 = lädt, 1 = da, -1 = nicht geladen */
+function sstep(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function aufbauLaden() {
+  aufbauP = Kern.organLaden('knochen', { ohneCss: true }).then(function (o) { return o.laden(); }).then(function () { aufbauStand = 1; }, function (e) { console.warn(e && e.message || e); aufbauStand = -1; });
+  return aufbauP;
+}
+/* Startansicht des Schnittmodells, umgerechnet in Skelett-Koordinaten */
+function aufbauZiel(sid) {
+  var u = MUSTER[sid], st = Kern.Organe.knochen.start(window.innerWidth, window.innerHeight, sid);
+  return { theta: st.theta, phi: st.phi, dist: u.s * st.dist, target: V(u.p[0] + u.s * st.target[0], u.p[1] + u.s * st.target[1], u.p[2] + u.s * st.target[2]), versatz: st.versatz };
+}
+/* Schnittmodell einsetzen, alles andere zum Ausblenden vorbereiten (Hin- und Rückfahrt) */
+function fahrtAnlegen(sid) {
+  var u = MUSTER[sid], N = Kern.Organe.knochen.netze(sid, envTex), ui = Array.prototype.slice.call(umg.bereich.children), f = { sid: sid, gruppe: N.gruppe, neu: [], alt: [], ui: ui };
+  N.gruppe.position.set(u.p[0], u.p[1], u.p[2]); N.gruppe.scale.setScalar(u.s); scene.add(N.gruppe);
+  N.teile.forEach(function (t) { if (t.mesh) { t.mesh.material.transparent = true; t.mesh.renderOrder = 2; f.neu.push(t.mesh.material); } });
+  OB.forEach(function (o) {
+    if (!o.mesh.visible) return;
+    var m = o.mesh.material; m.transparent = true; m.needsUpdate = true; f.alt.push({ o: o, m: m, muster: o.id === u.k });
+  });
+  ui.concat([canvas]).forEach(function (e) { e.style.pointerEvents = 'none'; });
+  labelBox.style.display = leaderSvg.style.display = 'none';
+  return f;
+}
+/* Bild der Fahrt: u = 0 Skelett, 1 Schnittmodell */
+function fahrtStand(f, u) {
+  var a = 1 - sstep(0.3, 0.68, u), b = 1 - sstep(0.66, 0.92, u), c = sstep(0.66, 0.92, u), voll = c > 0.999;   /* übriges Skelett, Musterknochen, Schnittmodell */
+  f.alt.forEach(function (x) { var d = x.muster ? b : a; x.m.opacity = d; x.m.depthWrite = !x.muster || d === 1; x.o.mesh.visible = d > 0.002; });   /* der verblassende Musterknochen verdeckt das Schnittmodell nicht */
+  f.neu.forEach(function (m) { m.opacity = c; if (m.transparent === voll) { m.transparent = !voll; m.needsUpdate = true; } });
+  f.gruppe.visible = c > 0.002;
+  f.ui.forEach(function (e) { e.style.opacity = String(1 - u); });
+}
+function fahrtBild(now) {   /* je Bild; true, sobald das Endbild der Hinfahrt gezeichnet ist */
+  var w = window.innerWidth, h = window.innerHeight;
+  if (!fz.a && now >= fz.warte) {   /* Rückfahrt beginnt */
+    var a0 = AUSSCHNITTE[0], dth = a0.theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI;
+    orbit.anim = fz.a = Kern.fahrt(view, { theta: view.theta + dth, phi: a0.phi, dist: distFuer(a0.ext, w, h), target: a0.target.clone() }, 1200);
+  }
+  var t = fz.a ? Math.min(1, Math.max(0, (now - fz.a.t0) / fz.a.d)) : 0, s = t * t * (3 - 2 * t);
+  if (!fz.hin && t >= 1) { rueckEnde(); return false; }
+  if (fz.a) {   /* Abstand gleichmäßig in Vielfachen statt in Zentimetern, der Blickpunkt folgt so, dass der Musterknochen im Bild bleibt (kleine Knochen wären sonst lange winzig) */
+    var F = fz.hin ? fz.a.f : fz.a.t, N = fz.hin ? fz.a.t : fz.a.f, un = fz.hin ? s : 1 - s;
+    view.dist = Math.exp(Math.log(F.dist) * (1 - un) + Math.log(N.dist) * un); view.target.lerpVectors(N.target, F.target, view.dist / F.dist * (1 - un));
+  }
+  camera.near = Math.max(0.02, Math.min(2, view.dist * 0.05));   /* das Osteon steht nur wenige Zentimeter vor der Kamera */
+  versatz = [fz.von[0] + (fz.nach[0] - fz.von[0]) * s, fz.von[1] + (fz.nach[1] - fz.von[1]) * s]; versatzSetzen(w, h);
+  fahrtStand(fz, fz.hin ? s : 1 - s);
+  var fertig = fz.fertig; if (fz.hin && t >= 1) fz.fertig = true;
+  return !!fertig;
+}
+function mitte(w, h) { var r = bereich(w, h); return [w / 2 - (r.x0 + r.x1) / 2, h / 2 - (r.y0 + r.y1) / 2]; }
+function aufbauOeffnen(sid) {
+  if (fz || abgebaut || aufbauWartet || !App.ready) return;
+  if (!aufbauStand) { aufbauWartet = true; $('bAufbau').classList.add('on'); aufbauP.then(function () { aufbauWartet = false; if (!abgebaut) { $('bAufbau').classList.remove('on'); aufbauOeffnen(sid); } }); return; }
+  if (Kern.Organe.knochen) Kern.Organe.knochen.wahl = sid;
+  if (aufbauStand < 0) { location.hash = Kern.organAdresse('knochen'); return; }   /* ohne Modelldaten keine Fahrt: die Ansicht meldet den Fehler selbst */
+  if (quiz) quizEnde();
+  setSpin(false);
+  var ziel = aufbauZiel(sid), f = fahrtAnlegen(sid), dth = ziel.theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI;
+  f.hin = true; f.von = versatz.slice(); f.nach = ziel.versatz;
+  orbit.anim = f.a = Kern.fahrt(view, { theta: view.theta + dth, phi: ziel.phi, dist: ziel.dist, target: ziel.target }, 1400);
+  fz = f;
+}
+/* Knopf der Werkzeugleiste: Schnittmodell zur gewählten Knochenart oder zum gewählten Knochen, sonst der Röhrenknochen */
+$('bAufbau').onclick = function () {
+  var o = S.sel >= 0 ? OB[S.sel] : null;
+  aufbauOeffnen(S.type ? TI[S.type].lupe : o && o.id === 'schaedel' ? 'platt' : o && o.t ? TI[o.t].lupe : 'roehre');
+};
+function rueckkehr() {
+  var sid = Kern.Organe.knochen.wahl, ziel = aufbauZiel(sid), f = fahrtAnlegen(sid);
+  view.theta = ziel.theta; view.phi = ziel.phi; view.dist = ziel.dist; view.target.copy(ziel.target); orbit.anim = null;
+  f.hin = false; f.a = null; f.warte = performance.now() + 450; f.von = ziel.versatz; f.nach = mitte(window.innerWidth, window.innerHeight);
+  fz = f;
+}
+function rueckEnde() {   /* Zustand wie nach einem normalen Aufbau */
+  var f = fz, a0 = AUSSCHNITTE[0]; fz = null;
+  scene.remove(f.gruppe); Kern.entsorgen(f.gruppe, envTex);
+  f.alt.forEach(function (x) { x.m.opacity = 1; x.m.transparent = false; x.m.depthWrite = true; x.m.needsUpdate = true; x.o.mesh.visible = true; });
+  f.ui.forEach(function (e) { e.style.opacity = ''; });
+  f.ui.concat([canvas]).forEach(function (e) { e.style.pointerEvents = ''; });
+  labelBox.style.display = leaderSvg.style.display = showLabels ? '' : 'none';
+  camera.near = 2; view.theta = a0.theta; view.phi = a0.phi; view.target.copy(a0.target); orbit.anim = null; fitDist = 0;
+  groesse(window.innerWidth, window.innerHeight);
+}
 
 /* =====================================================================
    5. Leiste (Reiter), Antippen
@@ -758,7 +862,7 @@ function layoutLabels(w, h) {
    ===================================================================== */
 var t0 = performance.now(), last = t0;
 var App = window.SkelettApp = { ready: false, aufbauMs: 0, dreiecke: tris, gehe: gehe, ansicht: ansicht, treffer: trefferAn,
-  waehle: function (id, flug) { selectBone(id ? OI[id].k : -1, !!flug); }, art: setType, region: setRegion,
+  waehle: function (id, flug) { selectBone(id ? OI[id].k : -1, !!flug); }, art: setType, region: setRegion, aufbau: aufbauOeffnen, aufbauStand: function () { return aufbauStand; }, faehrt: function () { return !!fz; },
   tippe: function (id) { getippt(OI[id].k); },
   bildpunkt: function (id) { var p = anker(OI[id]), q = V(p[0], p[1], p[2]).project(camera); return [(q.x * 0.5 + 0.5) * window.innerWidth, (-q.y * 0.5 + 0.5) * window.innerHeight]; },
   teile: function () { return OB.map(function (o) { return { id: o.id, name: o.name, art: o.t, text: boneTxt(o.id) }; }); },
@@ -766,6 +870,11 @@ var App = window.SkelettApp = { ready: false, aufbauMs: 0, dreiecke: tris, gehe:
 function loop(now) {
   var dt = Math.min(0.05, (now - last) / 1000), w = window.innerWidth, h = window.innerHeight; last = now;
   if (orbit.anim) orbit.anim = Kern.fahrtSchritt(view, orbit.anim, now);
+  if (fz) {   /* Kamerafahrt zum Knochenaufbau oder zurück */
+    var fertig = fahrtBild(now); Kern.kamera(camera, view); renderer.render(scene, camera);
+    if (fertig && fz && !fz.gesetzt) { fz.gesetzt = true; location.hash = Kern.organAdresse('knochen'); }   /* Endbild ist gezeichnet */
+    return;
+  }
   if (spin) view.theta += dt * 0.35;
   if (versatz && (versatz[0] !== vZiel[0] || versatz[1] !== vZiel[1])) {
     var f = 1 - Math.exp(-dt * 9), nah = Math.abs(versatz[0] - vZiel[0]) + Math.abs(versatz[1] - vZiel[1]) < 0.5;
@@ -778,7 +887,7 @@ function loop(now) {
 }
 organ.bild = loop; organ.groesse = groesse;
 organ.abbauen = function () {
-  abgebaut = true;
+  abgebaut = true; fz = null; canvas.style.pointerEvents = '';
   document.body.classList.remove('ueben', 'frage');
   clearTimeout(Kern.toast._t);
   canvas.removeEventListener('click', canvasKlick); canvas.removeEventListener('pointerdown', halt);
@@ -797,7 +906,11 @@ organ.abbauen = function () {
 legende();
 return bauen().then(function () {
   if (abgebaut) return;
-  nachziehen();
+  nachziehen(); aufbauLaden();   /* die Schnittmodelle laden im Hintergrund; die Rückkehr wartet darauf (dann liegen sie schon im Speicher) */
+  return umg.von === 'knochen' ? aufbauP : null;
+}).then(function () {
+  if (abgebaut) return;
+  if (umg.von === 'knochen' && aufbauStand > 0) rueckkehr();
   App.aufbauMs = Math.round(performance.now() - t0); App.ready = true;
 }).catch(function (e) { if (abgebaut) return; console.error(e); $('bootSt').textContent = 'Fehler beim Aufbau: ' + e.message; });
 }
