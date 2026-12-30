@@ -199,10 +199,10 @@ organ.netze = function (sid, envTex) {
    2. Startansicht (auch für die Kamerafahrt aus dem Skelett), freier Bildbereich
    ===================================================================== */
 var KAMERA_FOV = 38;                               /* wie die Kamera des Rahmens */
-/* freier Bereich für das Modell; karte = Rand einer offenen Karte (Desktop: rechte Kante, Handy: Oberkante) oder 0 */
+/* freier Bereich für das Modell; karte = Oberkante einer offenen Karte (nur Handy; Desktop siehe bereich) oder 0 */
 function bereichFuer(w, h, toolsOben, toolsUnten, karte) {
   if (w < 1000) return { x0: 0, x1: w, y0: karte ? 56 : 74, y1: karte ? Math.max(150, karte - 8) : Math.max(240, (toolsOben > 100 ? toolsOben : h * 0.6) - 8), labW: 98, fit: 68 };
-  return { x0: karte && w >= 1100 ? karte + 14 : 290, x1: w - 22, y0: Math.max(84, Math.ceil(toolsUnten) + 10), y1: h - 36, labW: 150, fit: 160 };
+  return { x0: 290, x1: w - 22, y0: Math.max(84, Math.ceil(toolsUnten) + 10), y1: h - 36, labW: 150, fit: 160 };
 }
 function abstandFuer(ext, r, fov, h) {
   var pxe = Math.min((r.y1 - r.y0) / ext[1], Math.max(60, r.x1 - r.x0 - 2 * r.fit) / ext[0]);
@@ -440,12 +440,17 @@ camera.near = 0.5; camera.far = 1500;
 var orbit = Kern.orbit(canvas, view, { minDist: 2.5, maxDist: 900 });
 var festerFlug = false;   /* laufende Fahrt führt zur Startansicht */
 var fitDist = 0, versatz = null, vZiel = [0, 0];   /* versatz: Verschiebung des Bildes (Pixel), läuft weich zu vZiel */
-function kartenRand(w) {
+function kartenRand() {   /* -> Rechteck der offenen Karte oder null */
   var k = $('scard').classList.contains('show') ? $('scard') : $('info').classList.contains('show') ? $('info') : null;
-  if (!k) return 0;
-  var r = k.getBoundingClientRect(); return !r.height ? 0 : w < 1000 ? r.top : r.right;   /* Infokarte auf dem Handy ausgeblendet: 0 */
+  var r = k && k.getBoundingClientRect(); return r && r.height ? r : null;   /* Infokarte auf dem Handy ausgeblendet: null */
 }
-function bereich(w, h) { var tr = $('tools').getBoundingClientRect(); return bereichFuer(w, h, tr.top, tr.bottom, kartenRand(w)); }
+function bereich(w, h) {
+  var tr = $('tools').getBoundingClientRect(), k = kartenRand(), r = bereichFuer(w, h, tr.top, tr.bottom, k && w < 1000 ? k.top : 0), neben, ueber, ext;
+  if (!k || w < 1000) return r;
+  /* Desktop: das Modell steht neben oder über der Karte, je nachdem, wo es größer bleibt */
+  neben = Object.assign({}, r, { x0: Math.max(r.x0, k.right + 14) }); ueber = Object.assign({}, r, { y1: Math.max(r.y0 + 120, Math.min(r.y1, k.top - 10)) }); ext = ansichtVon(sid).ext;
+  return abstandFuer(ext, neben, camera.fov, h) < abstandFuer(ext, ueber, camera.fov, h) ? neben : ueber;
+}
 function distFuer(w, h) { return abstandFuer(ansichtVon(sid).ext, bereich(w, h), camera.fov, h); }
 function flug(theta, phi, dist, target, ms) {
   var dth = theta - view.theta; dth -= Math.round(dth / (2 * PI)) * 2 * PI;   /* kürzester Weg beim Drehen */
@@ -579,7 +584,7 @@ function layoutLabels(w, h) {
   lastKey = key; geprueft = false;
   var narrow = w < 1000, r = bereich(w, h), cx = (r.x0 + r.x1) / 2, halb = ansichtVon(sid).halb * h / (2 * view.dist * Math.tan(camera.fov * PI / 360));
   var colL = Math.min(cx - 20, Math.max(r.x0 + r.labW + 4, cx - halb - 26)), colR = Math.max(cx + 20, Math.min(r.x1 - r.labW - 4, cx + halb + 26));
-  var items = [], bot = narrow ? r.y1 - 12 : h - 44;
+  var items = [], bot = r.y1 - (narrow ? 12 : 8);
   while (LAB.length < M.teile.length) LAB.push(neuesLabel());
   if (showLabels) labelListe().forEach(function (t) {
     pv.set(t.lab[0], t.lab[1], t.lab[2]).project(camera);

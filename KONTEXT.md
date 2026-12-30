@@ -253,16 +253,16 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/skelett/knochen.css (72 Zeilen)
 
-## organe/skelett/knochen.js (686 Zeilen) – Knochenaufbau - Schnittmodelle durch die Knochenarten
+## organe/skelett/knochen.js (691 Zeilen) – Knochenaufbau - Schnittmodelle durch die Knochenarten
 - 13: Inhalte (Daten, getrennt vom Code)
 - 137: 1. Modelldaten auspacken, ein Schnittmodell als three.js-Teile (auch für die Kamerafahrt des Skeletts)
 - 198: 2. Startansicht (auch für die Kamerafahrt aus dem Skelett), freier Bildbereich
 - 244: 3. Zustand: gezeigtes Modell, gewählte und ausgeblendete Schichten (Regeln der Datei; gleichnamige Teile ge…
 - 362: 4. Üben: 10 Aufgaben je Runde (6 der 8 Fragen, 4 der 12 Antipp-Aufgaben), gemischt. Math.random nur hier.
 - 434: 5. Kamera: Startansicht je Modell, freier Bildbereich
-- 493: 6. Werkzeugleiste und Leiste (Reiter), Antippen
-- 550: 7. Beschriftung mit Führungslinien in zwei Spalten; Namen verdeckter Schichten sind blass (geprüft, sobald …
-- 632: 8. Renderschleife, Aufbau, Abbau
+- 498: 6. Werkzeugleiste und Leiste (Reiter), Antippen
+- 555: 7. Beschriftung mit Führungslinien in zwei Spalten; Namen verdeckter Schichten sind blass (geprüft, sobald …
+- 637: 8. Renderschleife, Aufbau, Abbau
 
 ## organe/skelett/skelett-daten.js (5 Zeilen)
 
