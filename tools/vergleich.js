@@ -1569,13 +1569,13 @@ const MODELLE = {
       /* Parkinson im 3D-Gehirn: Regler, Pause, Verlauf, Blick von vorn, davor und danach derselbe Schlaganfall */
       parkinson: { opt: DESKTOP, timeout: 120000, async ablauf(t) {
         await t.weiter(1500); await t.klick('#rail [data-tab="tabSA"]');
-        await t.js(() => { const A = window.GehirnApp; A.ausloesen('isch', A.stelle('A. cerebri media M1', 'L', 0.5)); A.zeitSchritt(60); A.gehe('links'); });
+        await t.js(() => { const A = window.GehirnApp; A.ausloesen('isch', A.stelle('A. cerebri media M1', 'L', 0.5)); A.zeitSchritt(60); A.gehe('links'); const g = document.getElementById('antikoag'); g.click(); g.click(); });   /* zweimal: Befund zur neuen Uhrzeit */
         await t.weiter(1500); await t.js(() => window.GehirnApp.stand(0)); await t.weiter(300); await t.bild('schlaganfall');
         await t.klick('#krankheit [data-v="parkinson"]'); await t.weiter(1500); await t.bild('gesund'); await t.text(); t.erg.parkinson = [];
         for (const n of [70, 45, 20, 0]) { await t.js((x) => window.GehirnApp.parkinson.wert(x), n); await t.weiter(600); await t.bild('zellen-' + n); t.erg.parkinson.push(await t.js(() => window.GehirnApp.parkinson.stand())); }
         await t.js(() => window.GehirnApp.parkinson.wert(100)); await t.weiter(500); await t.bild('pause'); await t.weiter(500); await t.bild('pause-2');
-        await t.klick('#bPlay'); await t.klick('#pkVerlauf'); await t.weiter(6000); await t.bild('verlauf'); await t.klick('#pkVerlauf'); await t.klick('#camvorn'); await t.weiter(1500); await t.bild('vorn');
-        await t.js(() => window.GehirnApp.stand(0)); await t.klick('#krankheit [data-v="schlaganfall"]'); await t.weiter(1500); await t.bild('schlaganfall-wieder');
+        await t.klick('#pkVerlauf'); await t.weiter(6000); await t.bild('verlauf'); await t.klick('#pkVerlauf'); await t.klick('#camvorn'); await t.weiter(1500); await t.bild('vorn');
+        await t.klick('#krankheit [data-v="schlaganfall"]'); await t.weiter(1500); await t.bild('schlaganfall-wieder');
       } },
       'parkinson-handy': { opt: HANDY, timeout: 120000, async ablauf(t) {
         await t.weiter(1500); await t.klick('#rail [data-tab="tabSA"]'); await t.klick('#krankheit [data-v="parkinson"]'); await t.weiter(1500); await t.bild('gesund');
