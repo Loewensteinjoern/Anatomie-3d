@@ -6,7 +6,7 @@
    funktionieren wie vorher. Es gibt keine Einzelseiten mehr: Körper, Herz, Niere und
    Nephron werden im Atlas aufgenommen (index.html ohne Adresse, #herz, #niere, #niere/nephron).
 
-     node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|parkinson|skelett|atlas[:kontext]]
+     node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|parkinson|skelett|knochen|atlas[:kontext]]
      node tools/vergleich.js vergleichen <vorher> <nachher>
 
    Die Seiten laufen in headless Chromium (Playwright) mit virtueller Zeit:
@@ -1538,6 +1538,39 @@ const MODELLE = {
       }) }
     }
   },
+  knochen: {
+    datei: 'index.html',
+    bereit: () => !!(window.KnochenApp && window.KnochenApp.ready),
+    kontexte: {
+      desktop: { opt: DESKTOP, timeout: 120000, async ablauf(t) {
+        const reiter = async (k) => { await t.klick('#rail .tab[data-tab="' + k + '"]'); }, schicht = async (m, id) => {
+          await t.klick('#mZeile [data-m="' + m + '"]'); await t.weiter(1500); await t.js((id) => window.KnochenApp.schicht(id), id); await t.weiter(1500); await t.bild(m + '-' + id);
+        };
+        await t.weiter(1500); await t.bild('uebersicht'); await t.text();
+        for (const m of ['osteon', 'platt', 'kurz', 'unregel', 'sesam', 'luft']) { await t.klick('#mZeile [data-m="' + m + '"]'); await t.weiter(1500); await t.bild(m); }
+        await schicht('luft', 'ostium'); await schicht('luft', 'luft'); await schicht('osteon', 'volk'); await schicht('sesam', 'band');
+        await t.klick('#rail .row[data-s="band"]'); await t.weiter(600); await t.bild('ausgeblendet'); await t.klick('#rail .row[data-s="band"]');
+        await schicht('roehre', 'komp'); await t.klick('#iKn button >> nth=0'); await t.weiter(2500); await t.bild('osteon-aus-kompakta');
+        await t.js(() => window.KnochenApp.schicht('lam1')); await t.weiter(600); await t.klick('#iKn button >> nth=0'); await t.weiter(2500); await t.bild('zurueck-zum-roehrenknochen');
+        await reiter(1); for (const k of ['umbau', 'mark', 'belastung', 'modell']) { await t.klick('.dis[data-card="' + k + '"]'); await t.weiter(1200); await t.bild('hilfe-' + k); }
+        await reiter(2); await t.klick('#bQuiz'); await t.weiter(1500); await t.bild('ueben'); await t.klick('#bQuiz'); await t.weiter(1500);
+        t.erg.texte = await t.js(() => window.KnochenApp.texte()); t.erg.fragen = await t.js(() => window.KnochenApp.fragen());
+      } },
+      handy: { opt: HANDY, timeout: 120000, async ablauf(t) {
+        await t.weiter(1500); await t.bild('uebersicht');
+        for (const m of ['osteon', 'sesam']) { await t.klick('#mZeile [data-m="' + m + '"]'); await t.weiter(1500); await t.bild(m); }
+        await t.klick('#mZeile [data-m="roehre"]'); await t.weiter(1500); await t.js(() => window.KnochenApp.schicht('komp')); await t.weiter(900); await t.bild('kompakta');
+        await t.klick('#rail .tab[data-tab="1"]'); await t.klick('.dis[data-card="mark"]'); await t.weiter(1500); await t.bild('hilfe');
+        await t.klick('#rail .tab[data-tab="2"]'); await t.klick('#bQuiz'); await t.weiter(1500); await t.bild('ueben');
+      } },
+      datei: { opt: DESKTOP, lokal: true, async ablauf(t) {
+        await t.weiter(1500); await t.bild('uebersicht');
+      } },
+      abbau: { opt: DESKTOP, init: [initListener], ablauf: (t) => abbauAblauf(t, 'knochen', async (t) => {
+        await t.klick('#mZeile [data-m="platt"]'); await t.weiter(1500); await t.js(() => window.KnochenApp.schicht('diploe')); await t.weiter(1200); await t.bild('diploe');
+      }) }
+    }
+  },
   gehirn: {
     datei: 'index.html',
     bereit: () => !!(window.GehirnApp && window.GehirnApp.ready),
@@ -1574,7 +1607,7 @@ const MODELLE = {
 };
 
 /* Adresse je Modell im Atlas (Teil von index.html ab #): koerper ohne Adresse, nephron gestuft unter der Niere */
-const ATLAS_ADRESSE = { koerper: '', herz: '#herz', niere: '#niere', nephron: '#niere/nephron', lunge: '#lunge', alveole: '#lunge/alveole', leber: '#leber', laeppchen: '#leber/laeppchen', magen: '#magen', darm: '#darm', zotte: '#darm/zotte', gehirn: '#gehirn', neuron: '#gehirn/neuron', parkinson: '#gehirn/parkinson', skelett: '#skelett' };
+const ATLAS_ADRESSE = { koerper: '', herz: '#herz', niere: '#niere', nephron: '#niere/nephron', lunge: '#lunge', alveole: '#lunge/alveole', leber: '#leber', laeppchen: '#leber/laeppchen', magen: '#magen', darm: '#darm', zotte: '#darm/zotte', gehirn: '#gehirn', neuron: '#gehirn/neuron', parkinson: '#gehirn/parkinson', skelett: '#skelett', knochen: '#skelett/knochen' };
 /* Bereitschaft im Atlas; koerper läuft auf index.html (leere Adresse), herz, niere und nephron auf #herz / #niere / #niere/nephron */
 const ATLAS_BEREIT = (organ) => ({
   koerper: () => !!(window.KoerperApp && window.KoerperApp.ready) && document.getElementById('boot').classList.contains('gone'),
@@ -1587,6 +1620,7 @@ const ATLAS_BEREIT = (organ) => ({
   magen: () => !!(window.MagenApp && window.MagenApp.ready) && document.getElementById('boot').classList.contains('gone'),
   darm: () => !!(window.DarmApp && window.DarmApp.ready) && document.getElementById('boot').classList.contains('gone'),
   skelett: () => !!(window.SkelettApp && window.SkelettApp.ready) && document.getElementById('boot').classList.contains('gone'),
+  knochen: () => !!(window.KnochenApp && window.KnochenApp.ready) && document.getElementById('boot').classList.contains('gone'),
   gehirn: () => !!(window.GehirnApp && window.GehirnApp.ready) && document.getElementById('boot').classList.contains('gone'),
   zotte: () => !!(window.ZotteApp && window.ZotteApp.ready) && document.getElementById('boot').classList.contains('gone'),
   parkinson: () => !!(window.ParkinsonApp && window.ParkinsonApp.ready) && document.getElementById('boot').classList.contains('gone'),
@@ -1598,7 +1632,7 @@ const ATLAS_FEHLER = () => !document.getElementById('atlasFehler').hidden;
 /* Schnelltest für jedes Organ-Modell (tools/betroffen.js wählt ihn für nicht betroffene Modelle): laden, ein Bild,
    Seitentext; Konsole, Ladefehler und Abbrüche zählen wie bei jedem Kontext */
 for (const M of Object.values(MODELLE)) M.kontexte.kurz = { opt: DESKTOP, timeout: 90000, async ablauf(t) { await t.weiter(1500); await t.bild('uebersicht'); await t.text(); } };
-for (const organ of ['koerper', 'herz', 'niere', 'nephron', 'lunge', 'alveole', 'leber', 'laeppchen', 'magen', 'darm', 'zotte', 'gehirn', 'neuron', 'parkinson', 'skelett']) {
+for (const organ of ['koerper', 'herz', 'niere', 'nephron', 'lunge', 'alveole', 'leber', 'laeppchen', 'magen', 'darm', 'zotte', 'gehirn', 'neuron', 'parkinson', 'skelett', 'knochen']) {
   MODELLE[organ].bereit = ATLAS_BEREIT(organ);
   for (const K of Object.values(MODELLE[organ].kontexte)) { K.adresse = ATLAS_ADRESSE[organ]; K.organ = organ; K.init = (K.init || []).concat([initAtlasZurueckAus]); }
 }
@@ -1820,6 +1854,27 @@ MODELLE.atlas.kontexte['uebergaenge-skelett-handy'] = { opt: HANDY, init: [initL
   const z = await t.js(ATLAS_ENDZUSTAND), ok = ATLAS_ENDZUSTAND_OK(z);
   t.erg.uebergaengeSkelett = { endzustand: z, ok };
   process.stdout.write('  uebergaenge-skelett-handy: ' + (ok ? 'Endzustand gleich' : 'ABWEICHUNG Endzustand: ' + JSON.stringify(z)) + '\n');
+} };
+/* Kontexte uebergaenge-knochen und -handy: Skelett (Schnittmodelle im Hintergrund geladen), Knopf „Knochenaufbau“ mit Kamerafahrt zum Oberschenkel, Browser-Zurück mit Rückfahrt; dann Kniescheibe wählen,
+   „Aufbau ansehen“, Zurück-Knopf des Atlas; am Desktop zuletzt die Fahrten der übrigen Schnittmodelle (je ein Bild unterwegs, Endbild und Startbild der Ansicht); Endzustand prüfen */
+const ATLAS_SKELETT_KNOCHEN_BEREIT = () => document.getElementById('boot').classList.contains('gone') && document.getElementById('organ').className === 'organ-skelett' && !!(window.SkelettApp && window.SkelettApp.ready && window.SkelettApp.aufbauStand() > 0);
+for (const [name, opt] of [['uebergaenge-knochen', DESKTOP], ['uebergaenge-knochen-handy', HANDY]]) MODELLE.atlas.kontexte[name] = { opt, timeout: 180000, adresse: '#skelett', init: [initListener], bereit: ATLAS_SKELETT_KNOCHEN_BEREIT, async ablauf(t) {
+  const organ = async (n) => { await t.echt(100); await t.warteAuf(ATLAS_ORGAN_FERTIG, n, n); };
+  await t.weiter(500); await t.bild('skelett');
+  await t.klick('#bAufbau'); await t.weiter(900); await t.bild('fahrt-knochen'); await t.bisAdresse('#skelett/knochen');
+  await organ('knochen'); await t.bild('standbild'); await t.weiter(1500); await t.bild('knochen');
+  const knopf = await t.js(() => document.getElementById('atlasZurueck').textContent.trim());   /* „← Skelett“ */
+  await t.zurueck(); await organ('skelett'); await t.weiter(1000); await t.bild('rueckfahrt-skelett'); await t.weiter(1500); await t.bild('skelett-zurueck');
+  const z = [await t.js(ATLAS_ENDZUSTAND)];
+  const hinUndZurueck = async (id, stelle, bild) => {
+    await t.warteAuf(ATLAS_SKELETT_KNOCHEN_BEREIT); await t.js((id) => window.SkelettApp.waehle(id), id); await t.weiter(300); await t.klick('#iKn button >> nth=' + stelle); await t.weiter(1000); await t.bild('fahrt-' + bild); await t.bisAdresse('#skelett/knochen');
+    await organ('knochen'); await t.weiter(1500); await t.bild(bild); await t.klick('#atlasZurueck'); await organ('skelett'); await t.weiter(2500); z.push(await t.js(ATLAS_ENDZUSTAND));
+  };
+  await hinUndZurueck('kniescheibe_l', 3, 'kniescheibe');
+  if (opt === DESKTOP) { await hinUndZurueck('handwurzel_kopfbein_l', 3, 'kopfbein'); await hinUndZurueck('wirbel_L3', 3, 'wirbel'); await hinUndZurueck('schaedel', 3, 'schaedeldach'); await hinUndZurueck('schaedel', 4, 'oberkiefer'); }
+  const ok = z.every(ATLAS_ENDZUSTAND_OK) && /Skelett/.test(knopf);
+  t.erg.uebergaengeKnochen = { endzustand: z, knopf, ok };
+  process.stdout.write('  ' + name + ': ' + (ok ? 'Endzustand gleich, Zurück-Knopf „' + knopf + '“' : 'ABWEICHUNG Endzustand: ' + JSON.stringify([z, knopf])) + '\n');
 } };
 /* Kontext uebergaenge-gehirn: Körper, Gehirn wählen, „Gehirn öffnen“ mit Kamerafahrt, Browser-Zurück mit Rückfahrt; Endzustand prüfen */
 MODELLE.atlas.kontexte['uebergaenge-gehirn'] = { opt: DESKTOP, init: [initListener], bereit: ATLAS_LUNGE_BEREIT, async ablauf(t) {
@@ -2481,7 +2536,7 @@ if (require.main === module) (async () => {
   if (cmd === 'aufnehmen' && rest[0]) process.exitCode = await aufnehmen(path.resolve(rest[0]), quelle, nur);
   else if (cmd === 'vergleichen' && rest[1]) process.exitCode = await vergleichen(path.resolve(rest[0]), path.resolve(rest[1]));
   else {
-    console.log('node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|parkinson|skelett|atlas[:kontext]]');
+    console.log('node tools/vergleich.js aufnehmen <ziel> [--quelle <ordner>] [--nur koerper|herz|niere|nephron|lunge|alveole|leber|laeppchen|magen|darm|zotte|gehirn|neuron|parkinson|skelett|knochen|atlas[:kontext]]');
     console.log('node tools/vergleich.js vergleichen <vorher> <nachher>');
     process.exitCode = 2;
   }
