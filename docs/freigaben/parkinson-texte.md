@@ -6,7 +6,7 @@ Alle Texte stammen wörtlich aus Jörns Datei `parkinson-modell.html` (Version 2
 
 - Üben, Pflege, Freezing (Herr K.): „Einen Takt zählen oder ihn über deinen quer gestellten Fuß steigen lassen“ (vorher „über den eigenen Fuß“)
 - Gehirn: Reiter „Schlaganfall“ heißt „Krankheiten“
-- Gehirn, Reiter „Krankheiten“, neuer Satz „Wählt das Krankheitsbild. Parkinson öffnet eine eigene Ansicht mit Gehirn, Nervenzellen und Mensch.“
+- Gehirn, Reiter „Krankheiten“, neuer Satz „Wählt das Krankheitsbild. Parkinson öffnet eine eigene Ansicht mit Gehirn, Nervenzellen und Mensch.“ (ersetzt am 30. Dezember 2026, siehe `parkinson-3d-texte.md`)
 - Bild, nicht Text: Schaufelrad der Axon-Lupe mit geraden Schaufeln (Vorgabe von Jörn, wie beim Neuron)
 
 ## Neu, von Jörn freigegeben (28. Dezember 2026)

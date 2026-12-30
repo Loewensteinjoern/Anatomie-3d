@@ -30,24 +30,25 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/gehirn/gehirn-form.js (113 Zeilen) – Gehirn - Form: leichte Fassung der Hirnoberflaeche und der Arterien fuer den
 
-## organe/gehirn/gehirn.css (93 Zeilen)
+## organe/gehirn/gehirn.css (101 Zeilen)
 
-## organe/gehirn/gehirn.js (2472 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
+## organe/gehirn/gehirn.js (2656 Zeilen) – Gehirn (Organ-Modul): Aufbau, Blutversorgung und Schlaganfall nach Jörns
 - 13: 1. Texte (von Jörn, unverändert aus dem Gehirn-Modell; Änderungen nur mit ihm)
-- 935: 2. Lage, Startansicht, Bedienelemente
-- 967: 3. Shader: Zustand des Gewebes (Infarkt, Blutung) auf Oberflaeche und Schnittflaeche
-- 1131: 4. Modell: Teile, Schnittflaechen, innere Strukturen, Arterien
-- 1265: 5. Darstellung: Farben, Lage der Teile, Schnitt, Durchsicht
-- 1352: 6. Gefaessnetz: Wege des Blutes, stroemende Teilchen
-- 1447: 7. Schlaganfall: Verschluss oder Blutung, Zeitraffer, betroffene Gebiete
-- 1664: 8. Therapie: Massnahmen, Lyse und Katheter im Bild
-- 1789: 9. Symptome (Vorfuehrung) und Aufgaben
-- 1818: 10. Auswahl: Antippen, Infokarte, Liste der Strukturen
-- 1939: 11. Kamera, freier Bildbereich
-- 2003: 12. Beschriftung: Namen mit Fuehrungslinien zu sichtbaren Stellen
-- 2094: 13. Leiste: Reiter und Knoepfe
-- 2143: 13b. Kamerafahrt zum Neuron (Knopf "Neuron", Infokarte "Primär-motorische Rinde"): Die Kamera fährt auf ein…
-- 2411: 14. Renderschleife, Aufbau, Abbau
+- 954: 2. Lage, Startansicht, Bedienelemente
+- 986: 3. Shader: Zustand des Gewebes (Infarkt, Blutung) auf Oberflaeche und Schnittflaeche
+- 1150: 4. Modell: Teile, Schnittflaechen, innere Strukturen, Arterien
+- 1284: 5. Darstellung: Farben, Lage der Teile, Schnitt, Durchsicht
+- 1372: 6. Gefaessnetz: Wege des Blutes, stroemende Teilchen
+- 1467: 7. Schlaganfall: Verschluss oder Blutung, Zeitraffer, betroffene Gebiete
+- 1684: 8. Therapie: Massnahmen, Lyse und Katheter im Bild
+- 1809: 9. Symptome (Vorfuehrung) und Aufgaben
+- 1838: 9b. Parkinson im 3D-Gehirn (Reiter "Krankheiten"): Blick von innen auf die rechte Haelfte, Substantia nigra…
+- 2002: 10. Auswahl: Antippen, Infokarte, Liste der Strukturen
+- 2124: 11. Kamera, freier Bildbereich
+- 2189: 12. Beschriftung: Namen mit Fuehrungslinien zu sichtbaren Stellen
+- 2281: 13. Leiste: Reiter und Knoepfe
+- 2332: 13b. Kamerafahrt zum Neuron (Knopf "Neuron", Infokarte "Primär-motorische Rinde"): Die Kamera fährt auf ein…
+- 2593: 14. Renderschleife, Aufbau, Abbau
 
 ## organe/gehirn/neuron-daten.js (228 Zeilen) – Neuron - Texte zum Schema (Lupe, Wirkort), zu Psyche, Sucht, Demenz und Schmerz
 
@@ -74,7 +75,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## organe/gehirn/parkinson.css (226 Zeilen)
 
-## organe/gehirn/parkinson.js (835 Zeilen) – Parkinson (Organ-Modul, #gehirn/parkinson): Gehirn, Nervenzellen und Mensch als verbundene Grafiken (SVG)
+## organe/gehirn/parkinson.js (838 Zeilen) – Parkinson (Organ-Modul, #gehirn/parkinson): Gehirn, Nervenzellen und Mensch als verbundene Grafiken (SVG)
 - 73: 1. Helfer
 - 101: 2. Zustand und Krankheitsmodell
 - 159: 3. Grafik 1: Gehirn
@@ -86,7 +87,7 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 - 716: 9. Bedienung
 - 775: 10. Üben
 - 816: 11. Start
-- 825: 12. Anbindung an den Rahmen
+- 827: 12. Anbindung an den Rahmen
 
 ## organe/herz/herz.css (147 Zeilen)
 
@@ -375,11 +376,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2562 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+## tools/vergleich.js (2580 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
 - 174: 1. Im Browser (vor allen Skripten der Seite)
 - 368: 2. Abläufe je Modell
-- 2200: 3. Aufnehmen
-- 2384: 4. Vergleichen
-- 2546: 5. Aufruf
+- 2218: 3. Aufnehmen
+- 2402: 4. Vergleichen
+- 2564: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)
