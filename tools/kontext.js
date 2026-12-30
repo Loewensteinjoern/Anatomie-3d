@@ -34,7 +34,7 @@ const BUDGET = {
   '.claude/agents/executor.md': 20000,
   'PLAN.md': 16000,
   '.claude/uebergabe/': 6000,      // alle Dateien zusammen
-  'KONTEXT.md': 24000
+  'KONTEXT.md': 32000               // wird nur per grep gelesen, nie ganz; mit Jörn von 24 auf 32 KB angehoben (Dezember 2026)
 };
 
 const ORDNER = ['core', 'organe', 'tools'];
