@@ -8,7 +8,7 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = '965732d1dcba';
+var VERSION = 'd76a7d638176';
 var SPEICHER = 'anatomie-' + VERSION;
 
 /* Dateien der App (relativ zum Ordner von sw.js) */

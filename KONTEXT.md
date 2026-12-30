@@ -375,11 +375,11 @@ Was die Dateien enthalten und warum: `docs/dateien.md` (nur bei Bedarf, per `gre
 
 ## tools/symbole.js (42 Zeilen) – App-Symbole des Anatomie-Atlas
 
-## tools/vergleich.js (2544 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
+## tools/vergleich.js (2562 Zeilen) – Vergleichsaufnahmen für den Anatomie-Atlas (index.html) mit Körper, Herz, Niere und Nephron
 - 174: 1. Im Browser (vor allen Skripten der Seite)
 - 368: 2. Abläufe je Modell
-- 2182: 3. Aufnehmen
-- 2366: 4. Vergleichen
-- 2528: 5. Aufruf
+- 2200: 3. Aufnehmen
+- 2384: 4. Vergleichen
+- 2546: 5. Aufruf
 
 ## tools/version.js (198 Zeilen) – Versionsnummer des Service Workers (sw.js)

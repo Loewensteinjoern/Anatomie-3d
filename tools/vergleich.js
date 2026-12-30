@@ -2133,8 +2133,11 @@ MODELLE.atlas.kontexte['update-handy'] = { opt: HANDY, braucht: 'sw.js', bereit:
 } };
 /* Kontexte start, start-handy: Startbildschirm (start/start.js). Er zeigt sich in automatischen Pruefungen sonst nicht (navigator.webdriver);
    hier gibt sich die Seite als normaler Besuch aus. Bilder: Sprung, Schriftzug, App danach. Geprueft wird: Die App baut erst nach dem Schriftzug auf,
-   der Startbildschirm geht von selbst zu, beim Neuladen kommt er nicht, „Überspringen“ und Taste fuehren sofort in die App (auch bei #herz). */
+   der Startbildschirm geht von selbst zu, beim Neuladen kommt er nicht, „Überspringen“ und Taste fuehren sofort in die App (auch bei #herz).
+   Beide laufen ohne Web Audio: Der Film startet dann ohne Tippen, und die Tonuhr (echte Zeit) greift nicht in die virtuelle Zeit ein.
+   Kontext start-ton: mit Ton; „Tippen zum Starten“ (Bild), Start, Ton-Knopf, Escape. Danach keine Bilder, weil die Tonuhr echt laeuft. */
 const initMensch = () => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); };
+const initOhneTon = () => { window.AudioContext = window.webkitAudioContext = undefined; };
 const START_DA = () => !!document.getElementById('le-intro');
 const START_BEREIT = () => { const e = document.getElementById('le-intro'); return !!e && e.getAttribute('data-bereit') === '1'; };
 async function startPruefen(t, kurz) {
@@ -2163,8 +2166,23 @@ async function startPruefen(t, kurz) {
   t.erg[kurz ? 'startHandy' : 'start'] = { schritte: s, ok };
   process.stdout.write('  ' + t.kname + ': ' + (ok ? 'alle Schritte in Ordnung' : 'ABWEICHUNG ' + JSON.stringify(s)) + '\n');
 }
-MODELLE.atlas.kontexte.start = { opt: DESKTOP, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch], ablauf: (t) => startPruefen(t) };
-MODELLE.atlas.kontexte['start-handy'] = { opt: HANDY, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch], ablauf: (t) => startPruefen(t, true) };
+MODELLE.atlas.kontexte.start = { opt: DESKTOP, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch, initOhneTon], ablauf: (t) => startPruefen(t) };
+MODELLE.atlas.kontexte['start-handy'] = { opt: HANDY, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch, initOhneTon], ablauf: (t) => startPruefen(t, true) };
+MODELLE.atlas.kontexte['start-ton'] = { opt: HANDY, braucht: 'start/start.js', ohneStart: true, timeout: 90000, init: [initMensch], async ablauf(t) {
+  const s = {}, sicht = (id) => t.js((i) => { const e = document.getElementById(i); return !!e && !e.hidden; }, id);
+  await t.gehe('index.html'); await echtWarten(t, START_BEREIT, 'Startbildschirm');
+  await t.weiter(2000); await t.bild('tippen');
+  s.wartet = await sicht('le-los') && !(await sicht('le-ton')) && !(await t.js(() => !!window.KoerperApp));
+  await t.klick('#le-los'); await echtWarten(t, () => document.getElementById('le-los').hidden, 'Tonspur');
+  s.gestartet = await t.js(START_DA);
+  await t.weiter(500); s.tonKnopf = await sicht('le-ton');
+  await t.klick('#le-ton'); s.stumm = await t.js(() => document.getElementById('le-ton').textContent) === 'Ton an' && await t.js(START_DA);
+  await t.taste('Escape'); await t.weiter(700); s.taste = !(await t.js(START_DA));
+  await KOERPER_BEREIT(t);
+  const ok = Object.values(s).every((v) => v === true);
+  t.erg.startTon = { schritte: s, ok };
+  process.stdout.write('  start-ton: ' + (ok ? 'alle Schritte in Ordnung' : 'ABWEICHUNG ' + JSON.stringify(s)) + '\n');
+} };
 /* Kontext offline-datei: per file:// keine Anmeldung, kein Hinweis, keine Konsolenfehler (die Konsole wird aufgezeichnet) */
 MODELLE.atlas.kontexte['offline-datei'] = { opt: DESKTOP, lokal: true, bereit: ATLAS_BEREIT('koerper'), async ablauf(t) {
   await t.weiter(500);
