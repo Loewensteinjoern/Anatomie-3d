@@ -14,7 +14,7 @@ Rahmenseite des Anatomie-Atlas (Start der App): Rahmen-Elemente (stage, leaders,
 
 ## `start/start.js`, `start/start.css`, `start/start-daten.js`
 
-Startbildschirm „Leolith“ (eigenes WebGL2, ohne three.js; rund 11 s): erstes Skript in `<body>`, lädt seine Modelldaten nach. `Kern.Start.dann(fn)` startet den ersten Aufbau in `core/atlas.js`, sobald der Name geschrieben ist; `Kern.Start.bereit()` meldet das fertige Organ. Kein Startbildschirm beim Neuladen, bei Vor/Zurück und in automatischen Prüfungen (`navigator.webdriver`), dann fehlt `Kern.Start`; Prüfung mit `atlas:start` und `atlas:start-handy`. `start-daten.js` ist erzeugt, nicht von Hand ändern.
+Startbildschirm „Leolith“ (eigenes WebGL2, ohne three.js; rund 11 s): erstes Skript in `<body>`, lädt seine Modelldaten nach. `Kern.Start.dann(fn)` startet den ersten Aufbau in `core/atlas.js`, sobald der Name geschrieben ist; `Kern.Start.bereit()` meldet das fertige Organ. Kein Startbildschirm beim Neuladen, bei Vor/Zurück und in automatischen Prüfungen (`navigator.webdriver`), dann fehlt `Kern.Start`; Ton (Herzschläge und Summen) wird im Browser berechnet, keine Tondatei; weil Browser Ton erst nach einem Tippen erlauben, wartet der Film auf „Tippen zum Starten“ (nicht ohne Web Audio, ohne WebGL2, bei „weniger Bewegung“ oder wenn Ton schon erlaubt ist). Prüfung mit `atlas:start`, `atlas:start-handy` und `atlas:start-ton`. `start-daten.js` ist erzeugt, nicht von Hand ändern.
 
 ## `nephron.html`, `atlas.html`
 
@@ -66,7 +66,11 @@ App-Code Magen (`#magen`, Körper-Koordinaten, lädt die Formen von Lunge, Leber
 
 ## `organe/skelett/skelett.js`, `organe/skelett/skelett.css`
 
-App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 228 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`.
+App-Code Skelett (`#skelett`), übernommen aus Jörns Einzeldatei `skelett-knochenarten.html` (Version 2.0) und auf three.js r128 und die Gestaltung der App umgestellt: 228 anwählbare Teile, sechs Knochenarten, neun Regionen, Ausschnitte, Ansichten, Üben. Texte stehen am Anfang der Datei. `organ.start` liefert dem Körper die Startansicht. Prüfzugang `window.SkelettApp`. Abschnitt 4b: Kamerafahrt zum Knochenaufbau (`aufbauOeffnen`, Tabelle `MUSTER`: Musterknochen, Lage und Maßstab je Schnittmodell) und zurück (`rueckkehr`); die Schnittmodelle lädt das Skelett nach dem Aufbau im Hintergrund.
+
+## `organe/skelett/knochen.js`, `organe/skelett/knochen.css`, `organe/skelett/knochen-daten.js`
+
+App-Code Knochenaufbau (`#skelett/knochen`, Organ `knochen`), Zoomstufe des Skeletts: sieben Schnittmodelle (Röhrenknochen, Osteon, platter und kurzer Knochen, Wirbel, Sesambein, lufthaltiger Knochen) mit anwählbaren und ausblendbaren Schichten, Fahrt Kompakta ↔ Osteon, vier Hilfekarten, Üben (10 Aufgaben: 6 von 8 Fragen, 4 von 12 Antipp-Aufgaben). Für das Skelett: `organ.laden`, `organ.netze`, `organ.start(w, h, modell)`, `organ.wahl`. Prüfzugang `window.KnochenApp`. `knochen-daten.js` (Form `knochendaten`, 0,7 MB, nie lesen) erzeugt `tools/skelett/schnitte.js` aus Jörns Datei: gleiche Dreiecke, kleiner abgelegt; Volkmann-Kanal, Kniescheibenband und Öffnung zur Nasenhöhle sind als eigene Teile abgetrennt.
 
 ## `organe/skelett/skelett-form.js`, `organe/skelett/skelett-daten.js`
 

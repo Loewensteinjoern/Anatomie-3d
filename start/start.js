@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Startbildschirm "Leolith" (Version 3.11)
+   Startbildschirm "Leolith" (Version 3.20)
    Klassisches Skript (kein Modul), wird vor allen anderen geladen. Ein
    Hologramm-Löwe springt auf einen Stein, der zum Gehirn wird, dann schreibt
    sich der Name. Eigenes WebGL2 ohne three.js; die Modelldaten kommen aus
@@ -10,6 +10,11 @@
    meldet das fertige Organ. Der Startbildschirm geht zu, wenn der Film zu
    Ende und das Organ fertig ist, spaetestens WARTEN Sekunden nach dem Film;
    danach zeigt die App ihre eigene Ladeanzeige.
+   Ton: Herzschlaege und Summen, im Browser berechnet (keine Tondatei).
+   Browser erlauben Ton erst nach einem Tippen. Deshalb wartet der Film auf
+   "Tippen zum Starten", ausser der Ton ist schon erlaubt. Ohne Web Audio,
+   ohne WebGL2 und bei "weniger Bewegung" laeuft alles ohne Ton und ohne
+   Tippen. Mit Ton gibt die Tonspur den Takt vor, das Bild folgt.
    Kein Startbildschirm: beim Neuladen, bei Vor/Zurueck des Browsers und in
    automatischen Pruefungen (navigator.webdriver), Kern.Start fehlt dann.
    Es wird nichts gespeichert.
@@ -45,8 +50,10 @@ var LAGEN = ['le-hofd', 'le-hofc', 'le-hofb', 'le-hofa', 'le-linie'];
 var UNTERZEILE = 'M2.2 29.2 1.9 31.3H-5.4V37.4H0.9V39.5H-5.4V45.9H2.4V48H-8V29.2ZM18.8 27.9V48H16.6L16.3 46Q15.6 47.1 14.6 47.7Q13.5 48.3 12.2 48.3Q9.6 48.3 8.2 46.3Q6.8 44.3 6.8 40.9Q6.8 38.7 7.4 37Q8.1 35.3 9.4 34.3Q10.7 33.3 12.4 33.3Q14.6 33.3 16.3 35.1V27.6ZM16.3 44.2V37.2Q15.6 36.3 14.8 35.8Q14 35.3 12.9 35.3Q11.3 35.3 10.4 36.7Q9.5 38.1 9.5 40.8Q9.5 43.6 10.3 45Q11.1 46.3 12.7 46.3Q13.9 46.3 14.7 45.8Q15.5 45.3 16.3 44.2ZM35.9 48H33.7L33.5 45.8Q32.7 47.1 31.6 47.7Q30.6 48.3 29 48.3Q27.2 48.3 26.1 47.2Q25 46 25 43.9V33.6H27.5V43.7Q27.5 45.1 28.1 45.8Q28.6 46.4 29.8 46.4Q31.8 46.4 33.3 43.9V33.6H35.9ZM51.9 34.9 50.7 36.5Q49.9 35.9 49.2 35.6Q48.5 35.4 47.6 35.4Q45.8 35.4 44.9 36.8Q43.9 38.2 43.9 40.9Q43.9 43.6 44.9 44.9Q45.8 46.2 47.6 46.2Q48.4 46.2 49.1 45.9Q49.9 45.7 50.7 45.1L51.9 46.7Q49.9 48.3 47.5 48.3Q44.6 48.3 42.9 46.4Q41.2 44.4 41.2 40.9Q41.2 38.7 42 36.9Q42.7 35.2 44.1 34.3Q45.5 33.3 47.5 33.3Q48.8 33.3 49.8 33.7Q50.9 34.1 51.9 34.9ZM67.4 46.6 66.8 48.3Q65.7 48.2 65 47.7Q64.3 47.2 64 46.2Q62.5 48.3 59.7 48.3Q57.6 48.3 56.4 47.1Q55.1 45.9 55.1 44Q55.1 41.7 56.8 40.5Q58.4 39.3 61.5 39.3H63.7V38.2Q63.7 36.7 62.9 36Q62.2 35.4 60.7 35.4Q59.1 35.4 56.8 36.1L56.2 34.3Q58.8 33.3 61.1 33.3Q63.7 33.3 64.9 34.6Q66.2 35.8 66.2 38.1V44.6Q66.2 45.5 66.5 45.9Q66.8 46.4 67.4 46.6ZM63.7 44.2V40.9H61.8Q57.8 40.9 57.8 43.9Q57.8 45.1 58.4 45.8Q59.1 46.4 60.3 46.4Q62.4 46.4 63.7 44.2ZM79.8 47.3Q78.4 48.3 76.6 48.3Q74.7 48.3 73.7 47.3Q72.7 46.2 72.7 44.2V35.6H70.2V33.6H72.7V30.4L75.2 30.1V33.6H78.6L78.3 35.6H75.2V44.1Q75.2 45.2 75.6 45.8Q76 46.3 76.9 46.3Q77.8 46.3 78.8 45.7ZM86.1 33.6V48H83.6V33.6ZM86.6 28.5Q86.6 29.2 86.1 29.7Q85.6 30.2 84.8 30.2Q84.1 30.2 83.6 29.7Q83.1 29.2 83.1 28.5Q83.1 27.7 83.6 27.2Q84.1 26.8 84.8 26.8Q85.6 26.8 86.1 27.2Q86.6 27.7 86.6 28.5ZM104.3 40.8Q104.3 43 103.5 44.7Q102.7 46.4 101.3 47.4Q99.9 48.3 97.9 48.3Q94.8 48.3 93.2 46.3Q91.5 44.3 91.5 40.8Q91.5 38.6 92.2 36.9Q93 35.2 94.4 34.3Q95.9 33.3 97.9 33.3Q100.9 33.3 102.6 35.3Q104.3 37.4 104.3 40.8ZM94.2 40.8Q94.2 46.3 97.9 46.3Q101.6 46.3 101.6 40.8Q101.6 35.3 97.9 35.3Q94.2 35.3 94.2 40.8ZM120.6 37.7V48H118.1V38.1Q118.1 36.5 117.5 35.9Q116.9 35.3 115.8 35.3Q114.6 35.3 113.8 35.9Q112.9 36.6 112.1 37.8V48H109.6V33.6H111.8L112 35.8Q112.8 34.6 113.9 34Q115 33.3 116.4 33.3Q118.4 33.3 119.5 34.5Q120.6 35.7 120.6 37.7ZM146.5 29.2 146.2 31.4H141V48H138.4V31.4H133.1V29.2ZM162.3 40.8Q162.3 43 161.6 44.7Q160.8 46.4 159.4 47.4Q157.9 48.3 155.9 48.3Q152.9 48.3 151.2 46.3Q149.5 44.3 149.5 40.8Q149.5 38.6 150.3 36.9Q151.1 35.2 152.5 34.3Q153.9 33.3 156 33.3Q159 33.3 160.7 35.3Q162.3 37.4 162.3 40.8ZM152.2 40.8Q152.2 46.3 155.9 46.3Q159.6 46.3 159.6 40.8Q159.6 35.3 156 35.3Q152.2 35.3 152.2 40.8ZM179.5 40.8Q179.5 43 178.7 44.7Q177.9 46.4 176.5 47.4Q175.1 48.3 173.1 48.3Q170 48.3 168.4 46.3Q166.7 44.3 166.7 40.8Q166.7 38.6 167.4 36.9Q168.2 35.2 169.6 34.3Q171.1 33.3 173.1 33.3Q176.1 33.3 177.8 35.3Q179.5 37.4 179.5 40.8ZM169.4 40.8Q169.4 46.3 173.1 46.3Q176.8 46.3 176.8 40.8Q176.8 35.3 173.1 35.3Q169.4 35.3 169.4 40.8ZM184.7 45.2V27.9L187.2 27.6V45.1Q187.2 45.7 187.4 46Q187.6 46.3 188.1 46.3Q188.6 46.3 189 46.1L189.7 47.8Q188.8 48.3 187.7 48.3Q186.3 48.3 185.5 47.5Q184.7 46.7 184.7 45.2ZM202.8 35 201.8 36.5Q200.8 35.9 199.9 35.6Q199 35.3 198 35.3Q196.8 35.3 196.1 35.8Q195.4 36.3 195.4 37.2Q195.4 38.1 196 38.5Q196.7 39 198.5 39.5Q200.9 40.1 202 41.1Q203.2 42.2 203.2 44Q203.2 46.1 201.6 47.2Q199.9 48.3 197.6 48.3Q194.3 48.3 192.1 46.4L193.5 44.9Q195.3 46.3 197.5 46.3Q198.9 46.3 199.7 45.7Q200.6 45.1 200.6 44.1Q200.6 43.4 200.3 42.9Q200 42.5 199.2 42.2Q198.5 41.8 197.1 41.4Q194.8 40.8 193.8 39.8Q192.8 38.8 192.8 37.3Q192.8 36.2 193.4 35.2Q194.1 34.3 195.3 33.8Q196.5 33.3 197.9 33.3Q199.4 33.3 200.6 33.7Q201.8 34.1 202.8 35ZM228.3 40.8Q228.3 43 227.7 44.7Q227 46.4 225.7 47.4Q224.4 48.3 222.7 48.3Q220.4 48.3 218.9 46.4L218.6 48H216.4V27.9L218.9 27.6V35.4Q220.5 33.3 223 33.3Q225.4 33.3 226.9 35.3Q228.3 37.3 228.3 40.8ZM225.6 40.8Q225.6 37.9 224.8 36.6Q223.9 35.3 222.3 35.3Q220.4 35.3 218.9 37.5V44.4Q219.5 45.3 220.3 45.8Q221.2 46.3 222.1 46.3Q223.8 46.3 224.7 45Q225.6 43.6 225.6 40.8ZM239.6 48.1Q238.7 50.6 237.2 52Q235.7 53.5 232.9 53.8L232.6 51.8Q234.1 51.6 234.9 51.1Q235.7 50.7 236.2 49.9Q236.7 49.2 237.2 48H236.3L231.5 33.6H234.2L238 46.2L241.8 33.6H244.4ZM260 45.4Q260 48.2 258.8 49.6Q257.6 50.9 255.1 51.7L254.5 49.9Q255.7 49.4 256.3 48.8Q257 48.2 257.2 47.4Q257.4 46.6 257.4 45.3V29.2H260ZM278.2 40.8Q278.2 43 277.4 44.7Q276.7 46.4 275.2 47.4Q273.8 48.3 271.8 48.3Q268.8 48.3 267.1 46.3Q265.4 44.3 265.4 40.8Q265.4 38.6 266.2 36.9Q266.9 35.2 268.4 34.3Q269.8 33.3 271.8 33.3Q274.9 33.3 276.5 35.3Q278.2 37.4 278.2 40.8ZM268.1 40.8Q268.1 46.3 271.8 46.3Q275.5 46.3 275.5 40.8Q275.5 35.3 271.8 35.3Q268.1 35.3 268.1 40.8ZM270.5 28.6Q270.5 29.3 270 29.7Q269.6 30.2 268.9 30.2Q268.3 30.2 267.8 29.7Q267.4 29.3 267.4 28.6Q267.4 28 267.8 27.5Q268.3 27.1 268.9 27.1Q269.6 27.1 270 27.5Q270.5 28 270.5 28.6ZM276.2 28.6Q276.2 29.3 275.8 29.7Q275.3 30.2 274.6 30.2Q274 30.2 273.5 29.7Q273.1 29.3 273.1 28.6Q273.1 28 273.5 27.5Q274 27.1 274.6 27.1Q275.3 27.1 275.8 27.5Q276.2 28 276.2 28.6ZM291.2 33.5 290.8 35.9Q290.1 35.8 289.5 35.8Q288.2 35.8 287.4 36.8Q286.5 37.7 286.1 39.8V48H283.6V33.6H285.7L286 36.6Q286.5 35 287.5 34.1Q288.5 33.3 289.8 33.3Q290.6 33.3 291.2 33.5ZM306.2 37.7V48H303.7V38.1Q303.7 36.5 303.2 35.9Q302.6 35.3 301.5 35.3Q300.3 35.3 299.4 35.9Q298.6 36.6 297.8 37.8V48H295.3V33.6H297.5L297.7 35.8Q298.4 34.6 299.6 34Q300.7 33.3 302.1 33.3Q304 33.3 305.1 34.5Q306.2 35.7 306.2 37.7ZM323.7 29.2V45.7H331.4L331.1 48H321.1V29.2ZM347.5 40.8Q347.5 43 346.7 44.7Q346 46.4 344.5 47.4Q343.1 48.3 341.1 48.3Q338.1 48.3 336.4 46.3Q334.7 44.3 334.7 40.8Q334.7 38.6 335.5 36.9Q336.2 35.2 337.7 34.3Q339.1 33.3 341.1 33.3Q344.1 33.3 345.8 35.3Q347.5 37.4 347.5 40.8ZM337.4 40.8Q337.4 46.3 341.1 46.3Q344.8 46.3 344.8 40.8Q344.8 35.3 341.1 35.3Q337.4 35.3 337.4 40.8ZM339.8 28.6Q339.8 29.3 339.3 29.7Q338.9 30.2 338.2 30.2Q337.6 30.2 337.1 29.7Q336.7 29.3 336.7 28.6Q336.7 28 337.1 27.5Q337.6 27.1 338.2 27.1Q338.9 27.1 339.3 27.5Q339.8 28 339.8 28.6ZM345.5 28.6Q345.5 29.3 345.1 29.7Q344.6 30.2 343.9 30.2Q343.3 30.2 342.8 29.7Q342.4 29.3 342.4 28.6Q342.4 28 342.8 27.5Q343.3 27.1 343.9 27.1Q344.6 27.1 345.1 27.5Q345.5 28 345.5 28.6ZM369.3 33.6 366 48H362.6L360.1 35.9L357.5 48H354.2L350.8 33.6H353.3L355.9 46.3L358.7 33.6H361.5L364.2 46.3L366.9 33.6ZM384.4 41.7H375.2Q375.4 44.1 376.4 45.2Q377.5 46.3 379.1 46.3Q380.2 46.3 381 46Q381.9 45.7 382.8 45L383.9 46.5Q381.6 48.3 378.9 48.3Q375.9 48.3 374.3 46.4Q372.6 44.4 372.6 41Q372.6 38.7 373.3 37Q374 35.3 375.4 34.3Q376.7 33.3 378.5 33.3Q381.4 33.3 382.9 35.2Q384.5 37.1 384.5 40.4Q384.5 41 384.4 41.7ZM382 39.7Q382 37.5 381.1 36.4Q380.3 35.3 378.6 35.3Q375.5 35.3 375.2 39.8H382ZM400.6 37.7V48H398.1V38.1Q398.1 36.5 397.5 35.9Q397 35.3 395.8 35.3Q394.7 35.3 393.8 35.9Q393 36.6 392.2 37.8V48H389.7V33.6H391.8L392.1 35.8Q392.8 34.6 393.9 34Q395.1 33.3 396.4 33.3Q398.4 33.3 399.5 34.5Q400.6 35.7 400.6 37.7ZM415.6 35 414.6 36.5Q413.6 35.9 412.7 35.6Q411.8 35.3 410.8 35.3Q409.6 35.3 408.9 35.8Q408.2 36.3 408.2 37.2Q408.2 38.1 408.9 38.5Q409.5 39 411.3 39.5Q413.7 40.1 414.9 41.1Q416 42.2 416 44Q416 46.1 414.4 47.2Q412.8 48.3 410.4 48.3Q407.1 48.3 405 46.4L406.3 44.9Q408.1 46.3 410.3 46.3Q411.7 46.3 412.6 45.7Q413.4 45.1 413.4 44.1Q413.4 43.4 413.1 42.9Q412.8 42.5 412.1 42.2Q411.3 41.8 409.9 41.4Q407.6 40.8 406.6 39.8Q405.6 38.8 405.6 37.3Q405.6 36.2 406.3 35.2Q406.9 34.3 408.1 33.8Q409.3 33.3 410.8 33.3Q412.2 33.3 413.4 33.7Q414.6 34.1 415.6 35ZM428.1 47.3Q426.6 48.3 424.8 48.3Q423 48.3 422 47.3Q421 46.2 421 44.2V35.6H418.5V33.6H421V30.4L423.5 30.1V33.6H426.9L426.6 35.6H423.5V44.1Q423.5 45.2 423.9 45.8Q424.3 46.3 425.2 46.3Q426 46.3 427.1 45.7ZM442.7 41.7H433.5Q433.7 44.1 434.7 45.2Q435.7 46.3 437.4 46.3Q438.4 46.3 439.3 46Q440.2 45.7 441.1 45L442.2 46.5Q439.9 48.3 437.2 48.3Q434.2 48.3 432.5 46.4Q430.8 44.4 430.8 41Q430.8 38.7 431.6 37Q432.3 35.3 433.6 34.3Q435 33.3 436.8 33.3Q439.7 33.3 441.2 35.2Q442.7 37.1 442.7 40.4Q442.7 41 442.7 41.7ZM440.2 39.7Q440.2 37.5 439.4 36.4Q438.5 35.3 436.9 35.3Q433.8 35.3 433.5 39.8H440.2ZM450.4 33.6V48H447.9V33.6ZM450.9 28.5Q450.9 29.2 450.4 29.7Q450 30.2 449.2 30.2Q448.4 30.2 447.9 29.7Q447.4 29.2 447.4 28.5Q447.4 27.7 447.9 27.2Q448.4 26.8 449.2 26.8Q450 26.8 450.4 27.2Q450.9 27.7 450.9 28.5ZM467.8 37.7V48H465.3V38.1Q465.3 36.5 464.7 35.9Q464.1 35.3 463 35.3Q461.9 35.3 461 35.9Q460.1 36.6 459.4 37.8V48H456.9V33.6H459L459.2 35.8Q460 34.6 461.1 34Q462.2 33.3 463.6 33.3Q465.6 33.3 466.7 34.5Q467.8 35.7 467.8 37.7Z';
 function svg(name, attr, in_) { var e = document.createElementNS('http://www.w3.org/2000/svg', name); for (var a in attr) e.setAttribute(a, attr[a]); in_.appendChild(e); return e; }
 
-var huelle = document.createElement('div'), cv = document.createElement('canvas'), marke = document.createElement('div'), weiter = document.createElement('button');
+var huelle = document.createElement('div'), cv = document.createElement('canvas'), marke = document.createElement('div'), weiter = document.createElement('button'), los = document.createElement('button'), knopfTon = document.createElement('button');
 huelle.id = 'le-intro'; cv.id = 'le-szene'; cv.setAttribute('aria-hidden', 'true'); marke.id = 'le-marke';
+los.id = 'le-los'; los.type = 'button'; los.hidden = true; los.textContent = 'Tippen zum Starten';
+knopfTon.id = 'le-ton'; knopfTon.type = 'button'; knopfTon.hidden = true; knopfTon.textContent = 'Ton aus';
 weiter.id = 'le-weiter'; weiter.type = 'button'; weiter.textContent = '\u00dcberspringen';
 var bildSvg = svg('svg', { viewBox: '-20 -160 500 222', role: 'img', 'aria-label': 'Leolith. Education Tools by J\u00f6rn L\u00f6wenstein' }, marke);
 LAGEN.forEach(function (klasse) {
@@ -55,7 +62,7 @@ LAGEN.forEach(function (klasse) {
 });
 svg('circle', { 'class': 'le-spitze', r: 7 }, bildSvg);
 svg('path', { 'class': 'le-zwei', d: UNTERZEILE }, bildSvg);
-huelle.appendChild(cv); huelle.appendChild(marke); huelle.appendChild(weiter);
+huelle.appendChild(cv); huelle.appendChild(marke); huelle.appendChild(los); huelle.appendChild(knopfTon); huelle.appendChild(weiter);
 document.body.insertBefore(huelle, document.body.firstChild);
 
 var ruhig = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -73,6 +80,7 @@ function ende() {
   if (vorbei) return;
   vorbei = true;
   uhren.forEach(clearTimeout);
+  tonAus();
   document.removeEventListener('keydown', taste, true);
   huelle.classList.add('le-weg');
   appStarten();
@@ -83,10 +91,139 @@ function ende() {
     G = null; gl = null; KERN.StartDaten = null;
   }, 620);
 }
-function taste(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); ende(); } }
-huelle.addEventListener('click', ende);
+/* Tippen startet den Film; laeuft er schon, ueberspringt es ihn (nicht beim Doppeltippen auf den Startknopf) */
+function tippen() { if (wartet) { wecken(); spurHolen(); losgehts(); } else if (!laedt && performance.now() - startZeit > 700) ende(); }
+function taste(e) {
+  if (e.key !== 'Escape' && e.key !== 'Enter' && e.key !== ' ') return;
+  e.stopPropagation();
+  if (e.key !== 'Escape' && e.target === knopfTon) return;   /* der Knopf selbst soll reagieren */
+  e.preventDefault();
+  if (e.key === 'Escape' || e.target === weiter) ende(); else tippen();
+}
+huelle.addEventListener('click', tippen);
+weiter.addEventListener('click', function (e) { e.stopPropagation(); ende(); });
 document.addEventListener('keydown', taste, true);
 uhren.push(setTimeout(function () { weiter.classList.add('an'); }, 1200));
+
+/* ---------- Ton: ganze Tonspur im Browser berechnet (keine Tondatei) ---------- */
+/* Tonspur zum Film, Herzschlaege und Summen, 12 s, einmal vorab berechnet. Zeiten in Sekunden wie im Film:
+   0 Ducken, 1.29 Sprung, 2.22 Aufprall, 2.75 Drehung, 3.85-5.30 der Stein wird zum Gehirn, 5.35-7.35 Name, danach Schlussbild */
+function tonspur(){
+  var O=window.OfflineAudioContext||window.webkitOfflineAudioContext,sr=32000,DAUER=12,c,saat=7;
+  try{c=new O(2,DAUER*sr,sr);}catch(e){sr=44100;c=new O(2,DAUER*sr,sr);}      // 32 kHz reichen und rechnen sich schneller, alte Geraete koennen nur 44,1 kHz
+  function zufall(){saat=saat*16807%2147483647;return saat/1073741823.5-1;}
+  function puffer(s,k){return c.createBuffer(k||1,Math.ceil(s*sr),sr);}
+  function pegel(w){var g=c.createGain();g.gain.value=w;return g;}
+  function filter(art,hz,guete,db){var f=c.createBiquadFilter();f.type=art;f.frequency.value=hz;f.Q.value=guete;if(db)f.gain.value=db;return f;}
+  function kennlinie(druck,schief,hoch){var s=c.createWaveShaper(),k=new Float32Array(2049);for(var i=0;i<2049;i++)k[i]=(Math.tanh((i-1024)/1024*druck+schief)-Math.tanh(schief))*hoch;s.curve=k;return s;}
+  function reihe(l){for(var i=1;i<l.length;i++)l[i-1].connect(l[i]);return l[0];}
+  function verlauf(p,l){p.setValueAtTime(l[0][1],l[0][0]);for(var i=1;i<l.length;i++)p.linearRampToValueAtTime(l[i][1],l[i][0]);}      // [[Zeit, Wert], ...]
+  function quelle(b,t,ende,schleife){var q=c.createBufferSource();q.buffer=b;q.loop=!!schleife;q.start(t);if(ende)q.stop(ende);return q;}
+  function welle(typ,hz,t,ende){var o=c.createOscillator();o.type=typ;o.frequency.value=hz;o.start(t);o.stop(ende);return o;}
+
+  /* Mischpult: alles laeuft durch einen weichen Begrenzer; "halle" ist der Nachhall einer grossen, dunklen Halle */
+  var summe=pegel(.5),halle=pegel(1),raum=c.createConvolver(),h=puffer(2.8,2),k,i,t;
+  reihe([summe,kennlinie(2.4,0,.94),c.destination]);
+  for(k=0;k<2;k++){var w=h.getChannelData(k),x=0,y=0,su=0,q=0,e=0;for(i=Math.round(.022*sr);i<w.length;i++){if(i%32===0||!q){t=i/sr;q=1-Math.exp(-6.28319*(120+1500*Math.exp(-t/.30))/sr);e=Math.exp(-t/.50)*(1-Math.exp(-t/.04));}x+=q*(zufall()-x);y+=q*(x-y);w[i]=y*e;su+=w[i]*w[i];}su=1/Math.sqrt(su);for(i=0;i<w.length;i++)w[i]*=su;}
+  raum.normalize=false;raum.buffer=h;reihe([halle,filter("highpass",75,.5),raum,pegel(.10),summe]);
+
+  /* ---------- Herz ---------- 1. Herzton um 40 Hz, etwa 0,15 s (Mitral-, Trikuspidalklappe); 2. Herzton um 50 Hz, kuerzer und leiser (Aorten-, Pulmonalklappe) */
+  function herz(systole){
+    var b=puffer(systole+.6),d=b.getChannelData(0),n=d.length;
+    function klappe(t0,st,ein,teile){var a=Math.round(t0*sr);teile.forEach(function(k){for(var i=0,ph=0,m=Math.min(n-a,Math.round(k[2]*9*sr));i<m;i++){var t=i/sr,e=1-Math.exp(-t/ein);ph+=6.28319*k[0]*(1+.22*Math.exp(-t/.040))/sr;d[a+i]+=st*k[1]*e*e*Math.sin(ph)*Math.exp(-t/k[2]);}});}
+    function rauschen(t0,st,hz,dauer){var a=Math.round(t0*sr),q=1-Math.exp(-6.28319*hz/sr),x=0,y=0,m=Math.min(n-a,Math.round(dauer*12*sr));for(var i=0;i<m;i++){var t=i/sr;x+=q*(zufall()-x);y+=q*(x-y);d[a+i]+=st*y*(t/dauer)*Math.exp(1-t/dauer)*14;}}
+    klappe(0,1,.009,[[34,1,.040],[45,.9,.037],[74,.6,.034],[118,.50,.026],[172,.34,.019],[236,.20,.014]]);klappe(.030,.55,.009,[[38,1,.044],[55,.8,.038],[88,.55,.028],[140,.35,.020]]);
+    rauschen(0,.30,95,.030);klappe(0,.30,.025,[[30,1,.070]]);
+    klappe(systole,.72,.006,[[48,1,.030],[62,.75,.027],[104,.46,.024],[165,.40,.017],[240,.30,.012],[320,.16,.009]]);klappe(systole+.030,.42,.005,[[52,1,.027],[74,.6,.023],[140,.32,.018]]);
+    rauschen(systole,.18,140,.018);return b;
+  }
+  var ruhe=herz(.33),schnell=herz(.29),waerme=pegel(1.2),tief=filter("lowpass",620,.5),trocken=pegel(1),nass=pegel(1);
+  reihe([waerme,kennlinie(4,.35,.80),filter("peaking",230,.7,8),tief]);
+  /* Lautstaerke hinter der Waerme regeln, damit leise Schlaege genauso klingen wie laute */
+  tief.connect(trocken);tief.connect(nass);trocken.connect(summe);nass.connect(halle);trocken.gain.value=0;nass.gain.value=0;
+  /* Die schnellen Schlaege enden nicht, sie werden leiser, dumpfer und halliger, bis sie im Summen aufgehen; 2.20 ist die Landung.
+     Abstaende .76 .71 .67 .65 .65 .65 s: gleichmaessig, nur wenig schneller werdend, etwa 80 bis 92 Schlaege je Minute */
+  verlauf(tief.frequency,[[0,620],[1.85,620],[2.20,490],[2.85,350],[3.50,250],[4.15,190],[4.7,190],[4.95,620]]);
+  [[.06,schnell,.34],[.82,schnell,.43],[1.53,schnell,.50,.55],[2.20,schnell,.42,.75],[2.85,schnell,.27,1],[3.50,schnell,.15,1.35],[4.15,schnell,.07,1.8],[5.10,ruhe,.80],[6.153,ruhe,.94]].forEach(function(s){
+    quelle(s[1],s[0]).connect(waerme);trocken.gain.setValueAtTime(s[2],Math.max(0,s[0]-.01));nass.gain.setValueAtTime(s[2]*(s[3]||.46),Math.max(0,s[0]-.01));});
+
+  /* ---------- Summen ---------- waechst aus den Herzschlaegen heraus (jeder Schlag laesst es kurz aufleuchten),
+     schwillt ab dem Absprung (1.29) an und ist mit dem ersten Buchstaben (5.35) weg.
+     Tiefe, leicht gegeneinander verstimmte Toene auf D und A; je lauter, desto offener der Filter */
+  var gs=pegel(0),fs=filter("lowpass",130,.8),hs=pegel(.45);
+  verlauf(gs.gain,[[.45,0],[.80,.008],[.96,.035],[1.27,.040],[1.50,.075],[1.68,.122],[2.16,.112],[2.34,.150],[2.80,.138],[2.98,.178],[3.46,.188],[3.62,.222],[4.0,.262],[4.6,.36],[4.95,.47],[5.10,.18],[5.33,0]]);verlauf(fs.frequency,[[.45,110],[1.15,140],[1.52,235],[1.9,215],[2.4,222],[3.4,320],[4.3,450],[4.95,640],[5.33,140]]);
+  [[36.7,1],[36.95,.9,36.7],[55,.7],[55.3,.6,55],[73.4,.55],[110,.28]].forEach(function(o){reihe([welle("sawtooth",o[0],o[2]?1.4-.95*o[2]/o[0]:.45,5.35),pegel(o[1]),fs]);});reihe([fs,gs,summe]);reihe([gs,hs,halle]);
+
+  return new Promise(function(ok,fehl){c.oncomplete=function(e){ok(e.renderedBuffer);};try{var p=c.startRendering();if(p&&p.catch)p.catch(fehl);}catch(e){fehl(e);}});
+}
+var ton = null, laut = null, spur = null, lieferung = null, band = null, nullzeit = 0, verzug = 0, stumm = false;
+function tonAn() {
+  var A = window.AudioContext || window.webkitAudioContext;
+  if (!A || !(window.OfflineAudioContext || window.webkitOfflineAudioContext) || ruhig) return;
+  try { ton = new A(); laut = ton.createGain(); laut.connect(ton.destination); wecken(); } catch (e) { ton = null; }
+}
+/* Ist die Tonspur erst im laufenden Film fertig, steigt sie an der passenden Stelle ein. */
+function spurHolen() {
+  if (!ton || lieferung) return;
+  try { lieferung = tonspur().then(function (b) { spur = b; }).catch(function (e) { console.warn(e); }); } catch (e) { console.warn(e); lieferung = Promise.resolve(); }
+}
+/* Aus einem Tippen heraus aufrufen: Dann erlaubt der Browser den Ton. Die lautlose Quelle haelt ihn bis zum ersten Klang wach. */
+function wecken() {
+  if (!ton) return;
+  try {
+    var p = ton.resume(); if (p && p.catch) p.catch(function () {});
+    var o = ton.createOscillator(), g = ton.createGain(); g.gain.value = 0; o.connect(g); g.connect(ton.destination); o.start();
+  } catch (e) { /* dann eben ohne Ton */ }
+}
+function tonStart() {
+  if (band || !spur || !ton || vorbei || ton.state !== 'running' || zeit > T_APP - 1) return;
+  var j = ton.currentTime + .03;
+  band = ton.createBufferSource(); band.buffer = spur; band.connect(laut);
+  laut.gain.setValueAtTime(0, j); laut.gain.linearRampToValueAtTime(stumm ? 0 : 1, j + (zeit > .2 ? .08 : .004));
+  band.start(j, zeit);
+  nullzeit = j - zeit; verzug = Math.min(.3, ton.outputLatency || ton.baseLatency || 0); knopfTon.hidden = false;
+}
+/* Bild und Ton zusammenhalten, bis die App im Hintergrund aufbaut (T_APP); danach ist die Tonspur verklungen */
+function takt(dt) {
+  if (!band || !ton || ton.state !== 'running' || zeit > T_APP) return;
+  var a = ton.currentTime - nullzeit - verzug - zeit;
+  if (a > .25) zeit += a; else if (a > -.25) zeit += a * Math.min(1, dt * 8);
+}
+function tonAus() {
+  if (!ton) return;
+  var c = ton; ton = null; spur = null; knopfTon.hidden = true;
+  try { laut.gain.cancelScheduledValues(c.currentTime); laut.gain.setTargetAtTime(0, c.currentTime, .09); } catch (e) { /* war noch nicht an */ }
+  setTimeout(function () { try { var p = c.close(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* schon zu */ } }, 600);
+}
+knopfTon.addEventListener('click', function (e) {
+  e.stopPropagation(); if (!ton) return;
+  stumm = !stumm; knopfTon.textContent = stumm ? 'Ton an' : 'Ton aus';
+  laut.gain.cancelScheduledValues(ton.currentTime); laut.gain.setTargetAtTime(stumm ? 0 : 1, ton.currentTime, .03);
+});
+
+/* ---------- Start: Sperrt der Browser den Ton, wartet der Film auf ein Tippen ---------- */
+var gestartet = false, wartet = false, laedt = false, startZeit = -9999, bereitZumStart = null;
+/* Ist die Tonspur noch nicht berechnet, wartet der Film kurz auf sie, hoechstens 4 s */
+function losgehts() {
+  if (gestartet || vorbei || laedt) return;
+  wartet = false;
+  if (ton && !spur && lieferung) {
+    laedt = true; los.textContent = 'Einen Moment \u2026';
+    var weitergehen = function () { if (laedt) { laedt = false; starten(); } };
+    lieferung.then(weitergehen, weitergehen); uhren.push(setTimeout(weitergehen, 4000));
+    uhren.push(setTimeout(function () { if (laedt) los.hidden = false; }, 400));
+    return;
+  }
+  starten();
+}
+function starten() {
+  if (gestartet || vorbei) return;
+  if (wartet || laedt || ton) startZeit = performance.now();
+  gestartet = true; wartet = false; laedt = false; los.hidden = true;
+  notbremse();
+  var f = bereitZumStart; bereitZumStart = null; if (f) f();
+}
+function wennLos(f) { if (gestartet) f(); else bereitZumStart = f; }
 
 /* ---------- Modelldaten nachladen und entpacken ---------- */
 function holen() {
@@ -588,7 +725,7 @@ function schleife(ms) {
   if (!letzte) { letzte = ms; cv.style.opacity = '1'; }
   var echt = (ms - letzte) / 1000, dt = Math.min(.1, echt);
   letzte = ms;
-  if (!ruhig) zeit += dt; else { t0 += dt; zeit = LAENGE - .2; }
+  if (!ruhig) { zeit += dt; if (dt) tonStart(); takt(dt); } else { t0 += dt; zeit = LAENGE - .2; }
   /* weniger Bewegung: Standbild nur einmal (und nach dem Drehen des Geraets) zeichnen, damit der Aufbau der App nicht gebremst wird */
   var mass = innerWidth + 'x' + innerHeight;
   if (!ruhig || mass !== gemalt) { G.zeichne(zeit, dt); name(zeit); gemalt = mass; }
@@ -596,21 +733,34 @@ function schleife(ms) {
   if (ruhig ? t0 > 4.5 : zeit > LAENGE) { nachspiel += echt; if (organFertig || nachspiel > WARTEN) { ende(); } }
   raf = requestAnimationFrame(schleife);
 }
-/* Ohne WebGL2 oder bei Ladefehlern: nur der Name, die App baut gleich auf */
+/* Ohne WebGL2 oder bei Ladefehlern: nur der Name, ohne Ton und ohne Tippen; die App baut gleich auf */
 function nurName() {
   if (vorbei || ohneFilm) return;
   ohneFilm = true;
+  bereitZumStart = null; tonAus(); starten();
   huelle.classList.add('le-nurname');
   appStarten();
   var a = 0;
   (function f(ms) { a = a || ms || 0; name(ruhig ? 99 : T_NAME + (ms ? (ms - a) / 1000 : 0)); if (!vorbei) raf = requestAnimationFrame(f); })();
   uhren.push(setTimeout(ende, 3500));
 }
-/* Notbremse: Der Startbildschirm darf die App nie blockieren. Sind die Daten nach 6 s nicht da, kommt nur der Name;
-   ist ein Geraet sehr langsam, springt der Film nach 12 s zum Schriftzug; nach 22 s ist in jedem Fall Schluss. */
-uhren.push(setTimeout(function () { if (!G) nurName(); }, 6000));
-uhren.push(setTimeout(function () { if (zeit < T_NAME) zeit = T_NAME; }, 12000));
-uhren.push(setTimeout(ende, 22000));
+/* Notbremse: Der Startbildschirm darf die App nie blockieren. Gezaehlt wird ab dem Start: Sind die Daten nach 6 s nicht da, kommt nur
+   der Name; ist ein Geraet sehr langsam, springt der Film nach 12 s zum Schriftzug; nach 22 s ist in jedem Fall Schluss. */
+function notbremse() {
+  uhren.push(setTimeout(function () { if (!G) nurName(); }, 6000));
+  uhren.push(setTimeout(function () { if (zeit < T_NAME && !band) zeit = T_NAME; }, 12000));
+  uhren.push(setTimeout(ende, 22000));
+}
 if (!window.DecompressionStream || !(gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }))) { nurName(); return; }
-holen().then(laden).then(function (d) { if (vorbei || ohneFilm) return; G = grafik(d); huelle.setAttribute('data-bereit', '1'); raf = requestAnimationFrame(schleife); }).catch(function (e) { console.warn(e); nurName(); });
+tonAn();
+if (!ton) starten();
+else uhren.push(setTimeout(function () {
+  if (vorbei || gestartet) return;
+  if (ton && ton.state !== 'running') { wartet = true; los.hidden = false; uhren.push(setTimeout(spurHolen, 60)); } else { spurHolen(); losgehts(); }
+}, 250));
+holen().then(laden).then(function (d) {
+  if (vorbei || ohneFilm) return;
+  G = grafik(d); huelle.setAttribute('data-bereit', '1');
+  wennLos(function () { raf = requestAnimationFrame(schleife); });
+}).catch(function (e) { console.warn(e); nurName(); });
 })();
